@@ -2249,3 +2249,38 @@ input::placeholder, textarea::placeholder { color: var(--muted); opacity: .85; }
 .wardrobe-current{display:grid;gap:8px;text-align:center;margin-top:14px;font-size:1.1rem}
 @media(max-width:430px){.market-shelves{grid-template-columns:repeat(3,1fr);gap:7px}.market-icon{font-size:34px}.market-item strong{font-size:.82rem}.wardrobe-stage{grid-template-columns:48px 1fr 48px}.wardrobe-side-btn{width:46px;height:46px}.pet-cart-fab{width:58px;height:58px;font-size:27px}}
 @media(prefers-reduced-motion:reduce){.basket-fall{animation:none;opacity:0}}
+
+/* Necesidades abajo cuadritos % + espacios propios tipo Angela, oscuro dorado */
+.pet-space{margin:14px 0 12px;padding:18px 14px;border:1px solid var(--gold-line,var(--border));border-radius:24px;text-align:center;background:radial-gradient(circle at 50% 0%,var(--glow),transparent 65%),var(--card-2)}
+.pet-space h3{margin:0 0 4px;font-size:1.25rem;color:var(--accent-light)}
+.pet-space .hint{margin:4px 0 12px}
+.pet-space-food{background:linear-gradient(180deg,rgba(255,190,90,.14),transparent 55%),var(--card-2)}
+.pet-space-bath{background:linear-gradient(180deg,rgba(120,200,255,.16),transparent 60%),var(--card-2)}
+.pet-space-sleep{background:linear-gradient(180deg,rgba(90,80,180,.22),transparent 65%),var(--card-2)}
+.pet-space-play{background:linear-gradient(180deg,rgba(120,220,150,.14),transparent 60%),var(--card-2)}
+.pet-space-big-btn{font-size:64px;line-height:1.15;background:var(--chip-bg);border:2px solid var(--accent);border-radius:50%;width:128px;height:128px;cursor:pointer;box-shadow:0 12px 28px rgba(0,0,0,.35);display:grid;place-items:center;margin:0 auto}
+.pet-space-big-btn:disabled{opacity:.5;cursor:default}
+.shower-btn{border-radius:28px;width:min(280px,90%);height:auto;padding:16px;font-size:56px}
+.shower-btn span{font-size:26px}
+.bed-btn{border-radius:28px;width:min(300px,92%);height:auto;padding:12px;font-size:52px;color:var(--text)}
+.bed-btn img{width:100%;max-height:150px;object-fit:contain;border-radius:18px}
+.bed-btn span{font-size:1rem;font-weight:800}
+.kitchen-table{position:relative;padding:10px 4px 0;margin-bottom:14px}
+.kitchen-decor{font-size:30px;letter-spacing:14px}
+.kitchen-plates{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;padding:14px 6px 10px;scrollbar-width:thin}
+.kitchen-plate{flex:0 0 118px;scroll-snap-align:center;background:radial-gradient(circle at 50% 38%,#fff8ea 0 52%,#e8d9b8 53% 68%,var(--card) 69%);color:#3a2c14;border:2px solid var(--accent);border-radius:50%;aspect-ratio:1;display:grid;place-items:center;align-content:center;gap:1px;cursor:pointer;padding:12px;font:inherit;box-shadow:0 10px 22px rgba(0,0,0,.3)}
+.kitchen-plate:disabled{opacity:.55;cursor:default}
+.kitchen-plate-food{font-size:40px;line-height:1}
+.kitchen-plate strong{font-size:.78rem;line-height:1.1}
+.kitchen-plate small{font-size:.72rem;font-weight:700}
+.kitchen-table-top{display:block;height:16px;border-radius:8px;background:linear-gradient(180deg,var(--accent-light),var(--accent));box-shadow:0 8px 18px rgba(0,0,0,.35)}
+.pet-needs-bar{position:sticky;bottom:8px;z-index:6;display:grid;grid-template-columns:repeat(5,1fr);gap:8px;background:var(--card);border:1px solid var(--gold-line,var(--border));border-radius:22px;padding:10px;box-shadow:0 14px 30px rgba(0,0,0,.35)}
+.pet-need-tile{background:var(--card-2);color:var(--text);border:1px solid var(--border);border-radius:16px;padding:9px 2px 8px;display:grid;place-items:center;gap:1px;cursor:pointer;font:inherit;min-width:0}
+.pet-need-tile.active{outline:3px solid var(--accent);background:linear-gradient(160deg,var(--accent-light),var(--accent));color:var(--on-accent)}
+.pet-need-icon{font-size:26px;line-height:1.1}
+.pet-need-tile strong{font-size:.95rem}
+.pet-need-tile small{font-size:.68rem;font-weight:700;white-space:nowrap}
+.pet-need-meter{width:82%;height:5px;border-radius:99px;background:rgba(127,127,127,.35);overflow:hidden}
+.pet-need-meter i{display:block;height:100%;border-radius:99px;background:var(--accent)}
+.pet-need-tile.active .pet-need-meter i{background:var(--on-accent)}
+@media(max-width:430px){.pet-needs-bar{gap:5px;padding:7px}.pet-need-icon{font-size:22px}.pet-need-tile strong{font-size:.82rem}.pet-need-tile small{font-size:.6rem}.kitchen-plate{flex-basis:104px}}

@@ -332,7 +332,7 @@ const TEXT = {
     pageText: 'Escribir con teclado', pageTextPlaceholder: 'Escribe aquí tus apuntes…',
     notebookHint2: 'Un cuaderno por materia y tu cuaderno personal para tus ideas.',
     createPetShort: 'Sube su foto y tu Muse crea su personaje', food: 'Comida',
-    viewList: 'Lista', viewAgenda: 'Agenda', agendaHint: '', market: 'Mercado', cart: 'Carrito', addToCart: 'Al carrito', inCart: 'En el carrito', emptyCart: 'Tu carrito está vacío. Desliza en el mercado y agrega lo que quieras.', checkout: 'Comprar todo', total: 'Total', clearCart: 'Vaciar', wardrobe: 'Armario', pantryShelf: 'Alacena', scheduleTile: 'Horario', exams: 'Exámenes', nextClass: 'Próxima clase', noNextClass: 'Sin clases próximas', swipeHint: 'Desliza con el dedo →', emptyWardrobe: 'Todavía no tienes ropa ni cositas. Compra en el mercado y aparecerán aquí.', emptyPantry: 'Tu alacena está vacía. Compra comida en el mercado y aparecerá aquí.', lunaMoon: 'Luna cuidando a Sky', shopMenu:'Tienda', kitchen:'Cocina', back:'Volver', basket:'Canasta', tapToBasket:'Toca un producto y cae a tu canasta', prevCategory:'Categoría anterior', nextCategory:'Categoría siguiente', goMarket:'Ir al mercado',
+    viewList: 'Lista', viewAgenda: 'Agenda', agendaHint: '', market: 'Mercado', cart: 'Carrito', addToCart: 'Al carrito', inCart: 'En el carrito', emptyCart: 'Tu carrito está vacío. Desliza en el mercado y agrega lo que quieras.', checkout: 'Comprar todo', total: 'Total', clearCart: 'Vaciar', wardrobe: 'Armario', pantryShelf: 'Alacena', scheduleTile: 'Horario', exams: 'Exámenes', nextClass: 'Próxima clase', noNextClass: 'Sin clases próximas', swipeHint: 'Desliza con el dedo →', emptyWardrobe: 'Todavía no tienes ropa ni cositas. Compra en el mercado y aparecerán aquí.', emptyPantry: 'Tu alacena está vacía. Compra comida en el mercado y aparecerá aquí.', lunaMoon: 'Luna cuidando a Sky', shopMenu:'Tienda', kitchen:'Cocina', back:'Volver', basket:'Canasta', tapToBasket:'Toca un producto y cae a tu canasta', prevCategory:'Categoría anterior', nextCategory:'Categoría siguiente', goMarket:'Ir al mercado', needHappy:'Felicidad', needFood:'Comida', needBath:'Ducha', needSleep:'Dormir', needPlay:'Jugar', spaceHappy:'Acariciar a Sky', spaceFood:'Cocina', spaceBath:'Ducha', spaceSleep:'Su camita', spacePlay:'A jugar', kitchenTable:'Toca un plato de la mesa para darle de comer', plateQty:'Tienes', showerHint:'Toca la ducha para bañarla con burbujas', sleepHint:'Toca su camita para dormir o despertar', playSpaceHint:'Atrapa la pelotita con Sky', happyHint:'Tócala y acaríciala para subir su felicidad',
     testNotification: 'Probar notificación', testNotificationBody: 'Así se verán tus recordatorios de Sky. 💛',
     connectMuse: 'Conectar a Muse', connectMuseTitle: 'Conectar Sky con Muse',
     connectMuseText: 'Cuando esté activa, conectar será así de simple: marcas las condiciones, tocas Conectar a Muse y confirmas. Sin copiar tokens. Tu información es completamente privada: tu Muse solo la usa para ayudarte a ti y no la comparte con nadie.',
@@ -476,7 +476,7 @@ const TEXT = {
     notebookHint2: 'One notebook per subject, plus your personal notebook for your ideas.',
     howFeel: 'How do you feel today?', moodHint: "Tap the Sky face that feels most like you today. You can change it anytime.", moodComment: 'Want to share something? (optional)', moodCommentPlaceholder: 'Write a little about your day…', 
     createPetShort: 'Upload their photo and your Muse creates their character', food: 'Food',
-    viewList: 'List', viewAgenda: 'Agenda', agendaHint: '', market: 'Market', cart: 'Cart', addToCart: 'Add to cart', inCart: 'In cart', emptyCart: 'Your cart is empty. Swipe in the market and add what you like.', checkout: 'Buy everything', total: 'Total', clearCart: 'Clear', wardrobe: 'Wardrobe', pantryShelf: 'Pantry', scheduleTile: 'Schedule', exams: 'Exams', nextClass: 'Next class', noNextClass: 'No upcoming classes', swipeHint: 'Swipe with your finger →', emptyWardrobe: 'No clothes or little things yet. Buy in the market and they will appear here.', emptyPantry: 'Your pantry is empty. Buy food in the market and it will appear here.', lunaMoon: 'Luna watching over Sky', shopMenu:'Shop', kitchen:'Kitchen', back:'Back', basket:'Basket', tapToBasket:'Tap a product and it drops into your basket', prevCategory:'Previous category', nextCategory:'Next category', goMarket:'Go to the market',
+    viewList: 'List', viewAgenda: 'Agenda', agendaHint: '', market: 'Market', cart: 'Cart', addToCart: 'Add to cart', inCart: 'In cart', emptyCart: 'Your cart is empty. Swipe in the market and add what you like.', checkout: 'Buy everything', total: 'Total', clearCart: 'Clear', wardrobe: 'Wardrobe', pantryShelf: 'Pantry', scheduleTile: 'Schedule', exams: 'Exams', nextClass: 'Next class', noNextClass: 'No upcoming classes', swipeHint: 'Swipe with your finger →', emptyWardrobe: 'No clothes or little things yet. Buy in the market and they will appear here.', emptyPantry: 'Your pantry is empty. Buy food in the market and it will appear here.', lunaMoon: 'Luna watching over Sky', shopMenu:'Shop', kitchen:'Kitchen', back:'Back', basket:'Basket', tapToBasket:'Tap a product and it drops into your basket', prevCategory:'Previous category', nextCategory:'Next category', goMarket:'Go to the market', needHappy:'Happiness', needFood:'Food', needBath:'Shower', needSleep:'Sleep', needPlay:'Play', spaceHappy:'Pet Sky', spaceFood:'Kitchen', spaceBath:'Shower', spaceSleep:'Her little bed', spacePlay:'Play time', kitchenTable:'Tap a plate on the table to feed her', plateQty:'You have', showerHint:'Tap the shower to bathe her with bubbles', sleepHint:'Tap her little bed to sleep or wake up', playSpaceHint:'Catch the little ball with Sky', happyHint:'Tap and pet her to raise her happiness',
     testNotification: 'Test notification', testNotificationBody: 'This is how your Sky reminders will look. 💛',
     connectMuse: 'Connect to Muse', connectMuseTitle: 'Connect Sky with Muse',
     connectMuseText: 'When it is active, connecting will be this simple: check the terms, tap Connect to Muse and confirm. No copying tokens. Your information is completely private: your Muse only uses it to help you and never shares it.',
@@ -1139,6 +1139,7 @@ export default function App() {
   const [wardrobeGroup, setWardrobeGroup] = useState('clothes');
   const [wardrobeIndex, setWardrobeIndex] = useState(0);
   const [basketFall, setBasketFall] = useState(null);
+  const [petSpace, setPetSpace] = useState('happy'); // happy | food | bath | sleep | play
   const [skyReaction, setSkyReaction] = useState({ id: 0, message: '', kind: '' });
   const [petReactionPose, setPetReactionPose] = useState('');
   const [petShowering, setPetShowering] = useState(false);
@@ -3131,44 +3132,100 @@ export default function App() {
               <p className="pet-state-pill"><Icon name="heart" size={15} /> {petStateText}</p>
               <p className="hint">{t.tapToPet}</p>
               {skyReaction.message && <p className="sky-reaction">{withPetName(skyReaction.message)}</p>}
-              <div className="care-grid">
-                <CareBar label={t.hunger} icon="bowl" value={care.hunger} />
-                <CareBar label={t.happiness} icon="smile" value={care.happiness} />
-                <CareBar label={t.cleanliness} icon="bubbles" value={care.cleanliness} />
-                <CareBar label={t.energy} icon="bolt" value={care.energy} />
-              </div>
-              <h3 className="care-actions-title">{withPetName(t.careActions)}</h3>
-              <div className="care-actions-grid">
-                <button type="button" className="care-action-btn" onClick={() => setPetShopView('kitchen')}><span className="care-action-icon"><Icon name="bowl" size={26} /></span>{t.food}</button>
-                <button type="button" className="care-action-btn" disabled={care.sleeping} onClick={bathSky}><span className="care-action-icon"><Icon name="shower" size={26} /></span>{t.bath}</button>
-                <button type="button" className="care-action-btn" onClick={toggleSleepSky}><span className="care-action-icon"><Icon name="moon" size={26} /></span>{care.sleeping ? t.wakeUp : t.sleep}</button>
-                <button type="button" className="care-action-btn" disabled={care.sleeping || skyGame.active} onClick={startPlaySky}><span className="care-action-icon"><Icon name="ball" size={26} /></span>{t.play}</button>
-              </div>
-              {(skyGame.active || skyGame.timeLeft === 0) && (
-                <div className="sky-game">
-                  <div className="row between">
-                    <strong>🎾 {t.playTitle}</strong>
-                    <span>{t.playScore}: {skyGame.score} · {t.playTime}: {skyGame.timeLeft}s</span>
-                  </div>
-                  <p className="hint">{t.playHint}</p>
-                  <div className="sky-play-area">
-                    {skyGame.active && (
-                      <button
-                        type="button" className="sky-ball" aria-label={t.playTitle}
-                        style={{ left: `${skyGame.x}%`, top: `${skyGame.y}%` }}
-                        onClick={catchBall}
-                      >
-                        🎾
-                      </button>
-                    )}
-                  </div>
-                  {!skyGame.active && (
-                    <button type="button" className="btn gold small" disabled={care.sleeping} onClick={startPlaySky}>
-                      {t.playStart}
+              <div className={`pet-space pet-space-${petSpace}`}>
+                {petSpace === 'happy' && (
+                  <>
+                    <h3>💗 {withPetName(t.spaceHappy)}</h3>
+                    <p className="hint">{t.happyHint}</p>
+                    <button type="button" className="pet-space-big-btn" onClick={petSky} disabled={care.sleeping}>💗</button>
+                  </>
+                )}
+                {petSpace === 'food' && (
+                  <>
+                    <h3>🍳 {t.spaceFood}</h3>
+                    <p className="hint">{t.kitchenTable}</p>
+                    <div className="kitchen-table">
+                      <span className="kitchen-decor" aria-hidden="true">🪟 🍳 🧂</span>
+                      <div className="kitchen-plates">
+                        {FOOD_ITEMS.filter((food) => rewards.pantry[food.id] > 0).length === 0
+                          ? <p className="empty">{t.emptyPantry}</p>
+                          : FOOD_ITEMS.filter((food) => rewards.pantry[food.id] > 0).map((food) => (
+                            <button key={food.id} type="button" className="kitchen-plate" disabled={care.sleeping} onClick={() => feedSky(food)}>
+                              <span className="kitchen-plate-food">{food.icon}</span>
+                              <strong>{food.name[lang]}</strong>
+                              <small>{t.plateQty}: {rewards.pantry[food.id]}</small>
+                            </button>
+                          ))}
+                      </div>
+                      <span className="kitchen-table-top" aria-hidden="true" />
+                    </div>
+                    <button type="button" className="btn gold" onClick={() => { setMarketCategory('food'); setPetShopView('market'); }}>🛒 {t.goMarket}</button>
+                  </>
+                )}
+                {petSpace === 'bath' && (
+                  <>
+                    <h3>🚿 {t.spaceBath}</h3>
+                    <p className="hint">{t.showerHint}</p>
+                    <button type="button" className="pet-space-big-btn shower-btn" onClick={bathSky} disabled={care.sleeping}>🚿<span aria-hidden="true">🫧 🦆 🫧</span></button>
+                    <p className="hint">{t.cleanliness}: {Math.round(care.cleanliness)}%</p>
+                  </>
+                )}
+                {petSpace === 'sleep' && (
+                  <>
+                    <h3>🌙 {t.spaceSleep}</h3>
+                    <p className="hint">{t.sleepHint}</p>
+                    <button type="button" className="pet-space-big-btn bed-btn" onClick={toggleSleepSky}>
+                      {equippedBed ? <img src={BED_IMAGES[equippedBed.id]} alt={equippedBed.name[lang]} /> : '🛏️'}
+                      <span>{care.sleeping ? t.wakeUp : t.sleep}</span>
                     </button>
-                  )}
-                </div>
-              )}
+                    <p className="hint">{t.energy}: {Math.round(care.energy)}%</p>
+                  </>
+                )}
+                {petSpace === 'play' && (
+                  <>
+                    <h3>🎾 {t.spacePlay}</h3>
+                    <p className="hint">{t.playSpaceHint}</p>
+                    {(skyGame.active || skyGame.timeLeft === 0) ? (
+                      <div className="sky-game">
+                        <div className="row between">
+                          <strong>🎾 {t.playTitle}</strong>
+                          <span>{t.playScore}: {skyGame.score} · {t.playTime}: {skyGame.timeLeft}s</span>
+                        </div>
+                        <p className="hint">{t.playHint}</p>
+                        <div className="sky-play-area">
+                          {skyGame.active && (
+                            <button type="button" className="sky-ball" aria-label={t.playTitle}
+                              style={{ left: `${skyGame.x}%`, top: `${skyGame.y}%` }} onClick={catchBall}>🎾</button>
+                          )}
+                        </div>
+                        {!skyGame.active && (
+                          <button type="button" className="btn gold small" disabled={care.sleeping} onClick={startPlaySky}>{t.playStart}</button>
+                        )}
+                      </div>
+                    ) : (
+                      <button type="button" className="btn gold big" disabled={care.sleeping} onClick={startPlaySky}>🎾 {t.playStart}</button>
+                    )}
+                  </>
+                )}
+              </div>
+              <nav className="pet-needs-bar" aria-label={withPetName(t.careActions)}>
+                {[
+                  ['happy', '😊', t.needHappy, care.happiness],
+                  ['food', '🍽️', t.needFood, care.hunger],
+                  ['bath', '🚿', t.needBath, care.cleanliness],
+                  ['sleep', '🌙', t.needSleep, care.energy],
+                  ['play', '🎾', t.needPlay, (care.happiness + care.energy) / 2],
+                ].map(([id, icon, label, value]) => (
+                  <button key={id} type="button" aria-pressed={petSpace === id}
+                    className={petSpace === id ? 'pet-need-tile active' : 'pet-need-tile'}
+                    onClick={() => setPetSpace(id)}>
+                    <span className="pet-need-icon">{icon}</span>
+                    <strong>{Math.round(value)}%</strong>
+                    <small>{label}</small>
+                    <span className="pet-need-meter"><i style={{ width: `${Math.max(0, Math.min(100, value))}%` }} /></span>
+                  </button>
+                ))}
+              </nav>
               <p className="sky-balance">🪙 {t.skyBalance}: {rewards.balance} {t.coins}</p>
               <p className="hint">{t.rewardOnlyToday}</p>
             </section>
