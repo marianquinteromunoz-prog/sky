@@ -332,7 +332,7 @@ const TEXT = {
     pageText: 'Escribir con teclado', pageTextPlaceholder: 'Escribe aquí tus apuntes…',
     notebookHint2: 'Un cuaderno por materia y tu cuaderno personal para tus ideas.',
     createPetShort: 'Sube su foto y tu Muse crea su personaje', food: 'Comida',
-    viewList: 'Lista', viewAgenda: 'Agenda', agendaHint: '', market: 'Mercado', cart: 'Carrito', addToCart: 'Al carrito', inCart: 'En el carrito', emptyCart: 'Tu carrito está vacío. Desliza en el mercado y agrega lo que quieras.', checkout: 'Comprar todo', total: 'Total', clearCart: 'Vaciar', wardrobe: 'Armario', pantryShelf: 'Alacena', scheduleTile: 'Horario', exams: 'Exámenes', nextClass: 'Próxima clase', noNextClass: 'Sin clases próximas', swipeHint: 'Desliza con el dedo →', emptyWardrobe: 'Todavía no tienes ropa ni cositas. Compra en el mercado y aparecerán aquí.', emptyPantry: 'Tu alacena está vacía. Compra comida en el mercado y aparecerá aquí.', lunaMoon: 'Luna cuidando a Sky',
+    viewList: 'Lista', viewAgenda: 'Agenda', agendaHint: '', market: 'Mercado', cart: 'Carrito', addToCart: 'Al carrito', inCart: 'En el carrito', emptyCart: 'Tu carrito está vacío. Desliza en el mercado y agrega lo que quieras.', checkout: 'Comprar todo', total: 'Total', clearCart: 'Vaciar', wardrobe: 'Armario', pantryShelf: 'Alacena', scheduleTile: 'Horario', exams: 'Exámenes', nextClass: 'Próxima clase', noNextClass: 'Sin clases próximas', swipeHint: 'Desliza con el dedo →', emptyWardrobe: 'Todavía no tienes ropa ni cositas. Compra en el mercado y aparecerán aquí.', emptyPantry: 'Tu alacena está vacía. Compra comida en el mercado y aparecerá aquí.', lunaMoon: 'Luna cuidando a Sky', shopMenu:'Tienda', kitchen:'Cocina', back:'Volver', basket:'Canasta', tapToBasket:'Toca un producto y cae a tu canasta', prevCategory:'Categoría anterior', nextCategory:'Categoría siguiente', goMarket:'Ir al mercado',
     testNotification: 'Probar notificación', testNotificationBody: 'Así se verán tus recordatorios de Sky. 💛',
     connectMuse: 'Conectar a Muse', connectMuseTitle: 'Conectar Sky con Muse',
     connectMuseText: 'Cuando esté activa, conectar será así de simple: marcas las condiciones, tocas Conectar a Muse y confirmas. Sin copiar tokens. Tu información es completamente privada: tu Muse solo la usa para ayudarte a ti y no la comparte con nadie.',
@@ -476,7 +476,7 @@ const TEXT = {
     notebookHint2: 'One notebook per subject, plus your personal notebook for your ideas.',
     howFeel: 'How do you feel today?', moodHint: "Tap the Sky face that feels most like you today. You can change it anytime.", moodComment: 'Want to share something? (optional)', moodCommentPlaceholder: 'Write a little about your day…', 
     createPetShort: 'Upload their photo and your Muse creates their character', food: 'Food',
-    viewList: 'List', viewAgenda: 'Agenda', agendaHint: '', market: 'Market', cart: 'Cart', addToCart: 'Add to cart', inCart: 'In cart', emptyCart: 'Your cart is empty. Swipe in the market and add what you like.', checkout: 'Buy everything', total: 'Total', clearCart: 'Clear', wardrobe: 'Wardrobe', pantryShelf: 'Pantry', scheduleTile: 'Schedule', exams: 'Exams', nextClass: 'Next class', noNextClass: 'No upcoming classes', swipeHint: 'Swipe with your finger →', emptyWardrobe: 'No clothes or little things yet. Buy in the market and they will appear here.', emptyPantry: 'Your pantry is empty. Buy food in the market and it will appear here.', lunaMoon: 'Luna watching over Sky',
+    viewList: 'List', viewAgenda: 'Agenda', agendaHint: '', market: 'Market', cart: 'Cart', addToCart: 'Add to cart', inCart: 'In cart', emptyCart: 'Your cart is empty. Swipe in the market and add what you like.', checkout: 'Buy everything', total: 'Total', clearCart: 'Clear', wardrobe: 'Wardrobe', pantryShelf: 'Pantry', scheduleTile: 'Schedule', exams: 'Exams', nextClass: 'Next class', noNextClass: 'No upcoming classes', swipeHint: 'Swipe with your finger →', emptyWardrobe: 'No clothes or little things yet. Buy in the market and they will appear here.', emptyPantry: 'Your pantry is empty. Buy food in the market and it will appear here.', lunaMoon: 'Luna watching over Sky', shopMenu:'Shop', kitchen:'Kitchen', back:'Back', basket:'Basket', tapToBasket:'Tap a product and it drops into your basket', prevCategory:'Previous category', nextCategory:'Next category', goMarket:'Go to the market',
     testNotification: 'Test notification', testNotificationBody: 'This is how your Sky reminders will look. 💛',
     connectMuse: 'Connect to Muse', connectMuseTitle: 'Connect Sky with Muse',
     connectMuseText: 'When it is active, connecting will be this simple: check the terms, tap Connect to Muse and confirm. No copying tokens. Your information is completely private: your Muse only uses it to help you and never shares it.',
@@ -1134,6 +1134,11 @@ export default function App() {
   const [taskFilter, setTaskFilter] = useState('pending');
   const [studentPanel, setStudentPanel] = useState('subjects');
   const [cart, setCart] = useState([]);
+  const [petShopView, setPetShopView] = useState(null); // null | menu | market | wardrobe | kitchen
+  const [marketCategory, setMarketCategory] = useState('food');
+  const [wardrobeGroup, setWardrobeGroup] = useState('clothes');
+  const [wardrobeIndex, setWardrobeIndex] = useState(0);
+  const [basketFall, setBasketFall] = useState(null);
   const [skyReaction, setSkyReaction] = useState({ id: 0, message: '', kind: '' });
   const [petReactionPose, setPetReactionPose] = useState('');
   const [petShowering, setPetShowering] = useState(false);
@@ -1728,6 +1733,7 @@ export default function App() {
   }
 
   function addToCart(kind, item) {
+    setBasketFall({ icon: item.icon, key: Date.now() });
     setCart((prev) => {
       const found = prev.find((entry) => entry.kind === kind && entry.id === item.id);
       if (found) return kind === 'food' ? prev.map((entry) => (entry === found ? { ...entry, qty: entry.qty + 1 } : entry)) : prev;
@@ -2324,6 +2330,170 @@ export default function App() {
           <i key={index} style={{ '--heart-x': `${(index - (icons.length - 1) / 2) * 34}px`, animationDelay: `${index * 0.09}s` }}>{icon}</i>
         ))}
       </span>
+    );
+  };
+  const shopCategories = [['food', t.shopFood, '🥣'], ['clothes', t.shopClothes, '👗'], ['accessories', t.shopAccessories, '🎀'], ['beds', t.shopBeds, '🛏️'], ['things', t.shopThings, '🧸']];
+  const cartTotal = cart.reduce((sum, e) => { const item = e.kind === 'food' ? FOOD_ITEMS.find((f) => f.id === e.id) : SHOP_ITEMS.find((i) => i.id === e.id); return sum + (item ? item.price * e.qty : 0); }, 0);
+  const shopHeader = (title, backTo = 'menu') => (
+    <div className="pet-shop-head">
+      <button type="button" className="btn ghost small" onClick={() => setPetShopView(backTo)}>← {t.back}</button>
+      <h2>{title}</h2>
+      <span className="pet-shop-balance">🪙 {rewards.balance}</span>
+    </div>
+  );
+  const renderPetShop = () => {
+    if (petShopView === 'menu') {
+      return (
+        <section className="card pet-shop-screen">
+          {shopHeader(`🛒 ${t.shopMenu}`, null)}
+          <div className="pet-shop-menu-pet">
+            <img src={currentPetImage} alt={petName} className="pet-shop-menu-img" />
+            <span className="luna-moon" aria-hidden="true">🌙</span>
+          </div>
+          <div className="pet-shop-menu-grid">
+            <button type="button" className="pet-shop-tile" onClick={() => { setMarketCategory('clothes'); setPetShopView('market'); }}><span>🛍️</span>{t.shopMenu}</button>
+            <button type="button" className="pet-shop-tile" onClick={() => setPetShopView('wardrobe')}><span>👗</span>{t.wardrobe}</button>
+            <button type="button" className="pet-shop-tile" onClick={() => setPetShopView('kitchen')}><span>🍳</span>{t.kitchen}</button>
+            <button type="button" className="pet-shop-tile" onClick={() => { setMarketCategory('food'); setPetShopView('market'); }}><span>🥣</span>{t.food}</button>
+          </div>
+        </section>
+      );
+    }
+    if (petShopView === 'market') {
+      const catIndex = Math.max(0, shopCategories.findIndex(([id]) => id === marketCategory));
+      const moveCategory = (dir) => setMarketCategory(shopCategories[(catIndex + dir + shopCategories.length) % shopCategories.length][0]);
+      const shelfItems = marketCategory === 'food' ? FOOD_ITEMS : SHOP_ITEMS.filter((item) => item.group === marketCategory);
+      return (
+        <section className="card pet-shop-screen market-screen">
+          {shopHeader(`🛒 ${t.market}`)}
+          <div className="market-cat-row">
+            <button type="button" className="market-arrow" aria-label={t.prevCategory} onClick={() => moveCategory(-1)}>‹</button>
+            <strong>{shopCategories[catIndex][2]} {shopCategories[catIndex][1]}</strong>
+            <button type="button" className="market-arrow" aria-label={t.nextCategory} onClick={() => moveCategory(1)}>›</button>
+          </div>
+          <p className="hint market-hint">{t.tapToBasket}</p>
+          <div className="market-shelves">
+            {shelfItems.map((item) => {
+              const isFood = marketCategory === 'food';
+              const isOwned = !isFood && rewards.owned.includes(item.id);
+              const inCart = cart.find((e) => e.id === item.id);
+              return (
+                <button key={item.id} type="button" className="market-item" disabled={isOwned}
+                  onClick={() => addToCart(isFood ? 'food' : 'item', item)}>
+                  {!isFood && SKY_OUTFITS[item.id] ? <img className="market-thumb" src={SKY_OUTFITS[item.id]} alt="" />
+                    : !isFood && BED_IMAGES[item.id] ? <img className="market-thumb" src={BED_IMAGES[item.id]} alt="" />
+                      : <span className="market-icon">{item.icon}</span>}
+                  <strong>{item.name[lang]}</strong>
+                  <span className="shop-price">{isOwned ? `✓ ${t.owned}` : `🪙 ${item.price}`}{inCart ? ` · 🧺×${inCart.qty}` : ''}</span>
+                </button>
+              );
+            })}
+          </div>
+          {basketFall && <span key={basketFall.key} className="basket-fall" aria-hidden="true">{basketFall.icon}</span>}
+          <div className="market-basket">
+            <span className="market-basket-icon">🧺</span>
+            <div className="market-basket-info">
+              <strong>{t.basket} · 🪙 {cartTotal}</strong>
+              {cart.length === 0 ? <small>{t.emptyCart}</small> : (
+                <span className="market-basket-chips">
+                  {cart.map((entry) => { const item = entry.kind === 'food' ? FOOD_ITEMS.find((f) => f.id === entry.id) : SHOP_ITEMS.find((i) => i.id === entry.id); return item ? (
+                    <button key={`${entry.kind}-${entry.id}`} type="button" className="basket-chip" aria-label={`${t.delete} ${item.name[lang]}`}
+                      onClick={() => setCart(cart.filter((e) => e !== entry))}>{item.icon}×{entry.qty} ✕</button>) : null; })}
+                </span>
+              )}
+            </div>
+            <button type="button" className="btn gold" disabled={!cart.length || rewards.balance < cartTotal} onClick={checkoutCart}>{t.checkout}</button>
+          </div>
+        </section>
+      );
+    }
+    if (petShopView === 'wardrobe') {
+      const groups = shopCategories.filter(([id]) => id !== 'food');
+      const items = SHOP_ITEMS.filter((item) => item.group === wardrobeGroup);
+      const index = items.length ? ((wardrobeIndex % items.length) + items.length) % items.length : 0;
+      const current = items[index];
+      const isOwned = current && rewards.owned.includes(current.id);
+      const isEquipped = current && rewards.equipped.includes(current.id);
+      return (
+        <section className="card pet-shop-screen wardrobe-screen">
+          {shopHeader(`👗 ${t.wardrobe}`)}
+          <div className="wardrobe-stage">
+            <div className="wardrobe-side-icons">
+              {groups.map(([id, label, icon]) => (
+                <button key={id} type="button" aria-label={label} title={label}
+                  className={wardrobeGroup === id ? 'wardrobe-side-btn active' : 'wardrobe-side-btn'}
+                  onClick={() => { setWardrobeGroup(id); setWardrobeIndex(0); }}>{icon}</button>
+              ))}
+            </div>
+            <div className="wardrobe-pet">
+              <img src={currentPetImage} alt={petName} className="wardrobe-pet-img" />
+              <span className="luna-moon" aria-hidden="true">🌙</span>
+              {current && rewards.equipped.some((id) => badgeVisible(id)) && (
+                <div className="sky-badges">{SHOP_ITEMS.filter((item) => badgeVisible(item.id) && rewards.equipped.includes(item.id)).map((item) => <span key={item.id} className="sky-badge">{item.icon}</span>)}</div>
+              )}
+            </div>
+            <div className="wardrobe-side-icons">
+              <span className="wardrobe-side-btn static" aria-hidden="true">🪙</span>
+              <span className="wardrobe-side-btn static" aria-hidden="true">✨</span>
+            </div>
+          </div>
+          {current && (
+            <>
+              <div className="wardrobe-carousel-row">
+                <button type="button" className="market-arrow" aria-label={t.prevCategory} onClick={() => setWardrobeIndex(index - 1)}>‹</button>
+                <div className="wardrobe-carousel">
+                  {[-1, 0, 1].map((offset) => { const item = items[(index + offset + items.length) % items.length]; return (
+                    <button key={`${offset}-${item.id}`} type="button"
+                      className={offset === 0 ? 'wardrobe-item active' : 'wardrobe-item'}
+                      onClick={() => setWardrobeIndex(index + offset)}>
+                      {SKY_OUTFITS[item.id] ? <img className="market-thumb" src={SKY_OUTFITS[item.id]} alt="" />
+                        : BED_IMAGES[item.id] ? <img className="market-thumb" src={BED_IMAGES[item.id]} alt="" />
+                          : <span className="market-icon">{item.icon}</span>}
+                    </button>); })}
+                </div>
+                <button type="button" className="market-arrow" aria-label={t.nextCategory} onClick={() => setWardrobeIndex(index + 1)}>›</button>
+              </div>
+              <div className="wardrobe-current">
+                <strong>{current.name[lang]}</strong>
+                <span className="shop-price">🪙 {current.price}{isOwned ? ` · ✓ ${t.owned}` : ''}</span>
+                <div className="row gap wrap">
+                  {isOwned
+                    ? <button type="button" className="btn gold big grow" onClick={() => toggleEquip(current)}>{isEquipped ? t.unequip : t.equip}</button>
+                    : <button type="button" className="btn gold big grow" disabled={rewards.balance < current.price} onClick={() => buyItem(current)}>{t.buy} · 🪙 {current.price}</button>}
+                  {isOwned && <button type="button" className="btn ghost" onClick={() => refundItem(current)}>{t.refund}</button>}
+                </div>
+              </div>
+            </>
+          )}
+        </section>
+      );
+    }
+    // Cocina / alacena
+    const pantryFoods = FOOD_ITEMS.filter((food) => rewards.pantry[food.id] > 0);
+    return (
+      <section className="card pet-shop-screen kitchen-screen">
+        {shopHeader(`🍳 ${t.kitchen} · ${t.pantryShelf}`)}
+        <div className="pet-shop-menu-pet small">
+          <img src={currentPetImage} alt={petName} className="pet-shop-menu-img" />
+          <span className="luna-moon" aria-hidden="true">🌙</span>
+        </div>
+        {pantryFoods.length === 0 ? (
+          <>
+            <p className="empty">{t.emptyPantry}</p>
+            <button type="button" className="btn gold big" onClick={() => { setMarketCategory('food'); setPetShopView('market'); }}>🛒 {t.goMarket}</button>
+          </>
+        ) : (
+          <div className="market-shelves">
+            {pantryFoods.map((food) => (
+              <button key={food.id} type="button" className="market-item" disabled={care.sleeping} onClick={() => feedSky(food)}>
+                <span className="market-icon">{food.icon}</span>
+                <strong>{food.name[lang]}</strong>
+                <span className="owned-label">{t.youHave}: {rewards.pantry[food.id]} · {t.giveFromPantry}</span>
+              </button>
+            ))}
+          </div>
+        )}
+      </section>
     );
   };
   const petPhotoSettings = (
@@ -2924,7 +3094,8 @@ export default function App() {
           </>
         )}
 
-        {tab === 'pet' && petEnabled && (
+        {tab === 'pet' && petEnabled && petShopView && renderPetShop()}
+        {tab === 'pet' && petEnabled && !petShopView && (
           <>
             <section className="card sky-card pet-stage-card">
               <div className={`sky-photo-wrap has-luna-moon ${care.sleeping ? 'sky-sleeping' : ''} ${showering ? 'sky-showering' : ''} ${customShowerFrame ? 'custom-shower-frame' : ''}`}>
@@ -2937,7 +3108,7 @@ export default function App() {
                     'pet-alive-stage',
                   )}
                 </button>
-                {petSparkles}<span className="luna-moon" role="img" aria-label={t.lunaMoon} title={t.lunaMoon}>🌙</span>
+                {petSparkles}<button type="button" className="pet-cart-fab" aria-label={t.shopMenu} onClick={() => setPetShopView('menu')}>🛒{cart.length > 0 && <span className="pet-cart-badge">{cart.reduce((n, e) => n + e.qty, 0)}</span>}</button><span className="luna-moon" role="img" aria-label={t.lunaMoon} title={t.lunaMoon}>🌙</span>
                 {renderPetBubble()}
                 {showerBubbles}
                 {renderPetHearts('stage')}
@@ -2968,7 +3139,7 @@ export default function App() {
               </div>
               <h3 className="care-actions-title">{withPetName(t.careActions)}</h3>
               <div className="care-actions-grid">
-                <a className="care-action-btn" href="#sky-food"><span className="care-action-icon"><Icon name="bowl" size={26} /></span>{t.food}</a>
+                <button type="button" className="care-action-btn" onClick={() => setPetShopView('kitchen')}><span className="care-action-icon"><Icon name="bowl" size={26} /></span>{t.food}</button>
                 <button type="button" className="care-action-btn" disabled={care.sleeping} onClick={bathSky}><span className="care-action-icon"><Icon name="shower" size={26} /></span>{t.bath}</button>
                 <button type="button" className="care-action-btn" onClick={toggleSleepSky}><span className="care-action-icon"><Icon name="moon" size={26} /></span>{care.sleeping ? t.wakeUp : t.sleep}</button>
                 <button type="button" className="care-action-btn" disabled={care.sleeping || skyGame.active} onClick={startPlaySky}><span className="care-action-icon"><Icon name="ball" size={26} /></span>{t.play}</button>
@@ -3002,48 +3173,6 @@ export default function App() {
               <p className="hint">{t.rewardOnlyToday}</p>
             </section>
 
-            <section className="card pet-market-card" id="sky-food">
-              <div className="row between wrap"><h2 className="section-h"><span className="h-icon"><Icon name="sparkle" size={18} /></span>🛒 {t.market}</h2><span className="hint">{t.swipeHint}</span></div>
-              {[['food',t.shopFood],['clothes',t.shopClothes],['accessories',t.shopAccessories],['beds',t.shopBeds],['things',t.shopThings]].map(([group,label]) => (
-                <div key={group}><h3 className="shop-group-h">{label}</h3>
-                <div className="shop-carousel" aria-label={label}>
-                  {group==='food' && FOOD_ITEMS.map((food)=>{const inCart=cart.find((e)=>e.kind==='food'&&e.id===food.id);return (
-                    <div key={food.id} className="shop-item carousel-item"><span className="shop-icon">{food.icon}</span><strong>{food.name[lang]}</strong><small>🥣 +{food.hunger} · 💛 +{food.happiness}</small><span className="owned-label">{t.youHave}: {rewards.pantry[food.id]||0}</span><span className="shop-price">🪙 {food.price}</span>
-                    <button type="button" className="btn gold small" onClick={()=>addToCart('food',food)}>🛒 {inCart?`${t.inCart} ×${inCart.qty}`:t.addToCart}</button></div>);})}
-                  {SHOP_ITEMS.filter((item)=>item.group===group).map((item)=>{const isOwned=rewards.owned.includes(item.id);const inCart=cart.some((e)=>e.kind==='item'&&e.id===item.id);return (
-                    <div key={item.id} className="shop-item carousel-item">{SKY_OUTFITS[item.id]?<img className="shop-thumb" src={SKY_OUTFITS[item.id]} alt={item.name[lang]}/>:BED_IMAGES[item.id]?<img className="shop-thumb" src={BED_IMAGES[item.id]} alt={item.name[lang]}/>:<span className="shop-icon">{item.icon}</span>}
-                    <strong>{item.name[lang]}</strong><small>{item.desc[lang]}</small><span className="shop-price">🪙 {item.price}</span>
-                    {isOwned?<span className="owned-label">✓ {t.owned}</span>:<button type="button" className="btn gold small" disabled={inCart} onClick={()=>addToCart('item',item)}>🛒 {inCart?t.inCart:t.addToCart}</button>}</div>);})}
-                </div></div>))}
-            </section>
-
-            <section className="card pet-cart-card">
-              <h2 className="section-h">🛒 {t.cart} {cart.length?`(${cart.reduce((n,e)=>n+e.qty,0)})`:''}</h2>
-              {cart.length===0?<p className="empty">{t.emptyCart}</p>:<>
-                <ul className="cart-list">{cart.map((entry)=>{const item=entry.kind==='food'?FOOD_ITEMS.find((f)=>f.id===entry.id):SHOP_ITEMS.find((i)=>i.id===entry.id);if(!item)return null;return <li key={`${entry.kind}-${entry.id}`} className="cart-row"><span>{item.icon} {item.name[lang]}{entry.qty>1?` ×${entry.qty}`:''}</span><strong>🪙 {item.price*entry.qty}</strong><button type="button" className="icon-btn small" aria-label={t.delete} onClick={()=>setCart(cart.filter((e)=>e!==entry))}>×</button></li>;})}</ul>
-                <div className="row between"><strong>{t.total}: 🪙 {cart.reduce((sum,e)=>{const item=e.kind==='food'?FOOD_ITEMS.find((f)=>f.id===e.id):SHOP_ITEMS.find((i)=>i.id===e.id);return sum+(item?item.price*e.qty:0);},0)}</strong><span className="hint">{t.skyBalance}: {rewards.balance}</span></div>
-                <div className="row gap wrap"><button type="button" className="btn gold big grow" disabled={rewards.balance<cart.reduce((sum,e)=>{const item=e.kind==='food'?FOOD_ITEMS.find((f)=>f.id===e.id):SHOP_ITEMS.find((i)=>i.id===e.id);return sum+(item?item.price*e.qty:0);},0)} onClick={checkoutCart}>{t.checkout}</button><button type="button" className="btn ghost" onClick={()=>setCart([])}>{t.clearCart}</button></div>
-              </>}
-            </section>
-
-            <section className="card pet-pantry-card">
-              <div className="row between wrap"><h2 className="section-h">🧺 {t.pantryShelf}</h2><span className="hint">{t.swipeHint}</span></div>
-              {FOOD_ITEMS.every((food)=>!(rewards.pantry[food.id]>0))?<p className="empty">{t.emptyPantry}</p>:
-              <div className="shop-carousel">{FOOD_ITEMS.filter((food)=>rewards.pantry[food.id]>0).map((food)=>(
-                <div key={food.id} className="shop-item carousel-item"><span className="shop-icon">{food.icon}</span><strong>{food.name[lang]}</strong><span className="owned-label">{t.youHave}: {rewards.pantry[food.id]}</span>
-                <button type="button" className="btn gold small" disabled={care.sleeping} onClick={()=>feedSky(food)}>{t.giveFromPantry}</button></div>))}</div>}
-            </section>
-
-            <section className="card pet-wardrobe-card">
-              <div className="row between wrap"><h2 className="section-h">👗 {t.wardrobe}</h2><span className="hint">{t.swipeHint}</span></div>
-              {rewards.owned.length===0?<p className="empty">{t.emptyWardrobe}</p>:
-              <div className="shop-carousel">{SHOP_ITEMS.filter((item)=>rewards.owned.includes(item.id)).map((item)=>{const isEquipped=rewards.equipped.includes(item.id);return (
-                <div key={item.id} className="shop-item carousel-item">{SKY_OUTFITS[item.id]?<img className="shop-thumb" src={SKY_OUTFITS[item.id]} alt={item.name[lang]}/>:BED_IMAGES[item.id]?<img className="shop-thumb" src={BED_IMAGES[item.id]} alt={item.name[lang]}/>:<span className="shop-icon">{item.icon}</span>}
-                <strong>{item.name[lang]}</strong>{isEquipped&&<span className="owned-label">✓ {t.equipped}</span>}
-                <div className="row gap wrap shop-actions"><button type="button" className="btn gold small" onClick={()=>toggleEquip(item)}>{isEquipped?t.unequip:t.equip}</button><button type="button" className="btn ghost small" onClick={()=>refundItem(item)}>{t.refund}</button></div></div>);})}</div>}
-            </section>
-
-            
           </>
         )}
 
