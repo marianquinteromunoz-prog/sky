@@ -8,6 +8,7 @@ import {
 import { doc, onSnapshot, setDoc } from 'firebase/firestore';
 import { auth, db, isFirebaseConfigured } from './firebase.js';
 import skyCharacterImage from './assets/sky-character.webp'; // Sky 3D realista aprobada, recortada sin fondo: personaje, no foto
+import skyBabyImage from './assets/sky-baby.webp'; // Sky bebé primera pantalla Mascota, como Angela (2026-12-30)
 import skyBandanaImage from './assets/sky-bandana.webp';
 import skyHappyImage from './assets/sky-happy.webp';
 import skyEatingImage from './assets/sky-eating.webp';
@@ -3121,12 +3122,18 @@ export default function App() {
                 <button type="button" className="sky-photo-btn" onClick={petSky} aria-label={petName}>
                   {alivePet(
                     <img
-                      key={`${skyReaction.id}-${showering ? 'shower' : 'normal'}`} src={currentPetImage} alt={petName}
-                      className={`sky-photo character-img ${isSkyCharacter ? 'is-character' : ''} ${petProfile.useCustom ? 'pet-custom-photo' : ''} ${petAnimClass}`}
+                      key={`${skyReaction.id}-${showering ? 'shower' : 'normal'}`} src={isSkyCharacter ? skyBabyImage : currentPetImage} alt={petName}
+                      className={`sky-photo character-img ${isSkyCharacter ? 'is-character is-baby' : ''} ${petProfile.useCustom ? 'pet-custom-photo' : ''} ${petAnimClass}`}
                     />,
                     'pet-alive-stage',
                   )}
                 </button>
+                <span className="pet-scene-decor" aria-hidden="true"><i className="pet-arch" /><i className="pet-hills" /><i className="pet-railing" /><i className="pet-floor" /><i className="pet-rug" /><i className="pet-tree pet-tree-left">🌲</i><i className="pet-tree pet-tree-right">🌲</i></span>
+                <div className="pet-hud">
+                  <span className="pet-hud-coins">{rewards.balance} <i aria-hidden="true">🪙</i></span>
+                  <span className="pet-hud-level" aria-label={`${t.streak}: ${streak}`}>{streak + 1}</span>
+                  <button type="button" className="pet-hud-chat" aria-label={petName} onClick={() => { const phrases = t.petPhrases || []; const text = phrases[Math.floor(Math.random() * phrases.length)] || ''; if (text) setPetBubble({ id: Date.now(), text }); }}>💬</button>
+                </div>
                 {petSparkles}<button type="button" className="pet-cart-fab" aria-label={t.shopMenu} onClick={() => setPetShopView('menu')}>🛒{cart.length > 0 && <span className="pet-cart-badge">{cart.reduce((n, e) => n + e.qty, 0)}</span>}</button>{<span className="luna-moon character-moon" role="img" aria-label={t.lunaMoon} title={t.lunaMoon}>🌙</span>}
                 {renderPetBubble()}
                 {showerBubbles}
@@ -3146,10 +3153,24 @@ export default function App() {
                   </div>
                 )}
               </div>
-              <h2 className="pet-name-big">{petName} <span className="brand-spark">✦</span></h2>
-              <p className="pet-state-pill"><Icon name="heart" size={15} /> {petStateText}</p>
-              <p className="hint">{t.tapToPet}</p>
-              {skyReaction.message && <p className="sky-reaction">{withPetName(skyReaction.message)}</p>}
+              <nav className="pet-needs-bar" aria-label={withPetName(t.careActions)}>
+                {[
+                  ['happy', '😊', t.needHappy, care.happiness],
+                  ['food', '🍽️', t.needFood, care.hunger],
+                  ['bath', '🚿', t.needBath, care.cleanliness],
+                  ['sleep', '🌙', t.needSleep, care.energy],
+                  ['play', '🎾', t.needPlay, (care.happiness + care.energy) / 2],
+                ].map(([id, icon, label, value]) => (
+                  <button key={id} type="button" aria-pressed={petSpace === id}
+                    className={petSpace === id ? 'pet-need-tile active' : 'pet-need-tile'}
+                    onClick={() => setPetSpace(id)}>
+                    <span className="pet-need-fill" aria-hidden="true" style={{ height: `${Math.max(0, Math.min(100, value))}%` }} />
+                    <span className="pet-need-icon">{icon}</span>
+                    <strong>{Math.round(value)}%</strong>
+                    <small>{label}</small>
+                  </button>
+                ))}
+              </nav>
               <div className={`pet-space pet-space-${petSpace}`}>
                 {petSpace === 'happy' && (
                   <>
@@ -3226,26 +3247,6 @@ export default function App() {
                   </>
                 )}
               </div>
-              <nav className="pet-needs-bar" aria-label={withPetName(t.careActions)}>
-                {[
-                  ['happy', '😊', t.needHappy, care.happiness],
-                  ['food', '🍽️', t.needFood, care.hunger],
-                  ['bath', '🚿', t.needBath, care.cleanliness],
-                  ['sleep', '🌙', t.needSleep, care.energy],
-                  ['play', '🎾', t.needPlay, (care.happiness + care.energy) / 2],
-                ].map(([id, icon, label, value]) => (
-                  <button key={id} type="button" aria-pressed={petSpace === id}
-                    className={petSpace === id ? 'pet-need-tile active' : 'pet-need-tile'}
-                    onClick={() => setPetSpace(id)}>
-                    <span className="pet-need-icon">{icon}</span>
-                    <strong>{Math.round(value)}%</strong>
-                    <small>{label}</small>
-                    <span className="pet-need-meter"><i style={{ width: `${Math.max(0, Math.min(100, value))}%` }} /></span>
-                  </button>
-                ))}
-              </nav>
-              <p className="sky-balance">🪙 {t.skyBalance}: {rewards.balance} {t.coins}</p>
-              <p className="hint">{t.rewardOnlyToday}</p>
             </section>
 
           </>
