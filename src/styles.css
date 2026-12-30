@@ -2284,3 +2284,68 @@ input::placeholder, textarea::placeholder { color: var(--muted); opacity: .85; }
 .pet-need-meter i{display:block;height:100%;border-radius:99px;background:var(--accent)}
 .pet-need-tile.active .pet-need-meter i{background:var(--on-accent)}
 @media(max-width:430px){.pet-needs-bar{gap:5px;padding:7px}.pet-need-icon{font-size:22px}.pet-need-tile strong{font-size:.82rem}.pet-need-tile small{font-size:.6rem}.kitchen-plate{flex-basis:104px}}
+
+/* Simple referencia Finch sin copiar (2026-12-30): mascota grande, aire,
+   tarjetas grandes, navegación clara. Estilo oscuro dorado de Sky. */
+.content{gap:18px}
+.card{border-radius:26px;padding:20px}
+/* Hoy: escena grande arriba */
+.simple-hero{display:block;padding:0;overflow:hidden}
+.simple-hero-scene{display:block;width:100%;padding:0;border:0;background:radial-gradient(420px 300px at 50% 68%,var(--glow),transparent 70%),linear-gradient(180deg,var(--card-2),var(--card));cursor:pointer}
+.simple-hero-scene .pet-thumb-wrap{display:block;position:relative}
+.simple-hero-img{width:100%;height:min(52vh,430px);min-height:300px;object-fit:cover;object-position:50% 63%;border:0;border-radius:0;box-shadow:none;display:block}
+.simple-hero-empty{display:grid;place-items:center;height:220px;font-size:72px;cursor:default}
+.simple-hero-bottom{padding:16px 20px 18px;display:grid;gap:10px}
+.simple-phrase{margin:0;text-align:center;font-size:1.25rem;color:var(--accent-light)}
+.simple-progress-row{display:flex;align-items:center;gap:12px}
+.simple-progress{flex:1;height:14px;border-radius:999px;overflow:hidden}
+.simple-progress>div{height:100%;border-radius:999px;transition:width .4s ease}
+.simple-goals-left{margin:0;text-align:center;font-weight:800;font-size:1.05rem}
+/* Fecha ligera, sin tarjeta */
+.simple-date-nav{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 4px}
+.simple-date-nav .date-title{margin:0;font-size:1.15rem;text-align:center}
+/* Tarjetas grandes de hábitos/clases/tareas */
+.simple-day-list{gap:14px;margin-top:14px}
+.simple-day-item{display:block}
+.simple-day-item .habit{min-height:84px;border-radius:24px;padding:16px;gap:14px;align-items:center}
+.simple-day-item .habit-icon{width:60px;height:60px;font-size:1.7rem}
+.simple-day-item .habit-title{font-size:1.15rem;font-weight:800}
+.simple-day-item .habit-time{display:block;margin-top:3px;color:var(--muted);font-size:.92rem}
+.simple-day-item .check.big-check{width:58px;height:58px;flex:none}
+.timeline-card,.week-selected-card{background:transparent;border:0;box-shadow:none;padding:4px 0}
+.add-habit-btn{min-height:60px;border-radius:999px;font-size:1.1rem}
+/* Ánimo compacto */
+.mood-picker-card .hint{display:none}
+.mood-grid{gap:10px}
+/* Semana: menos cargada */
+.tab-week .mood-card,.tab-week .free-day-card{display:none}
+.week-summary{padding:20px}
+.week-circles{gap:6px}
+.week-circle{width:52px;height:52px}
+/* Estudiante / Cuaderno con aire */
+.student-hero{padding:18px 20px}
+.student-thumb,.notebook-thumb{width:96px;height:96px;object-fit:cover;object-position:50% 60%;border-radius:22px}
+.student-tiles{gap:14px}
+.student-tile{min-height:118px;border-radius:26px}
+.notebook-sky{justify-content:center;text-align:center;flex-direction:column;gap:8px}
+.notebook-card>.hint{display:none}
+.notebook-grid{gap:14px}
+/* Mascota: Sky 3D grande, sin doble lunita sobre la imagen nueva */
+.sky-photo{object-position:50% 62%}
+.pet-stage-card .sky-photo-wrap{width:min(100%,460px);max-width:460px}
+.pet-name-big{margin-top:14px}
+/* Navegación clara */
+.bottom-nav{padding:8px 6px calc(8px + env(safe-area-inset-bottom));background:var(--card)}
+.nav-btn{border-radius:18px;padding:7px 2px;gap:3px;font-weight:700}
+.nav-btn.active{background:var(--gold-soft)}
+.nav-btn.active .nav-icon{width:44px;height:44px}
+@media(max-width:430px){
+  .card{padding:17px}
+  .simple-hero{padding:0}
+  .simple-hero-img{height:360px;min-height:320px}
+  .simple-day-item .habit{padding:14px}
+  .simple-day-item .habit-icon{width:54px;height:54px}
+  .simple-day-item .check.big-check{width:54px;height:54px}
+}
+@media(min-width:768px){.simple-hero-img{height:460px}}
+@media(prefers-reduced-motion:reduce){.simple-progress>div{transition:none}}

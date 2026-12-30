@@ -7,7 +7,7 @@ import {
 } from 'firebase/auth';
 import { doc, onSnapshot, setDoc } from 'firebase/firestore';
 import { auth, db, isFirebaseConfigured } from './firebase.js';
-import skyImage from './assets/sky.webp';
+import skyImage from './assets/sky-3d.webp'; // Sky 3D realista aprobada por Marian (con su lunita)
 import skyBandanaImage from './assets/sky-bandana.webp';
 import skyHappyImage from './assets/sky-happy.webp';
 import skyEatingImage from './assets/sky-eating.webp';
@@ -315,7 +315,7 @@ const TEXT = {
     aiPetText: 'Si conectas Sky con Muse, tu Muse puede crear el personaje tierno de tu mascota desde esta foto, solo para ti, privado en tu cuenta: tu Muse no comparte tu foto ni tu personaje con nadie. Sin conectar, tu foto queda como tu mascota animada con su marco tierno. La conexión con Muse todavía no está activa en Sky: es la siguiente fase, igual de simple y privada que en My Wallet.',
     characterWaiting: 'Foto lista: cuando conectes Sky con Muse, tu Muse podrá crear su personaje.',
     characterReady: 'Personaje creado por tu Muse. 💛',
-    yourDay: 'Tu día', weekProgress: 'Progreso de la semana', freeDay: 'Día libre',
+    yourDay: 'Tu día', goalsLeft: 'cosas por hoy', goalLeft: 'cosa por hoy', allDoneToday: '¡Todo hecho por hoy! 💛', weekProgress: 'Progreso de la semana', freeDay: 'Día libre',
     freeDayNote: 'Sin castigo, solo descanso y recargar energía 💛', doingGreat: '¡Vas muy bien!',
     weekHabits: 'Hábitos de la semana', mySubjects: 'Mis materias', inCourse: 'en curso',
     nextExam: 'Próximo examen', noExam: 'Sin exámenes próximos. Respira tranquila. 💛',
@@ -458,7 +458,7 @@ const TEXT = {
     aiPetText: 'If you connect Sky with Muse, your Muse can create the cute character of your pet from this photo, just for you, private in your account: your Muse never shares your photo or character with anyone. Without connecting, your photo stays as your animated pet in its cute frame. The Muse connection is not active in Sky yet: it is the next phase, as simple and private as in My Wallet.',
     characterWaiting: 'Photo ready: when you connect Sky with Muse, your Muse can create their character.',
     characterReady: 'Character created by your Muse. 💛',
-    yourDay: 'Your day', weekProgress: 'Week progress', freeDay: 'Day off',
+    yourDay: 'Your day', goalsLeft: 'things left today', goalLeft: 'thing left today', allDoneToday: 'All done for today! 💛', weekProgress: 'Week progress', freeDay: 'Day off',
     freeDayNote: 'No punishment, just rest and recharge 💛', doingGreat: 'You are doing great!',
     weekHabits: 'Habits this week', mySubjects: 'My subjects', inCourse: 'in progress',
     nextExam: 'Next exam', noExam: 'No upcoming exams. Breathe easy. 💛',
@@ -2624,34 +2624,35 @@ export default function App() {
 
         {tab === 'today' && (
           <>
-            <p className="phrase phrase-center">{phrase}</p>
-            <section className="card hero-card">
-              {petEnabled && (
-                <button type="button" className="sky-hero" onClick={() => setTab('pet')} aria-label={petName}>
+            <section className="card hero-card simple-hero">
+              {petEnabled ? (
+                <button type="button" className="sky-hero simple-hero-scene" onClick={() => setTab('pet')} aria-label={petName}>
                   <span className="pet-thumb-wrap">
-                    {alivePet(<img key={skyReaction.id} src={currentPetImage} alt={petName} className={`sky-thumb ${petAnimClass}`} />, 'pet-alive-thumb')}
+                    {alivePet(<img key={skyReaction.id} src={currentPetImage} alt={petName} className={`sky-thumb simple-hero-img ${petAnimClass}`} />, 'pet-alive-thumb')}
                     {petSparkles}
                     {renderPetBubble(true)}
                     {renderPetHearts('today')}
                   </span>
                 </button>
+              ) : (
+                <div className="simple-hero-scene simple-hero-empty" aria-hidden="true"><span>🌙</span></div>
               )}
-              <div className="hero-main">
-                <span className="hero-kicker">{t.today}</span>
-                <strong className="hero-title">{t.progress}</strong>
-                <div className="progress-bar"><div style={{ width: `${progress}%` }} /></div>
-                <span className="hero-sub">{doneCount} {t.doneOf} {dayHabits.length} {t.completed} · {progress}%</span>
-                <p className="hint gentle-note">{t.gentleStreak}</p>
-              </div>
-              <div className="streak-box">
-                <span className="streak-flame"><Icon name="flame" size={30} /></span>
-                <strong>{streak}</strong>
-                <span>{streak === 1 ? t.day : t.days}</span>
-                <small>{t.streak}</small>
+              <div className="simple-hero-bottom">
+                <p className="phrase simple-phrase">{phrase}</p>
+                <div className="simple-progress-row">
+                  <div className="progress-bar simple-progress"><div style={{ width: `${progress}%` }} /></div>
+                  <strong>{doneCount}/{dayHabits.length}</strong>
+                </div>
+                <p className="simple-goals-left">
+                  {dayHabits.length - doneCount > 0
+                    ? `${dayHabits.length - doneCount} ${dayHabits.length - doneCount === 1 ? t.goalLeft : t.goalsLeft}`
+                    : t.allDoneToday}
+                  {streak > 0 ? ` · 🔥 ${streak} ${streak === 1 ? t.day : t.days}` : ''}
+                </p>
               </div>
             </section>
 
-            <section className="date-nav card">
+            <section className="date-nav simple-date-nav">
               <button type="button" className="icon-btn" aria-label="←" onClick={() => setSelectedDate(addDaysKey(selectedDate, -1))}>‹</button>
               <div className="date-center">
                 <h1 className="date-title">{prettyDate}</h1>
@@ -2671,29 +2672,26 @@ export default function App() {
                 {timeline.map((entry) => {
                   if (entry.kind === 'class') { const subject = data.subjects.find((sub) => sub.id === entry.item.subjectId); return (
                     <li key={`class-${entry.item.id}`} className="timeline-item simple-day-item">
-                      <span className="timeline-time">{timeRange(entry.item.startTime, entry.item.endTime)}</span>
                       <button type="button" className="habit class-row grow" onClick={() => setClassForm({ ...entry.item })}>
                         <span className="habit-icon"><Icon name="grad" size={24} /></span>
-                        <span className="habit-text"><span className="habit-title">{subject ? subject.name : t.classes}</span>{entry.item.place ? <span className="habit-time">{entry.item.place}</span> : null}</span>
+                        <span className="habit-text"><span className="habit-title">{subject ? subject.name : t.classes}</span><span className="habit-time">🕐 {timeRange(entry.item.startTime, entry.item.endTime)}{entry.item.place ? ` · ${entry.item.place}` : ''}</span></span>
                       </button></li>); }
                   if (entry.kind === 'task') { const task = entry.task; const subject = data.subjects.find((sub) => sub.id === task.subjectId); return (
                     <li key={`task-${task.id}`} className="timeline-item simple-day-item">
-                      <span className="timeline-time">{task.time || t.noTime}</span>
                       <div className={task.done ? 'habit done grow' : 'habit grow'}>
                         <button type="button" className="habit-main" onClick={() => setTaskForm({ ...task })}>
                           <span className="habit-icon">{task.type === 'exam' ? '🎓' : task.type === 'delivery' ? '📦' : '📝'}</span>
-                          <span className="habit-text"><span className="habit-title">{task.title}</span><span className="habit-time">{t[task.type]}{subject ? ` · ${subject.name}` : ''}</span></span>
+                          <span className="habit-text"><span className="habit-title">{task.title}</span><span className="habit-time">🕐 {task.time || t.noTime} · {t[task.type]}{subject ? ` · ${subject.name}` : ''}</span></span>
                         </button>
                         <button type="button" className="check big-check" aria-label={task.title} onClick={() => update({ tasks: data.tasks.map((item) => (item.id === task.id ? { ...item, done: !item.done } : item)) })}>{task.done ? '✓' : ''}</button>
                       </div></li>); }
                   const habit = entry.habit; const done = Boolean(data.completions[selectedDate]?.[habit.id]); return (
                     <li key={habit.id} className="timeline-item simple-day-item">
-                      <span className="timeline-time">{timeRange(habit.time, habit.endTime) || t.noTime}</span>
                       <div className={done ? 'habit done grow' : 'habit grow'}>
                         <button type="button" className="habit-main" onClick={() => openHabitForm({ reminderTime: '', endTime: '', ...habit })}>
                           <span className="habit-icon">{habit.icon || '✨'}</span>
                           <span className="habit-text"><span className="habit-title">{habit.title}</span>
-                            {habit.reminderTime ? <span className="habit-time">🔔 {habit.reminderTime}</span> : null}
+                            <span className="habit-time">🕐 {timeRange(habit.time, habit.endTime) || t.noTime}{habit.reminderTime ? ` · 🔔 ${habit.reminderTime}` : ''}</span>
                             {petEnabled && <span className="coin-tag"><Icon name="coin" size={14} /> +{habitCoins(habit)} {t.coins}</span>}</span>
                         </button>
                         <button type="button" className="check big-check" aria-label={habit.title} onClick={() => toggleHabit(habit.id)}>{done ? '✓' : ''}</button>
@@ -2797,9 +2795,9 @@ export default function App() {
                 const tasks = (studentEnabled ? data.tasks || [] : []).filter((task)=>task.date===selectedDate);
                 if (!habits.length && !classes.length && !tasks.length) return <p className="empty">{t.emptyDay}</p>;
                 return <ol className="timeline simple-day-list">
-                  {classes.map((item)=>{const subject=data.subjects.find((sub)=>sub.id===item.subjectId);return <li key={`wc-${item.id}`} className="timeline-item simple-day-item"><span className="timeline-time">{timeRange(item.startTime,item.endTime)}</span><button type="button" className="habit class-row grow" onClick={()=>setClassForm({...item})}><span className="habit-icon"><Icon name="grad" size={24}/></span><span className="habit-text"><span className="habit-title">{subject?subject.name:t.classes}</span></span></button></li>;})}
-                  {tasks.map((task)=><li key={`wt-${task.id}`} className="timeline-item simple-day-item"><span className="timeline-time">{task.time||t.noTime}</span><div className={task.done?'habit done grow':'habit grow'}><button type="button" className="habit-main" onClick={()=>setTaskForm({...task})}><span className="habit-icon">{task.type==='exam'?'🎓':'📝'}</span><span className="habit-text"><span className="habit-title">{task.title}</span><span className="habit-time">{t[task.type]}</span></span></button><button type="button" className="check big-check" aria-label={task.title} onClick={()=>update({tasks:data.tasks.map((item)=>(item.id===task.id?{...item,done:!item.done}:item))})}>{task.done?'✓':''}</button></div></li>)}
-                  {habits.map((habit)=>{const done=Boolean(data.completions[selectedDate]?.[habit.id]);return <li key={habit.id} className="timeline-item simple-day-item"><span className="timeline-time">{timeRange(habit.time,habit.endTime)||t.noTime}</span><div className={done?'habit done grow':'habit grow'}><button type="button" className="habit-main" onClick={()=>openHabitForm({reminderTime:'',endTime:'',...habit})}><span className="habit-icon">{habit.icon||'✨'}</span><span className="habit-text"><span className="habit-title">{habit.title}</span>{petEnabled&&<span className="coin-tag"><Icon name="coin" size={14}/> +{habitCoins(habit)} {t.coins}</span>}</span></button><button type="button" className="check big-check" aria-label={habit.title} onClick={()=>toggleHabit(habit.id)}>{done?'✓':''}</button></div></li>;})}
+                  {classes.map((item)=>{const subject=data.subjects.find((sub)=>sub.id===item.subjectId);return <li key={`wc-${item.id}`} className="timeline-item simple-day-item"><button type="button" className="habit class-row grow" onClick={()=>setClassForm({...item})}><span className="habit-icon"><Icon name="grad" size={24}/></span><span className="habit-text"><span className="habit-title">{subject?subject.name:t.classes}</span><span className="habit-time">🕐 {timeRange(item.startTime,item.endTime)}</span></span></button></li>;})}
+                  {tasks.map((task)=><li key={`wt-${task.id}`} className="timeline-item simple-day-item"><div className={task.done?'habit done grow':'habit grow'}><button type="button" className="habit-main" onClick={()=>setTaskForm({...task})}><span className="habit-icon">{task.type==='exam'?'🎓':'📝'}</span><span className="habit-text"><span className="habit-title">{task.title}</span><span className="habit-time">🕐 {task.time||t.noTime} · {t[task.type]}</span></span></button><button type="button" className="check big-check" aria-label={task.title} onClick={()=>update({tasks:data.tasks.map((item)=>(item.id===task.id?{...item,done:!item.done}:item))})}>{task.done?'✓':''}</button></div></li>)}
+                  {habits.map((habit)=>{const done=Boolean(data.completions[selectedDate]?.[habit.id]);return <li key={habit.id} className="timeline-item simple-day-item"><div className={done?'habit done grow':'habit grow'}><button type="button" className="habit-main" onClick={()=>openHabitForm({reminderTime:'',endTime:'',...habit})}><span className="habit-icon">{habit.icon||'✨'}</span><span className="habit-text"><span className="habit-title">{habit.title}</span><span className="habit-time">🕐 {timeRange(habit.time,habit.endTime)||t.noTime}</span>{petEnabled&&<span className="coin-tag"><Icon name="coin" size={14}/> +{habitCoins(habit)} {t.coins}</span>}</span></button><button type="button" className="check big-check" aria-label={habit.title} onClick={()=>toggleHabit(habit.id)}>{done?'✓':''}</button></div></li>;})}
                 </ol>; })()}
             </section>
             <section className="card free-day-card">
@@ -3109,7 +3107,7 @@ export default function App() {
                     'pet-alive-stage',
                   )}
                 </button>
-                {petSparkles}<button type="button" className="pet-cart-fab" aria-label={t.shopMenu} onClick={() => setPetShopView('menu')}>🛒{cart.length > 0 && <span className="pet-cart-badge">{cart.reduce((n, e) => n + e.qty, 0)}</span>}</button><span className="luna-moon" role="img" aria-label={t.lunaMoon} title={t.lunaMoon}>🌙</span>
+                {petSparkles}<button type="button" className="pet-cart-fab" aria-label={t.shopMenu} onClick={() => setPetShopView('menu')}>🛒{cart.length > 0 && <span className="pet-cart-badge">{cart.reduce((n, e) => n + e.qty, 0)}</span>}</button>{(petProfile.useCustom || equippedClothing || rewards.equipped.includes('bandana') || petPose || showering) && <span className="luna-moon" role="img" aria-label={t.lunaMoon} title={t.lunaMoon}>🌙</span>}
                 {renderPetBubble()}
                 {showerBubbles}
                 {renderPetHearts('stage')}
