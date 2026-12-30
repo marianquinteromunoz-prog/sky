@@ -1141,6 +1141,8 @@ export default function App() {
   const [wardrobeIndex, setWardrobeIndex] = useState(0);
   const [basketFall, setBasketFall] = useState(null);
   const [petSpace, setPetSpace] = useState('happy'); // happy | food | bath | sleep | play
+  const [eatingFood, setEatingFood] = useState(null); // { id, foodId, icon, hunger }
+  const foodPlatesRef = useRef(null);
   const [moodOpen, setMoodOpen] = useState(false);
   const [skyReaction, setSkyReaction] = useState({ id: 0, message: '', kind: '' });
   const [petReactionPose, setPetReactionPose] = useState('');
@@ -1786,7 +1788,10 @@ export default function App() {
         lastAt: new Date().toISOString(),
       },
     });
-    setSkyReaction({ id: Date.now(), message: t.yummy, kind: 'feed' });
+    const eatId = Date.now();
+    setEatingFood({ id: eatId, foodId: food.id, icon: food.icon, hunger: food.hunger });
+    setTimeout(() => setEatingFood((cur) => (cur && cur.id === eatId ? null : cur)), 3000);
+    setSkyReaction({ id: eatId, message: t.yummy, kind: 'feed' });
   }
 
   function petSky() {
@@ -3118,17 +3123,65 @@ export default function App() {
         {tab === 'pet' && petEnabled && !petShopView && (
           <>
             <section className="sky-card pet-stage-card character-stage">
-              <div className={`sky-photo-wrap character-scene pet-character-scene has-luna-moon ${care.sleeping ? 'sky-sleeping' : ''} ${showering ? 'sky-showering' : ''} ${customShowerFrame ? 'custom-shower-frame' : ''}`}>
+              <div className={`sky-photo-wrap character-scene pet-character-scene has-luna-moon ${petSpace === 'food' ? 'is-food-scene' : ''} ${care.sleeping ? 'sky-sleeping' : ''} ${showering ? 'sky-showering' : ''} ${customShowerFrame ? 'custom-shower-frame' : ''}`}>
                 <button type="button" className="sky-photo-btn" onClick={petSky} aria-label={petName}>
                   {alivePet(
                     <img
-                      key={`${skyReaction.id}-${showering ? 'shower' : 'normal'}`} src={isSkyCharacter ? skyBabyImage : currentPetImage} alt={petName}
-                      className={`sky-photo character-img ${isSkyCharacter ? 'is-character is-baby' : ''} ${petProfile.useCustom ? 'pet-custom-photo' : ''} ${petAnimClass}`}
+                      key={`${skyReaction.id}-${showering ? 'shower' : 'normal'}`} src={(isSkyCharacter || (petSpace === 'food' && !petProfile.useCustom && !showering)) ? skyBabyImage : currentPetImage} alt={petName}
+                      className={`sky-photo character-img ${(isSkyCharacter || (petSpace === 'food' && !petProfile.useCustom && !showering)) ? 'is-character is-baby' : ''} ${petProfile.useCustom ? 'pet-custom-photo' : ''} ${eatingFood ? 'is-eating' : ''} ${petAnimClass}`}
                     />,
                     'pet-alive-stage',
                   )}
                 </button>
                 <span className="pet-scene-decor" aria-hidden="true"><i className="pet-arch" /><i className="pet-hills" /><i className="pet-railing" /><i className="pet-floor" /><i className="pet-rug" /><i className="pet-tree pet-tree-left">🌲</i><i className="pet-tree pet-tree-right">🌲</i></span>
+                {petSpace === 'food' && (
+                  <>
+                    <span className="kitchen-scene-decor" aria-hidden="true">
+                      <i className="ks-window"><b>🌼</b></i>
+                      <i className="ks-cabinets" />
+                      <i className="ks-stove">🍳</i>
+                      <i className="ks-pot">🫖</i>
+                    </span>
+                    <div className="ks-table">
+                      <button type="button" className="ks-arrow ks-arrow-left" aria-label={t.prevCategory}
+                        onClick={() => foodPlatesRef.current?.scrollBy({ left: -240, behavior: 'smooth' })}>‹</button>
+                      <div className="ks-plates" ref={foodPlatesRef}>
+                        {(() => {
+                          const foods = FOOD_ITEMS.filter((food) => rewards.pantry[food.id] > 0 || (eatingFood && eatingFood.foodId === food.id));
+                          if (foods.length === 0) return (
+                            <div className="ks-empty">
+                              <p>{t.emptyPantry}</p>
+                              <button type="button" className="btn gold" onClick={() => { setMarketCategory('food'); setPetShopView('market'); }}>🛒 {t.goMarket}</button>
+                            </div>
+                          );
+                          return foods.map((food) => {
+                            const qty = rewards.pantry[food.id] || 0;
+                            const eatingThis = eatingFood && eatingFood.foodId === food.id;
+                            return (
+                              <button key={food.id} type="button" disabled={care.sleeping || !!eatingFood || qty === 0}
+                                className={`ks-plate${eatingThis ? ' plate-eating' : ''}`}
+                                aria-label={`${food.name[lang]} · ${t.plateQty}: ${qty}`}
+                                onClick={() => feedSky(food)}>
+                                <span className="ks-plate-dish"><span className="ks-plate-food">{food.icon}</span></span>
+                                <span className="ks-plate-qty">{qty}</span>
+                                <small>{food.name[lang]}</small>
+                              </button>
+                            );
+                          });
+                        })()}
+                      </div>
+                      <button type="button" className="ks-arrow ks-arrow-right" aria-label={t.nextCategory}
+                        onClick={() => foodPlatesRef.current?.scrollBy({ left: 240, behavior: 'smooth' })}>›</button>
+                    </div>
+                    {eatingFood && (
+                      <span key={`bites-${eatingFood.id}`} className="flying-bites" aria-hidden="true">
+                        <i>{eatingFood.icon}</i><i>{eatingFood.icon}</i><i>{eatingFood.icon}</i>
+                        <b className="bite-hearts">💛 ✨ 💛</b>
+                        <b className="bite-plus">+{eatingFood.hunger}% 🍽️</b>
+                      </span>
+                    )}
+                  </>
+                )}
                 <div className="pet-hud">
                   <span className="pet-hud-coins">{rewards.balance} <i aria-hidden="true">🪙</i></span>
                   <span className="pet-hud-level" aria-label={`${t.streak}: ${streak}`}>{streak + 1}</span>
@@ -3162,7 +3215,7 @@ export default function App() {
                   ['play', '🎾', t.needPlay, (care.happiness + care.energy) / 2],
                 ].map(([id, icon, label, value]) => (
                   <button key={id} type="button" aria-pressed={petSpace === id}
-                    className={petSpace === id ? 'pet-need-tile active' : 'pet-need-tile'}
+                    className={`${petSpace === id ? 'pet-need-tile active' : 'pet-need-tile'}${id === 'food' && eatingFood ? ' need-rising' : ''}`}
                     onClick={() => setPetSpace(id)}>
                     <span className="pet-need-fill" aria-hidden="true" style={{ height: `${Math.max(0, Math.min(100, value))}%` }} />
                     <span className="pet-need-icon">{icon}</span>
@@ -3181,23 +3234,7 @@ export default function App() {
                 )}
                 {petSpace === 'food' && (
                   <>
-                    <h3>🍳 {t.spaceFood}</h3>
                     <p className="hint">{t.kitchenTable}</p>
-                    <div className="kitchen-table">
-                      <span className="kitchen-decor" aria-hidden="true">🪟 🍳 🧂</span>
-                      <div className="kitchen-plates">
-                        {FOOD_ITEMS.filter((food) => rewards.pantry[food.id] > 0).length === 0
-                          ? <p className="empty">{t.emptyPantry}</p>
-                          : FOOD_ITEMS.filter((food) => rewards.pantry[food.id] > 0).map((food) => (
-                            <button key={food.id} type="button" className="kitchen-plate" disabled={care.sleeping} onClick={() => feedSky(food)}>
-                              <span className="kitchen-plate-food">{food.icon}</span>
-                              <strong>{food.name[lang]}</strong>
-                              <small>{t.plateQty}: {rewards.pantry[food.id]}</small>
-                            </button>
-                          ))}
-                      </div>
-                      <span className="kitchen-table-top" aria-hidden="true" />
-                    </div>
                     <button type="button" className="btn gold" onClick={() => { setMarketCategory('food'); setPetShopView('market'); }}>🛒 {t.goMarket}</button>
                   </>
                 )}
