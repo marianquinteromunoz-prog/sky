@@ -187,8 +187,6 @@ const TEXT = {
     morning: 'Mañana', afternoon: 'Tarde', night: 'Noche',
     addHabit: 'Agregar hábito', editHabit: 'Editar hábito', newHabit: 'Nuevo hábito',
     habitName: 'Nombre del hábito', icon: 'Icono', chooseIcon: 'Elegir icono', autoIcon: 'Automático según el nombre', time: 'Hora', block: 'Bloque del día',
-    repeatDays: 'Se repite', everyDay: 'Todos los días', weekdays: 'Entre semana', once: 'Una sola vez',
-    moreOptions: 'Más opciones (opcional)',
     startDate: 'Fecha de inicio', endDate: 'Fecha final (opcional)',
     save: 'Guardar', cancel: 'Cancelar', delete: 'Eliminar', edit: 'Editar',
     progress: 'Progreso del día', streak: 'Racha', days: 'días', day: 'día',
@@ -333,8 +331,6 @@ const TEXT = {
     morning: 'Morning', afternoon: 'Afternoon', night: 'Night',
     addHabit: 'Add habit', editHabit: 'Edit habit', newHabit: 'New habit',
     habitName: 'Habit name', icon: 'Icon', chooseIcon: 'Choose icon', autoIcon: 'Automatic from the name', time: 'Time', block: 'Time of day',
-    repeatDays: 'Repeats', everyDay: 'Every day', weekdays: 'Weekdays', once: 'Only once',
-    moreOptions: 'More options (optional)',
     startDate: 'Start date', endDate: 'End date (optional)',
     save: 'Save', cancel: 'Cancel', delete: 'Delete', edit: 'Edit',
     progress: 'Day progress', streak: 'Streak', days: 'days', day: 'day',
@@ -1106,7 +1102,6 @@ export default function App() {
   const [langMenuOpen, setLangMenuOpen] = useState(false);
   const [themeMenuOpen, setThemeMenuOpen] = useState(false);
   const [habitForm, setHabitForm] = useState(null);
-  const [habitMoreOpen, setHabitMoreOpen] = useState(false);
   const [habitIconPickerOpen, setHabitIconPickerOpen] = useState(false);
   const [habitIconManual, setHabitIconManual] = useState(false);
   const [reminderSheet, setReminderSheet] = useState(null);
@@ -1265,17 +1260,16 @@ export default function App() {
     localStorage.setItem(VIEW_KEY, next);
     if (data) update({ viewMode: next });
   }
-  // Formulario de hábito simple (2026-12-30): lo esencial visible, un
-  // solo botón 🔔 Recordatorio y monedas/fechas en «Más opciones»
-  // plegado. La hoja de recordatorio edita un borrador: ✕ descarta y ✓
-  // aplica fecha/hora/recordatorio/repetición al habitForm sin guardar
-  // todavía el hábito ni perder ningún dato existente.
+  // Formulario de hábito simple (2026-12-30): Nombre, Icono, Hora
+  // inicio/final y un solo botón 🔔 Recordatorio. Repetición, fecha de
+  // inicio (calendario, puede ser otra fecha) y fecha final viven solo
+  // en la hoja de recordatorio. ✕ descarta y ✓ aplica al habitForm sin
+  // guardar todavía el hábito ni perder ningún dato existente.
   function openHabitForm(form) {
     const normalized = normalizeHabitRepeat({ reminderTime: '', endTime: '', coins: 10, ...form });
     setReminderSheet(null);
     setHabitIconPickerOpen(false);
     setHabitIconManual(Boolean(normalized.id));
-    setHabitMoreOpen(Boolean(normalized.id && normalized.endDate && normalized.endDate !== normalized.startDate));
     setHabitForm(normalized);
   }
 
@@ -3409,7 +3403,7 @@ export default function App() {
       )}
 
       {habitForm && (
-        <div className="modal-backdrop" onClick={() => { setReminderSheet(null); setHabitForm(null); }}>
+        <div className="modal-backdrop habit-modal-backdrop" onClick={() => { setReminderSheet(null); setHabitForm(null); }}>
           <form className="modal schedule-form-modal habit-form-modal" onClick={(e) => e.stopPropagation()} onSubmit={saveHabit}>
             <h2>{habitForm.id ? t.editHabit : t.newHabit}</h2>
             <label>
@@ -3467,38 +3461,6 @@ export default function App() {
             {!validTimeRange(habitForm.time, habitForm.endTime) && (
               <p className="error" role="alert">{t.invalidTimeRange}</p>
             )}
-            <div>
-              <span className="field-label">{t.repeatDays}</span>
-              <div className="row gap wrap">
-                <button type="button" className="btn small ghost" onClick={() => setHabitForm({ ...habitForm, days: [0, 1, 2, 3, 4, 5, 6], repeatType: 'daily', repeatUnit: 'day', repeatInterval: 1, endDate: habitForm.repeatType === 'none' ? '' : habitForm.endDate })}>{t.everyDay}</button>
-                <button type="button" className="btn small ghost" onClick={() => setHabitForm({ ...habitForm, days: [1, 2, 3, 4, 5], repeatType: 'weekdays', repeatUnit: 'week', repeatInterval: 1, endDate: habitForm.repeatType === 'none' ? '' : habitForm.endDate })}>{t.weekdays}</button>
-                <button type="button" className="btn small ghost" onClick={() => setHabitForm({ ...habitForm, days: [fromKey(habitForm.startDate).getDay()], endDate: habitForm.startDate, repeatType: 'none', repeatUnit: 'day', repeatInterval: 1 })}>{t.once}</button>
-              </div>
-              <div className="day-picker">
-                {[1, 2, 3, 4, 5, 6, 0].map((day, index) => (
-                  <button
-                    key={day} type="button"
-                    className={habitForm.days.includes(day) ? 'day-btn active' : 'day-btn'}
-                    onClick={() => {
-                      const days = habitForm.days.includes(day)
-                        ? habitForm.days.filter((d) => d !== day)
-                        : [...habitForm.days, day].sort((a, b) => a - b);
-                      const repeatType = sameDaySet(days, [0, 1, 2, 3, 4, 5, 6])
-                        ? 'daily'
-                        : sameDaySet(days, [1, 2, 3, 4, 5]) ? 'weekdays' : days.length === 1 ? 'weekly' : 'custom';
-                      setHabitForm({
-                        ...habitForm, days, repeatType,
-                        repeatUnit: repeatType === 'daily' ? 'day' : 'week',
-                        repeatInterval: 1,
-                        endDate: habitForm.repeatType === 'none' && repeatType !== 'none' ? '' : habitForm.endDate,
-                      });
-                    }}
-                  >
-                    {t.dayNames[index]}
-                  </button>
-                ))}
-              </div>
-            </div>
             <button type="button" className="habit-reminder-button" onClick={openReminderSheet}>
               <span>🔔 {t.reminder}</span>
               <span className="habit-reminder-button-value">
@@ -3508,30 +3470,14 @@ export default function App() {
                 <span aria-hidden="true">›</span>
               </span>
             </button>
-            <details
-              className="habit-more-options"
-              open={habitMoreOpen}
-              onToggle={(e) => setHabitMoreOpen(e.currentTarget.open)}
-            >
-              <summary>
-                <span>{t.moreOptions}</span>
-                <span className="habit-more-chevron" aria-hidden="true">{habitMoreOpen ? '▴' : '▾'}</span>
-              </summary>
-              <div className="habit-more-content">
-                <div className="habit-date-grid">
-                  <label>
-                    {t.startDate}
-                    <input type="date" value={habitForm.startDate} onChange={(e) => e.target.value && setHabitForm(normalizeHabitRepeat({ ...habitForm, startDate: e.target.value, endDate: habitForm.repeatType === 'none' ? e.target.value : habitForm.endDate }))} />
-                  </label>
-                </div>
+            <div className="habit-form-actions">
+              <button type="submit" className="btn gold big" disabled={!validTimeRange(habitForm.time, habitForm.endTime)}>{t.save}</button>
+              <div className="row gap">
+                <button type="button" className="btn ghost grow" onClick={() => { setReminderSheet(null); setHabitForm(null); }}>{t.cancel}</button>
+                {habitForm.id && (
+                  <button type="button" className="btn danger grow" onClick={() => deleteHabit(habitForm.id)}>{t.delete}</button>
+                )}
               </div>
-            </details>
-            <button type="submit" className="btn gold big" disabled={!validTimeRange(habitForm.time, habitForm.endTime)}>{t.save}</button>
-            <div className="row gap">
-              <button type="button" className="btn ghost grow" onClick={() => { setReminderSheet(null); setHabitForm(null); }}>{t.cancel}</button>
-              {habitForm.id && (
-                <button type="button" className="btn danger grow" onClick={() => deleteHabit(habitForm.id)}>{t.delete}</button>
-              )}
             </div>
           </form>
         </div>
@@ -3591,6 +3537,7 @@ export default function App() {
                 >✓</button>
               </div>
 
+              <span className="field-label reminder-start-label">{t.startDate}</span>
               <div className="reminder-calendar-head">
                 <button type="button" aria-label={t.previousMonth} onClick={() => moveMonth(-1)}>‹</button>
                 <strong>{monthTitle}</strong>
