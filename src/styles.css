@@ -2661,3 +2661,60 @@ input::placeholder, textarea::placeholder { color: var(--muted); opacity: .85; }
 .food-market-footer strong{font-size:1.12rem;letter-spacing:.04em;text-align:center;text-shadow:0 1px 0 rgba(255,255,255,.45)}
 .food-cat-arrow{width:56px;height:56px;border:0;background:transparent;color:#ff8fc7;font-size:58px;font-weight:900;line-height:.8;cursor:pointer;text-shadow:0 3px 0 rgba(90,20,60,.55)}
 @media(max-width:430px){.food-village-scene{min-height:520px}.fv-shop-icon{width:64px;height:64px;font-size:35px}.food-shelf-icon{font-size:54px}.food-tray{min-height:82px}.food-basket{font-size:78px}}
+
+/* Mascota/comida pantalla completa (Marian): sin tarjeta abajo,
+   necesidades sobre la escena y carrito de la escena intacto. */
+.app-pet-fullscreen{padding:0;max-width:none}
+.app-pet-fullscreen .topbar{display:none}
+.app-pet-fullscreen .content{gap:0}
+.app-pet-fullscreen .character-stage{position:relative;height:calc(100dvh - 84px - env(safe-area-inset-bottom));min-height:560px;overflow:hidden}
+.app-pet-fullscreen .pet-character-scene{width:100%;height:100%;min-height:0;margin:0;border-radius:0}
+.app-pet-fullscreen .pet-hud{top:calc(12px + env(safe-area-inset-top))}
+.app-pet-fullscreen .character-stage .pet-needs-bar{position:absolute;left:8px;right:8px;bottom:10px;margin:0;padding:0;z-index:12}
+.app-pet-fullscreen .pet-character-scene .pet-cart-fab{bottom:98px;z-index:11}
+.app-pet-fullscreen .pet-rug{bottom:104px}
+.app-pet-fullscreen .pet-character-scene .pet-alive{padding-bottom:108px}
+.app-pet-fullscreen .is-food-scene .ks-table{bottom:82px;height:27%}
+.app-pet-fullscreen .is-food-scene .pet-alive{padding-bottom:238px}
+.app-pet-fullscreen .is-food-scene .pet-cart-fab{bottom:188px}
+.app-pet-fullscreen .character-stage .pet-space{position:absolute;left:12px;right:12px;bottom:98px;z-index:11;margin:0;padding:12px 14px;border-radius:24px;background:color-mix(in srgb,var(--card) 88%,transparent);backdrop-filter:blur(8px);max-height:46dvh;overflow-y:auto}
+.app-pet-fullscreen .pet-space-big-btn{width:92px;height:92px;font-size:46px}
+.app-pet-fullscreen .pet-cart-menu-line{bottom:178px}
+.app-pet-fullscreen .pill-food{bottom:178px}
+.app-pet-fullscreen .pill-kitchen{bottom:258px}
+.app-pet-fullscreen .pill-wardrobe{bottom:338px}
+.app-pet-fullscreen .pill-shop{bottom:418px}
+@media(max-width:430px){
+  .app-pet-fullscreen .character-stage{min-height:520px}
+  .app-pet-fullscreen .is-food-scene .pet-alive{padding-bottom:222px}
+  .app-pet-fullscreen .is-food-scene .pet-cart-fab{bottom:178px}
+  .app-pet-fullscreen .pet-cart-menu-line{bottom:168px}
+  .app-pet-fullscreen .pill-food{bottom:168px}
+  .app-pet-fullscreen .pill-kitchen{bottom:242px}
+  .app-pet-fullscreen .pill-wardrobe{bottom:316px}
+  .app-pet-fullscreen .pill-shop{bottom:390px}
+}
+@media(min-width:1100px){
+  .app-pet-fullscreen .character-stage{height:100dvh}
+  .app-pet-fullscreen .character-stage .pet-needs-bar{left:16px;right:16px;bottom:16px}
+}
+.app.app-main.app-pet-fullscreen{padding:0}
+.app-pet-fullscreen .banner{display:none}
+
+/* Sky viva, no muñeco tieso (Marian): rebota, saltitos periódicos,
+   se balancea, cabecita simulada con inclinación/skew, respira y
+   saluda con patita al tocarla. Sin parpadeo. */
+.pet-alive{animation:pet-alive-bob-lively 4.8s ease-in-out infinite}
+.pet-alive-sway{animation:pet-alive-sway-lively 3.2s ease-in-out infinite}
+.pet-alive-breathe{animation:pet-alive-breathe-lively 2.2s ease-in-out infinite}
+@keyframes pet-alive-bob-lively{0%,100%{transform:translateY(0) scale(1,1)}12%{transform:translateY(-7px) scale(.995,1.015)}24%{transform:translateY(1px) scale(1.015,.985)}38%{transform:translateY(-5px)}52%{transform:translateY(0)}64%{transform:translateY(2px) scale(1.02,.97)}72%{transform:translateY(-16px) rotate(-1.5deg) scale(.99,1.03)}80%{transform:translateY(2px) scale(1.025,.965)}88%{transform:translateY(-8px) rotate(1.5deg)}94%{transform:translateY(0)}}
+@keyframes pet-alive-sway-lively{0%,100%{transform:rotate(-2.4deg) translateX(-4px) skewX(-1deg)}25%{transform:rotate(0deg) translateX(0) skewX(0)}50%{transform:rotate(2.4deg) translateX(4px) skewX(1deg)}75%{transform:rotate(.6deg) translateX(1px)}}
+@keyframes pet-alive-breathe-lively{0%,100%{transform:scale(1,1)}50%{transform:scale(1.018,1.032)}}
+.pet-alive-shadow{animation-duration:4.8s}
+.pet-wave-paw{position:absolute;right:2%;top:34%;z-index:4;font-size:30px;opacity:0;pointer-events:none;transform-origin:20% 90%}
+.pet-alive:has(.pet-anim-greet) .pet-wave-paw,.pet-alive:has(.pet-anim-wake) .pet-wave-paw,.pet-alive:has(.pet-anim-pet) .pet-wave-paw{animation:pet-wave-paw 1.15s ease-in-out}
+@keyframes pet-wave-paw{0%,100%{opacity:0;transform:rotate(0) translateY(8px)}18%{opacity:1;transform:rotate(-24deg) translateY(0)}38%{opacity:1;transform:rotate(22deg)}58%{opacity:1;transform:rotate(-20deg)}78%{opacity:1;transform:rotate(14deg)}}
+.sky-photo.pet-anim-pet-0,.sky-thumb.pet-anim-pet-0{animation-duration:1.25s}
+.sky-photo.pet-anim-pet-1,.sky-thumb.pet-anim-pet-1{animation-duration:1.4s}
+.sky-photo.pet-anim-pet-2,.sky-thumb.pet-anim-pet-2{animation-duration:1.35s}
+@media(prefers-reduced-motion:reduce){.pet-alive,.pet-alive-sway,.pet-alive-breathe,.pet-alive-shadow,.pet-wave-paw{animation:none!important}.pet-wave-paw{display:none}}

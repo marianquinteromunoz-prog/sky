@@ -20,6 +20,8 @@ import skyChristmasSweaterImage from './assets/sky-christmas-sweater.webp';
 import skyRaincoatImage from './assets/sky-raincoat.webp';
 import skyPajamaImage from './assets/sky-pajama.webp';
 import skyTutuImage from './assets/sky-tutu.webp';
+import skyDenimVestImage from './assets/sky-denim-vest.webp';
+import skyStarDressImage from './assets/sky-star-dress.webp';
 import bedRoundImage from './assets/bed-round.webp';
 import bedHouseImage from './assets/bed-house.webp';
 import bedCloudImage from './assets/bed-cloud.webp';
@@ -81,6 +83,8 @@ const SKY_OUTFITS = {
   raincoat: skyRaincoatImage,
   pajama: skyPajamaImage,
   tutu: skyTutuImage,
+  denimVest: skyDenimVestImage,
+  starDress: skyStarDressImage,
 };
 // Camitas con diseños (2026-12-29): solo una puesta a la vez; al dormir se
 // muestra la elegida junto a la pose pancita arriba.
@@ -2289,7 +2293,7 @@ export default function App() {
       ? (petProfile.useCustom ? (petProfile.poses[petPose] || basePetImage) : SKY_POSES[petPose])
       : basePetImage;
   const customShowerFrame = showering && petProfile.useCustom && !petProfile.scenes.shower;
-  const isSkyCharacter = currentPetImage === skyCharacterImage;
+  const isSkyCharacter = !petProfile.useCustom && [skyCharacterImage, skyBabyImage, skyBandanaImage, ...Object.values(SKY_OUTFITS)].includes(currentPetImage);
   const showerBubbles = showering ? (
     <span className="shower-bubbles" aria-hidden="true">
       {[
@@ -2328,6 +2332,7 @@ export default function App() {
       <span className="pet-alive-sway">
         <span className="pet-alive-breathe">{img}</span>
       </span>
+      <span className="pet-wave-paw" aria-hidden="true">🐾</span>
       <span className="pet-alive-shadow" aria-hidden="true" />
     </span>
   );
@@ -2660,7 +2665,7 @@ export default function App() {
   const petStateText = withPetName(care.sleeping ? t.sleepingMsg : care.hunger < 35 ? t.skyHungry : care.energy < 30 ? t.skySleepy : care.cleanliness < 35 ? t.skyDirty : care.hunger > 85 ? t.skyFull : t.skyHappy);
 
   return (
-    <div className={`app app-main${showPetPanel ? ' app-with-pet-panel' : ''}`} style={theme.vars}>
+    <div className={`app app-main${showPetPanel ? ' app-with-pet-panel' : ''}${tab === 'pet' && petEnabled && (!petShopView || petShopView === 'menu') ? ' app-pet-fullscreen' : ''}`} style={theme.vars}>
       <aside className="desktop-sidebar">
         <div className="brand"><span className="brand-paw"><Icon name="paw" size={24} /></span><span className="brand-name">{APP_NAME}<span className="brand-spark">✦</span></span></div>
         <nav className="side-nav">
@@ -3202,8 +3207,8 @@ export default function App() {
                 <button type="button" className="sky-photo-btn" onClick={petSky} aria-label={petName}>
                   {alivePet(
                     <img
-                      key={`${skyReaction.id}-${showering ? 'shower' : 'normal'}`} src={(isSkyCharacter || (petSpace === 'food' && !petProfile.useCustom && !showering)) ? skyBabyImage : currentPetImage} alt={petName}
-                      className={`sky-photo character-img ${(isSkyCharacter || (petSpace === 'food' && !petProfile.useCustom && !showering)) ? 'is-character is-baby' : ''} ${petProfile.useCustom ? 'pet-custom-photo' : ''} ${eatingFood ? 'is-eating' : ''} ${petAnimClass}`}
+                      key={`${skyReaction.id}-${showering ? 'shower' : 'normal'}`} src={(!petProfile.useCustom && !showering && !petPose && !equippedClothing && !rewards.equipped.includes('bandana')) ? skyBabyImage : currentPetImage} alt={petName}
+                      className={`sky-photo character-img ${isSkyCharacter ? 'is-character is-baby' : ''} ${petProfile.useCustom ? 'pet-custom-photo' : ''} ${eatingFood ? 'is-eating' : ''} ${petAnimClass}`}
                     />,
                     'pet-alive-stage',
                   )}
@@ -3317,18 +3322,13 @@ export default function App() {
                   </button>
                 ))}
               </nav>
+              {petSpace !== 'food' && (
               <div className={`pet-space pet-space-${petSpace}`}>
                 {petSpace === 'happy' && (
                   <>
                     <h3>💗 {withPetName(t.spaceHappy)}</h3>
                     <p className="hint">{t.happyHint}</p>
                     <button type="button" className="pet-space-big-btn" onClick={petSky} disabled={care.sleeping}>💗</button>
-                  </>
-                )}
-                {petSpace === 'food' && (
-                  <>
-                    <p className="hint">{t.kitchenTable}</p>
-                    <button type="button" className="btn gold" onClick={() => setPetShopView('foodVillage')}>🛒 {t.goMarket}</button>
                   </>
                 )}
                 {petSpace === 'bath' && (
@@ -3377,6 +3377,7 @@ export default function App() {
                   </>
                 )}
               </div>
+              )}
             </section>
 
           </>
