@@ -2676,3 +2676,53 @@ input::placeholder, textarea::placeholder { color: var(--muted); opacity: .85; }
 .sky-photo.pet-anim-pet-1,.sky-thumb.pet-anim-pet-1{animation-duration:1.4s}
 .sky-photo.pet-anim-pet-2,.sky-thumb.pet-anim-pet-2{animation-duration:1.35s}
 @media(prefers-reduced-motion:reduce){.pet-alive,.pet-alive-sway,.pet-alive-breathe,.pet-alive-shadow,.pet-wave-paw{animation:none!important}.pet-wave-paw{display:none}}
+
+/* Sin panel Acariciar (Marian): tocar a Sky la acaricia y se ve completa;
+   al comer, bocados/masticada/plato visibles sin panel encima. */
+.app-pet-fullscreen .is-food-scene .ks-table{height:24%}
+.app-pet-fullscreen .is-food-scene .pet-alive{padding-bottom:212px}
+.is-food-scene .flying-bites{top:36%;z-index:13}
+.is-food-scene .flying-bites i{filter:drop-shadow(0 6px 8px rgba(0,0,0,.4))}
+@keyframes bite-to-mouth{
+  0%{opacity:0;transform:translateY(150px) scale(1.15)}
+  18%{opacity:1}
+  75%{opacity:1;transform:translateY(12px) scale(.55) rotate(-8deg)}
+  100%{opacity:0;transform:translateY(-4px) scale(.22) rotate(6deg)}}
+@media(max-width:430px){.app-pet-fullscreen .is-food-scene .pet-alive{padding-bottom:198px}}
+
+/* Mercado de comida compacto y pantalla completa en celular (Marian):
+   sin encabezado Sky duplicado, 3 columnas y canasta fija abajo. */
+.app-market-fullscreen .topbar,.app-market-fullscreen .banner{display:none}
+.food-market-awning{height:54px;border-bottom-width:7px}
+.food-shop-topbar{padding:10px 12px 0}
+.food-shop-topbar.over-awning{margin-top:-46px}
+.food-shop-coins{font-size:.95rem;padding:6px 12px}
+.food-shop-close{width:44px;height:44px;font-size:32px}
+.food-shelves{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 8px;padding:20px 12px 14px;scrollbar-width:thin}
+.food-shelf-item{gap:3px;border-bottom-width:8px;padding:0 2px 10px;box-shadow:0 9px 0 -5px rgba(0,0,0,.28);min-width:0}
+.food-tray{width:100%;min-height:58px;border-radius:9px;padding:5px;box-shadow:inset 0 -7px 0 rgba(0,0,0,.18),0 6px 10px rgba(0,0,0,.32)}
+.food-shelf-icon{font-size:36px;line-height:1}
+.food-shelf-item strong{font-size:.78rem;line-height:1.12;min-height:1.75em;display:flex;align-items:center;text-align:center;overflow-wrap:anywhere}
+.food-price-tag{font-size:.78rem;padding:2px 7px;border-width:1.5px;white-space:nowrap}
+.food-basket-zone{display:flex;align-items:center;gap:10px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));text-align:left}
+.food-basket{font-size:52px;flex:none}
+.food-basket-info{flex:1;min-width:0;justify-items:start;gap:3px}
+.food-basket-info strong{font-size:.95rem;white-space:nowrap}
+.food-basket-info small{font-size:.76rem;line-height:1.2}
+.food-basket-zone .market-basket-chips{max-height:52px;overflow-y:auto}
+.food-basket-zone .btn{flex:none;padding:11px 13px}
+.food-basket-fall{bottom:112px}
+.food-market-footer{display:none}
+@media(max-width:1099px){
+  .app.app-main.app-market-fullscreen{max-width:none;height:100dvh;min-height:100dvh;padding:0;overflow:hidden}
+  .app-market-fullscreen .bottom-nav{display:none}
+  .app-market-fullscreen .content{height:100dvh;gap:0}
+  .app-market-fullscreen .food-market-screen{width:100%;height:100dvh;max-height:none;border:0;border-radius:0}
+}
+@media(max-width:380px){
+  .food-shelves{gap:14px 6px;padding-inline:9px}
+  .food-shelf-icon{font-size:32px}
+  .food-basket{font-size:44px}
+  .food-basket-zone{gap:7px;padding-inline:9px}
+  .food-basket-zone .btn{padding-inline:10px}
+}

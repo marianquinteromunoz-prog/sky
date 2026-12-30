@@ -2625,7 +2625,7 @@ export default function App() {
   const petStateText = withPetName(care.sleeping ? t.sleepingMsg : care.hunger < 35 ? t.skyHungry : care.energy < 30 ? t.skySleepy : care.cleanliness < 35 ? t.skyDirty : care.hunger > 85 ? t.skyFull : t.skyHappy);
 
   return (
-    <div className={`app app-main${showPetPanel ? ' app-with-pet-panel' : ''}${tab === 'pet' && petEnabled && (!petShopView || petShopView === 'menu') ? ' app-pet-fullscreen' : ''}`} style={theme.vars}>
+    <div className={`app app-main${showPetPanel ? ' app-with-pet-panel' : ''}${tab === 'pet' && petEnabled && (!petShopView || petShopView === 'menu') ? ' app-pet-fullscreen' : ''}${tab === 'pet' && petEnabled && petShopView === 'foodMarket' ? ' app-market-fullscreen' : ''}`} style={theme.vars}>
       <aside className="desktop-sidebar">
         <div className="brand"><span className="brand-paw"><Icon name="paw" size={24} /></span><span className="brand-name">{APP_NAME}<span className="brand-spark">✦</span></span></div>
         <nav className="side-nav">
@@ -3164,7 +3164,7 @@ export default function App() {
           <>
             <section className="sky-card pet-stage-card character-stage">
               <div className={`sky-photo-wrap character-scene pet-character-scene has-luna-moon ${petSpace === 'food' ? 'is-food-scene' : ''} ${care.sleeping ? 'sky-sleeping' : ''} ${showering ? 'sky-showering' : ''} ${customShowerFrame ? 'custom-shower-frame' : ''}`}>
-                <button type="button" className="sky-photo-btn" onClick={petSky} aria-label={petName}>
+                <button type="button" className="sky-photo-btn" onClick={petSky} aria-label={withPetName(t.spaceHappy)}>
                   {alivePet(
                     <img
                       key={`${skyReaction.id}-${showering ? 'shower' : 'normal'}`} src={(!petProfile.useCustom && !showering && (!petPose || petPose === 'eating') && !equippedClothing && !rewards.equipped.includes('bandana')) ? skyBabyImage : currentPetImage} alt={petName}
@@ -3275,15 +3275,8 @@ export default function App() {
                   </button>
                 ))}
               </nav>
-              {petSpace !== 'food' && (
+              {petSpace !== 'food' && petSpace !== 'happy' && (
               <div className={`pet-space pet-space-${petSpace}`}>
-                {petSpace === 'happy' && (
-                  <>
-                    <h3>💗 {withPetName(t.spaceHappy)}</h3>
-                    <p className="hint">{t.happyHint}</p>
-                    <button type="button" className="pet-space-big-btn" onClick={petSky} disabled={care.sleeping}>💗</button>
-                  </>
-                )}
                 {petSpace === 'bath' && (
                   <>
                     <h3>🚿 {t.spaceBath}</h3>
