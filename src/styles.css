@@ -2494,25 +2494,25 @@ input::placeholder, textarea::placeholder { color: var(--muted); opacity: .85; }
 .is-food-scene .pet-floor,.is-food-scene .pet-rug,.is-food-scene .pet-tree{display:none}
 .kitchen-scene-decor,.kitchen-scene-decor i{position:absolute;pointer-events:none}
 .kitchen-scene-decor{inset:0;z-index:1}
-.ks-window{right:5%;top:9%;width:42%;height:34%;border-radius:14px;overflow:hidden;
+.ks-window{right:6%;top:8%;width:36%;height:25%;border-radius:14px;overflow:hidden;
   background:linear-gradient(180deg,#bfe8f5,#7ec8e3 70%,#a8d8a8);
   border:8px solid #6e451c;box-shadow:inset 0 34px 0 #e88bb4,inset 0 42px 0 #f3d27a,0 12px 26px rgba(0,0,0,.35)}
 .ks-window b{position:absolute;right:12%;bottom:6%;font-size:34px}
-.ks-cabinets{left:0;right:0;top:43%;height:17%;
+.ks-cabinets{left:0;right:0;top:36%;height:15%;
   background:repeating-linear-gradient(90deg,#a03a5c 0 86px,#8a2f4e 86px 92px),linear-gradient(180deg,#c04a72,#8a2f4e);
   border-top:10px solid #f3d27a;box-shadow:0 10px 22px rgba(0,0,0,.35)}
-.ks-stove{left:4%;top:36%;font-size:44px;filter:drop-shadow(0 8px 10px rgba(0,0,0,.4))}
-.ks-pot{left:16%;top:38%;font-size:34px}
+.ks-stove{left:4%;top:31%;font-size:44px;filter:drop-shadow(0 8px 10px rgba(0,0,0,.4))}
+.ks-pot{left:16%;top:33%;font-size:34px}
 .is-food-scene .character-img.is-baby{height:60%}
-.is-food-scene .pet-alive{padding-bottom:26%}
+.is-food-scene .pet-alive{padding-bottom:22%}
 .is-food-scene .pet-cart-fab{bottom:118px;z-index:9}
 .is-food-scene .luna-moon{top:9%}
 /* Mesa redonda con mantel, Sky detrás */
-.ks-table{position:absolute;left:-8%;right:-8%;bottom:0;height:44%;z-index:4;
+.ks-table{position:absolute;left:2%;right:2%;bottom:0;height:30%;z-index:4;
   border-radius:50% 50% 0 0/86px 86px 0 0;
   background:radial-gradient(ellipse 90% 46% at 50% 8%,#f0c078 0%,#d99a4e 55%,#b5762f 78%,#8a5a24 100%);
   box-shadow:0 -14px 34px rgba(0,0,0,.4),inset 0 10px 0 rgba(255,240,200,.55)}
-.ks-plates{position:absolute;left:12%;right:12%;top:2%;display:flex;gap:10px;
+.ks-plates{position:absolute;left:13%;right:13%;top:5%;display:flex;gap:10px;
   overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;
   padding:8px 4px 4px;scrollbar-width:none}
 .ks-plates::-webkit-scrollbar{display:none}
@@ -2526,11 +2526,13 @@ input::placeholder, textarea::placeholder { color: var(--muted); opacity: .85; }
 .ks-plate-qty{background:#fff8ea;color:#241a08;font-weight:900;border-radius:9px;
   padding:1px 12px;box-shadow:0 4px 10px rgba(0,0,0,.3);font-size:.95rem}
 .ks-plate small{font-weight:800;color:#fff3d6;text-shadow:0 2px 6px rgba(60,35,5,.7);font-size:.78rem}
-.ks-arrow{position:absolute;top:-8%;z-index:5;width:52px;height:64px;border:0;background:none;
+.ks-arrow{position:absolute;top:2%;z-index:5;width:52px;height:64px;border:0;background:none;
   color:#f6a8c6;font-size:58px;font-weight:900;line-height:1;cursor:pointer;
   text-shadow:0 3px 0 #c04a72,0 8px 16px rgba(0,0,0,.45)}
 .ks-arrow-left{left:9%}.ks-arrow-right{right:9%}
-.ks-empty{flex:1;text-align:center;color:#fff3d6;font-weight:700;padding:6px}
+.ks-empty{flex:1;display:grid;justify-items:center;gap:4px;background:none;border:0;cursor:pointer;font:inherit;color:#fff3d6;padding:0}
+.ks-empty-dish{width:min(46%,150px)}
+.ks-empty small{font-weight:800;font-size:.8rem;background:rgba(58,35,5,.55);border-radius:999px;padding:2px 12px;text-shadow:none}
 /* Que se vea que come: bocados suben a la boca, mastica, plato se vacía */
 .flying-bites{position:absolute;left:50%;top:30%;z-index:8;pointer-events:none}
 .flying-bites i{position:absolute;left:-24px;font-style:normal;font-size:44px;

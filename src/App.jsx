@@ -273,7 +273,7 @@ const TEXT = {
     exSkin: 'Ejemplo: cuidar mi piel', exClassPlace: 'Ejemplo: virtual',
     pet: 'Mascota', coins: 'monedas', coinReward: 'Recompensa en monedas',
     petRewards: 'Mascota y recompensas',
-    petRewardsHint: 'Si lo apagas, se ocultan la pestaña Mascota y las monedas, pero no se borra nada: tu saldo y tus compras vuelven igual al encenderlo. Mientras está apagado no se ganan monedas.',
+    testCoinsTitle:'Monedas de prueba', testCoinsBtn:'🧪 +20.000 monedas de prueba', testCoinsHint:'Alcanza para comprar todo y hacer todas las pruebas. Se suman a tu saldo, no borran nada.', testCoinsDone:'Listo: +20.000 monedas de prueba. Tu saldo ahora es', petRewardsHint: 'Si lo apagas, se ocultan la pestaña Mascota y las monedas, pero no se borra nada: tu saldo y tus compras vuelven igual al encenderlo. Mientras está apagado no se ganan monedas.',
     petRewardsOn: 'Activada', petRewardsOff: 'Desactivada',
     skyHappy: 'Sky está feliz porque estás cumpliendo tu rutina. 💛',
     skyShop: 'Tienda de Sky', shopClothes: 'Ropa', shopAccessories: 'Accesorios', shopFood: 'Comida', shopBeds: 'Camitas', shopThings: 'Cositas', pantry: 'Tu despensa', youHave: 'Tienes', buyFood: 'Comprar', giveFromPantry: 'Dar de tu despensa', buyAndFeed: 'Comprar y darle', sleepingIn: 'Durmiendo en su', boughtFood: 'Compraste comida:', skyBalance: 'Tu saldo', buy: 'Comprar', owned: 'Tuyo',
@@ -333,7 +333,7 @@ const TEXT = {
     pageText: 'Escribir con teclado', pageTextPlaceholder: 'Escribe aquí tus apuntes…',
     notebookHint2: 'Un cuaderno por materia y tu cuaderno personal para tus ideas.',
     createPetShort: 'Sube su foto y tu Muse crea su personaje', food: 'Comida',
-    viewList: 'Lista', viewAgenda: 'Agenda', agendaHint: '', market: 'Mercado', cart: 'Carrito', addToCart: 'Al carrito', inCart: 'En el carrito', emptyCart: 'Tu carrito está vacío. Desliza en el mercado y agrega lo que quieras.', checkout: 'Comprar todo', total: 'Total', clearCart: 'Vaciar', wardrobe: 'Armario', pantryShelf: 'Alacena', scheduleTile: 'Horario', exams: 'Exámenes', nextClass: 'Próxima clase', noNextClass: 'Sin clases próximas', swipeHint: 'Desliza con el dedo →', emptyWardrobe: 'Todavía no tienes ropa ni cositas. Compra en el mercado y aparecerán aquí.', emptyPantry: 'Tu alacena está vacía. Compra comida en el mercado y aparecerá aquí.', lunaMoon: 'Luna cuidando a Sky', shopMenu:'Tienda', kitchen:'Cocina', back:'Volver', basket:'Canasta', tapToBasket:'Toca un producto y cae a tu canasta', prevCategory:'Categoría anterior', nextCategory:'Categoría siguiente', goMarket:'Ir al mercado', needHappy:'Felicidad', needFood:'Comida', needBath:'Ducha', needSleep:'Dormir', needPlay:'Jugar', spaceHappy:'Acariciar a Sky', spaceFood:'Cocina', spaceBath:'Ducha', spaceSleep:'Su camita', spacePlay:'A jugar', kitchenTable:'Toca un plato de la mesa para darle de comer', plateQty:'Tienes', showerHint:'Toca la ducha para bañarla con burbujas', sleepHint:'Toca su camita para dormir o despertar', playSpaceHint:'Atrapa la pelotita con Sky', happyHint:'Tócala y acaríciala para subir su felicidad',
+    viewList: 'Lista', viewAgenda: 'Agenda', agendaHint: '', market: 'Mercado', cart: 'Carrito', addToCart: 'Al carrito', inCart: 'En el carrito', emptyCart: 'Tu carrito está vacío. Desliza en el mercado y agrega lo que quieras.', checkout: 'Comprar todo', total: 'Total', clearCart: 'Vaciar', wardrobe: 'Armario', pantryShelf: 'Alacena', scheduleTile: 'Horario', exams: 'Exámenes', nextClass: 'Próxima clase', noNextClass: 'Sin clases próximas', swipeHint: 'Desliza con el dedo →', emptyWardrobe: 'Todavía no tienes ropa ni cositas. Compra en el mercado y aparecerán aquí.', emptyPantry: 'Tu alacena está vacía. Compra comida en el mercado y aparecerá aquí.', emptyPantryShort:'Alacena vacía', lunaMoon: 'Luna cuidando a Sky', shopMenu:'Tienda', kitchen:'Cocina', back:'Volver', basket:'Canasta', tapToBasket:'Toca un producto y cae a tu canasta', prevCategory:'Categoría anterior', nextCategory:'Categoría siguiente', goMarket:'Ir al mercado', needHappy:'Felicidad', needFood:'Comida', needBath:'Ducha', needSleep:'Dormir', needPlay:'Jugar', spaceHappy:'Acariciar a Sky', spaceFood:'Cocina', spaceBath:'Ducha', spaceSleep:'Su camita', spacePlay:'A jugar', kitchenTable:'Toca un plato de la mesa para darle de comer', plateQty:'Tienes', showerHint:'Toca la ducha para bañarla con burbujas', sleepHint:'Toca su camita para dormir o despertar', playSpaceHint:'Atrapa la pelotita con Sky', happyHint:'Tócala y acaríciala para subir su felicidad',
     testNotification: 'Probar notificación', testNotificationBody: 'Así se verán tus recordatorios de Sky. 💛',
     connectMuse: 'Conectar a Muse', connectMuseTitle: 'Conectar Sky con Muse',
     connectMuseText: 'Cuando esté activa, conectar será así de simple: marcas las condiciones, tocas Conectar a Muse y confirmas. Sin copiar tokens. Tu información es completamente privada: tu Muse solo la usa para ayudarte a ti y no la comparte con nadie.',
@@ -416,7 +416,7 @@ const TEXT = {
     exSkin: 'Example: skincare', exClassPlace: 'Example: online',
     pet: 'Pet', coins: 'coins', coinReward: 'Coin reward',
     petRewards: 'Pet and rewards',
-    petRewardsHint: 'If you turn it off, the Pet tab and coins are hidden, but nothing is deleted: your balance and purchases come back as they were when you turn it on. No coins are earned while it is off.',
+    testCoinsTitle:'Test coins', testCoinsBtn:'🧪 +20,000 test coins', testCoinsHint:'Enough to buy everything and run every test. They add to your balance and delete nothing.', testCoinsDone:'Done: +20,000 test coins. Your balance is now', petRewardsHint: 'If you turn it off, the Pet tab and coins are hidden, but nothing is deleted: your balance and purchases come back as they were when you turn it on. No coins are earned while it is off.',
     petRewardsOn: 'On', petRewardsOff: 'Off',
     skyHappy: 'Sky is happy because you are keeping up with your routine. 💛',
     skyShop: "Sky's shop", shopClothes: 'Clothes', shopAccessories: 'Accessories', shopFood: 'Food', shopBeds: 'Beds', shopThings: 'Little things', pantry: 'Your pantry', youHave: 'You have', buyFood: 'Buy', giveFromPantry: 'Give from your pantry', buyAndFeed: 'Buy and feed', sleepingIn: 'Sleeping in her', boughtFood: 'Bought food:', skyBalance: 'Your balance', buy: 'Buy', owned: 'Yours',
@@ -477,7 +477,7 @@ const TEXT = {
     notebookHint2: 'One notebook per subject, plus your personal notebook for your ideas.',
     howFeel: 'How do you feel today?', moodButton: 'Feelings', moodDone: 'Done', moodClose: 'Close feelings', moodHint: "Tap the Sky face that feels most like you today. You can change it anytime.", moodComment: 'Want to share something? (optional)', moodCommentPlaceholder: 'Write a little about your day…', 
     createPetShort: 'Upload their photo and your Muse creates their character', food: 'Food',
-    viewList: 'List', viewAgenda: 'Agenda', agendaHint: '', market: 'Market', cart: 'Cart', addToCart: 'Add to cart', inCart: 'In cart', emptyCart: 'Your cart is empty. Swipe in the market and add what you like.', checkout: 'Buy everything', total: 'Total', clearCart: 'Clear', wardrobe: 'Wardrobe', pantryShelf: 'Pantry', scheduleTile: 'Schedule', exams: 'Exams', nextClass: 'Next class', noNextClass: 'No upcoming classes', swipeHint: 'Swipe with your finger →', emptyWardrobe: 'No clothes or little things yet. Buy in the market and they will appear here.', emptyPantry: 'Your pantry is empty. Buy food in the market and it will appear here.', lunaMoon: 'Luna watching over Sky', shopMenu:'Shop', kitchen:'Kitchen', back:'Back', basket:'Basket', tapToBasket:'Tap a product and it drops into your basket', prevCategory:'Previous category', nextCategory:'Next category', goMarket:'Go to the market', needHappy:'Happiness', needFood:'Food', needBath:'Shower', needSleep:'Sleep', needPlay:'Play', spaceHappy:'Pet Sky', spaceFood:'Kitchen', spaceBath:'Shower', spaceSleep:'Her little bed', spacePlay:'Play time', kitchenTable:'Tap a plate on the table to feed her', plateQty:'You have', showerHint:'Tap the shower to bathe her with bubbles', sleepHint:'Tap her little bed to sleep or wake up', playSpaceHint:'Catch the little ball with Sky', happyHint:'Tap and pet her to raise her happiness',
+    viewList: 'List', viewAgenda: 'Agenda', agendaHint: '', market: 'Market', cart: 'Cart', addToCart: 'Add to cart', inCart: 'In cart', emptyCart: 'Your cart is empty. Swipe in the market and add what you like.', checkout: 'Buy everything', total: 'Total', clearCart: 'Clear', wardrobe: 'Wardrobe', pantryShelf: 'Pantry', scheduleTile: 'Schedule', exams: 'Exams', nextClass: 'Next class', noNextClass: 'No upcoming classes', swipeHint: 'Swipe with your finger →', emptyWardrobe: 'No clothes or little things yet. Buy in the market and they will appear here.', emptyPantry: 'Your pantry is empty. Buy food in the market and it will appear here.', emptyPantryShort:'Empty pantry', lunaMoon: 'Luna watching over Sky', shopMenu:'Shop', kitchen:'Kitchen', back:'Back', basket:'Basket', tapToBasket:'Tap a product and it drops into your basket', prevCategory:'Previous category', nextCategory:'Next category', goMarket:'Go to the market', needHappy:'Happiness', needFood:'Food', needBath:'Shower', needSleep:'Sleep', needPlay:'Play', spaceHappy:'Pet Sky', spaceFood:'Kitchen', spaceBath:'Shower', spaceSleep:'Her little bed', spacePlay:'Play time', kitchenTable:'Tap a plate on the table to feed her', plateQty:'You have', showerHint:'Tap the shower to bathe her with bubbles', sleepHint:'Tap her little bed to sleep or wake up', playSpaceHint:'Catch the little ball with Sky', happyHint:'Tap and pet her to raise her happiness',
     testNotification: 'Test notification', testNotificationBody: 'This is how your Sky reminders will look. 💛',
     connectMuse: 'Connect to Muse', connectMuseTitle: 'Connect Sky with Muse',
     connectMuseText: 'When it is active, connecting will be this simple: check the terms, tap Connect to Muse and confirm. No copying tokens. Your information is completely private: your Muse only uses it to help you and never shares it.',
@@ -1129,6 +1129,7 @@ export default function App() {
   const [notebookForm, setNotebookForm] = useState(null);
   const [museTerms, setMuseTerms] = useState(false);
   const [museConnectMsg, setMuseConnectMsg] = useState('');
+  const [testCoinsMsg, setTestCoinsMsg] = useState('');
   const [notifPermission, setNotifPermission] = useState(
     () => ('Notification' in window ? Notification.permission : 'unsupported'),
   );
@@ -3149,10 +3150,10 @@ export default function App() {
                         {(() => {
                           const foods = FOOD_ITEMS.filter((food) => rewards.pantry[food.id] > 0 || (eatingFood && eatingFood.foodId === food.id));
                           if (foods.length === 0) return (
-                            <div className="ks-empty">
-                              <p>{t.emptyPantry}</p>
-                              <button type="button" className="btn gold" onClick={() => { setMarketCategory('food'); setPetShopView('market'); }}>🛒 {t.goMarket}</button>
-                            </div>
+                            <button type="button" className="ks-empty" onClick={() => { setMarketCategory('food'); setPetShopView('market'); }} aria-label={t.emptyPantry}>
+                              <span className="ks-plate-dish ks-empty-dish"><span className="ks-plate-food">🍽️</span></span>
+                              <small>{t.emptyPantryShort} · 🛒 {t.goMarket}</small>
+                            </button>
                           );
                           return foods.map((food) => {
                             const qty = rewards.pantry[food.id] || 0;
@@ -3339,6 +3340,12 @@ export default function App() {
               />
             </label>
             <p className="hint">{t.petRewardsHint}</p>
+            <h3>🧪 {t.testCoinsTitle}</h3>
+            <p className="hint">{t.testCoinsHint} · 🪙 {rewards.balance} {t.coins}</p>
+            <button type="button" className="btn gold big" onClick={() => { const r = normalizeRewards(data.rewards); const balance = r.balance + 20000; update({ rewards: { ...r, balance } }); setTestCoinsMsg(`${t.testCoinsDone} 🪙 ${balance}`); }}>
+              {t.testCoinsBtn}
+            </button>
+            {testCoinsMsg && <p className="saved-msg" role="status">{testCoinsMsg}</p>}
             {petPhotoSettings}
             <h3>🔔 {t.notifications}</h3>
             <p className="hint">{t.notificationsHint}</p>
