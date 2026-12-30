@@ -1,5 +1,11 @@
 # Sky ✦
 
+> **Publicada (2026-12-30):** https://sky-neon-delta.vercel.app/
+> Proyecto Firebase `sky-app-b534d`, repositorio GitHub `sky`, proyecto Vercel `sky`.
+> Para actualizarla: reemplazar los archivos cambiados en tu carpeta `sky`,
+> luego `git add .`, `git commit -m "Sky animada"` y `git push`; Vercel publica solo.
+> No borres tu `.env.local` ni tu carpeta `.git` al descomprimir el ZIP: extrae encima.
+
 App de rutina diaria, hábitos tipo agenda y sección de estudiante.
 Hecha igual que My Wallet: **React + Vite + Firebase (Auth + Firestore)**, lista para GitHub y Vercel.
 Temas de colores para elegir, pensada primero para el celular, en **español e inglés** (botoncito 🌐 EN/ES).
@@ -35,7 +41,10 @@ principalmente para ella, que trabaja y va a estudiar:
 - **Sección de estudiante completa:** materias (crear/editar/eliminar), horario de clases
   por día y hora (crear/editar/eliminar), y tareas/entregas/exámenes con fecha.
 - **Mascota y recompensas (opcional):** completar cada hábito de hoy da monedas
-  (10 por hábito, 15 los largos como Uber y estudiar; editable por hábito) canjeables
+  predeterminadas solo por tiempo, sin selector y sin tabla por tipo:
+  menos de 30 min = 5; 30 min a 1 h = 10; 1 a 2 h = 15; 2 a 3 h = 20;
+  3 a 4 h = 25; más de 4 h = 30. Sin hora final (momentico) = 5.
+  Son canjeables
   en la **tienda de Sky**, agrupada en Ropa / Accesorios / Comida / Camitas /
   Cositas: ropa como la de Sky real y más (chaqueta rosada 90, vestido rojo 110,
   suéter navideño 130, impermeable amarillo 85, pijama rosada 95, tutú de
@@ -56,6 +65,13 @@ principalmente para ella, que trabaja y va a estudiar:
   ganado sin dejar saldo negativo y volver a marcar no duplica. Los artículos se pueden
   poner/quitar y devolver por el mismo precio. En Ajustes, el interruptor
   "Mascota y recompensas" la oculta sin borrar saldo ni compras.
+- **Sky viva y animada (2026-12-30):** respiración, rebotito suave, inclinación y
+  meneo, sombra que acompaña y destellitos del tema; saluda al abrir la app con
+  burbujita, dice una frase cortita de vez en cuando y reacciona al tocarla
+  (salta/menea con corazones y frase distinta). Al completar un hábito, comer,
+  bañarse, dormir y jugar usa sus poses con movimiento. Sin parpadeo, como pidió
+  Marian, y respeta el movimiento reducido del dispositivo. La mascota
+  personalizada (foto o personaje) se anima igual.
 - **Cuidado de Sky tipo mascota virtual:** barras de Hambre y Felicidad que bajan
   suave con el tiempo, sin castigo (si tiene hambre solo avisa con cariño). Se le da
   comida comprada con monedas y guardada en su despensa (croquetas, zanahoria,

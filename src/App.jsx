@@ -188,6 +188,7 @@ const TEXT = {
     addHabit: 'Agregar hábito', editHabit: 'Editar hábito', newHabit: 'Nuevo hábito',
     habitName: 'Nombre del hábito', icon: 'Icono', time: 'Hora', block: 'Bloque del día',
     repeatDays: 'Se repite', everyDay: 'Todos los días', weekdays: 'Entre semana', once: 'Una sola vez',
+    moreOptions: 'Más opciones (opcional)',
     startDate: 'Fecha de inicio', endDate: 'Fecha final (opcional)',
     save: 'Guardar', cancel: 'Cancelar', delete: 'Eliminar', edit: 'Editar',
     progress: 'Progreso del día', streak: 'Racha', days: 'días', day: 'día',
@@ -230,9 +231,14 @@ const TEXT = {
     studentSectionHint: 'Márcala si estudias. Si la desmarcas, se oculta la pestaña de estudiante y las clases y tareas de tu horario, pero no se borra nada: al volver a marcarla, todo reaparece igual.',
     studentSectionOn: 'Activada', studentSectionOff: 'Desactivada',
     studentSectionQuestion: '¿Estudias? Mostrar la sección de estudiante',
-    reminder: 'Recordatorio (opcional)', reminderNone: 'Sin recordatorio',
+    reminder: 'Recordatorio', reminderNone: 'Sin recordatorio',
     reminderHint: 'Solo si tú quieres. Si no eliges hora, no hay recordatorio.',
-    reminderAt: 'Recordarme a las',
+    reminderAt: 'Hora de recordarme', reminderClear: 'Limpiar', reminderNoneValue: 'Ninguno',
+    repeat: 'Repetir', repeatNone: 'Ninguno', repeatDaily: 'Diario',
+    repeatWeekly: 'Semanalmente', repeatMonthly: 'Mensual', repeatYearly: 'Anualmente',
+    repeatWeekdays: 'Todos los días laborables (lun–vie)', repeatCustom: 'Personalizado',
+    repeatDay: 'día', repeatEvery: 'Cada', repeatUnitDay: 'día', repeatUnitWeek: 'semana',
+    repeatUnitMonth: 'mes', repeatUnitYear: 'año', previousMonth: 'Mes anterior', nextMonth: 'Mes siguiente',
     classes: 'Horario de clases', addClass: 'Agregar clase', editClass: 'Editar clase', newClass: 'Nueva clase',
     classDay: 'Día', startTime: 'Hora de inicio', endTime: 'Hora final', endTimeOptional: 'Hora final (opcional)', place: 'Lugar (opcional)',
     invalidTimeRange: 'La hora final debe ser después de la hora de inicio. Revisa las horas, por favor. 💛',
@@ -250,7 +256,7 @@ const TEXT = {
     exEnglishPractice: 'Ejemplo: practicar inglés', exStudy: 'Ejemplo: estudiar',
     exExercise: 'Ejemplo: hacer ejercicio', exVideos: 'Ejemplo: grabar videos',
     exSkin: 'Ejemplo: cuidar mi piel', exClassPlace: 'Ejemplo: virtual',
-    pet: 'Mascota', coins: 'monedas', coinReward: 'Recompensa en monedas',
+    pet: 'Mascota', coins: 'monedas', coinReward: 'Recompensa en monedas', autoCoins: 'automáticas según el tiempo',
     petRewards: 'Mascota y recompensas',
     petRewardsHint: 'Si lo apagas, se ocultan la pestaña Mascota y las monedas, pero no se borra nada: tu saldo y tus compras vuelven igual al encenderlo. Mientras está apagado no se ganan monedas.',
     petRewardsOn: 'Activada', petRewardsOff: 'Desactivada',
@@ -264,6 +270,10 @@ const TEXT = {
     confirmRefund: '¿Devolver este artículo y recuperar tus monedas?',
     hunger: 'Hambre', happiness: 'Felicidad', feedSky: 'Darle comida a Sky',
     tapToPet: 'Tócala para acariciarla 💛', yummy: '¡Qué rico! Gracias 💛',
+    petGreetings: ['¡Hola! Qué bueno verte 💛', '¡Llegaste! Te estaba esperando 🐾', '¡Hola, hola! Vamos paso a paso ✨'],
+    petPhrases: ['Estoy aquí contigo 💛', 'Un pasito a la vez 🐾', '¿Ya tomaste agüita? 💧', 'Tú puedes, yo te acompaño ✨', 'Respira suave… yo también 🌿', 'Me encanta verte por aquí 💛'],
+    petTapPhrases: ['¡Jeje! Me encantan tus caricias 💛', '¡Eso! Meneo de felicidad 🐾', '¡Te quiero! Otra caricia, porfa 💗'],
+    petHabitPhrase: '¡Lo lograste! Estoy orgullosa de ti 🎉',
     skyHungry: 'Sky tiene un poquito de hambre. ¿Le das algo rico? 🥣',
     skyFull: 'Sky está llenita y feliz. 💛', petReaction: '¡Le encantan tus caricias! 💛',
     petEnough: 'Sky ya recibió muchas caricias hoy. Mañana más. 💛',
@@ -324,6 +334,7 @@ const TEXT = {
     addHabit: 'Add habit', editHabit: 'Edit habit', newHabit: 'New habit',
     habitName: 'Habit name', icon: 'Icon', time: 'Time', block: 'Time of day',
     repeatDays: 'Repeats', everyDay: 'Every day', weekdays: 'Weekdays', once: 'Only once',
+    moreOptions: 'More options (optional)',
     startDate: 'Start date', endDate: 'End date (optional)',
     save: 'Save', cancel: 'Cancel', delete: 'Delete', edit: 'Edit',
     progress: 'Day progress', streak: 'Streak', days: 'days', day: 'day',
@@ -366,9 +377,14 @@ const TEXT = {
     studentSectionHint: 'Check it if you study. If you uncheck it, the Student tab and classes and tasks in your schedule are hidden, but nothing is deleted: check it again and everything comes back as it was.',
     studentSectionOn: 'On', studentSectionOff: 'Off',
     studentSectionQuestion: 'Do you study? Show the student section',
-    reminder: 'Reminder (optional)', reminderNone: 'No reminder',
+    reminder: 'Reminder', reminderNone: 'No reminder',
     reminderHint: 'Only if you want one. If you pick no time, there is no reminder.',
-    reminderAt: 'Remind me at',
+    reminderAt: 'Remind me at', reminderClear: 'Clear', reminderNoneValue: 'None',
+    repeat: 'Repeat', repeatNone: 'None', repeatDaily: 'Daily',
+    repeatWeekly: 'Weekly', repeatMonthly: 'Monthly', repeatYearly: 'Yearly',
+    repeatWeekdays: 'Every weekday (Mon–Fri)', repeatCustom: 'Custom',
+    repeatDay: 'day', repeatEvery: 'Every', repeatUnitDay: 'day', repeatUnitWeek: 'week',
+    repeatUnitMonth: 'month', repeatUnitYear: 'year', previousMonth: 'Previous month', nextMonth: 'Next month',
     classes: 'Class schedule', addClass: 'Add class', editClass: 'Edit class', newClass: 'New class',
     classDay: 'Day', startTime: 'Start time', endTime: 'End time', endTimeOptional: 'End time (optional)', place: 'Place (optional)',
     invalidTimeRange: 'The end time must be after the start time. Please check the times. 💛',
@@ -386,7 +402,7 @@ const TEXT = {
     exEnglishPractice: 'Example: practice English', exStudy: 'Example: study',
     exExercise: 'Example: exercise', exVideos: 'Example: record videos',
     exSkin: 'Example: skincare', exClassPlace: 'Example: online',
-    pet: 'Pet', coins: 'coins', coinReward: 'Coin reward',
+    pet: 'Pet', coins: 'coins', coinReward: 'Coin reward', autoCoins: 'automatic by time',
     petRewards: 'Pet and rewards',
     petRewardsHint: 'If you turn it off, the Pet tab and coins are hidden, but nothing is deleted: your balance and purchases come back as they were when you turn it on. No coins are earned while it is off.',
     petRewardsOn: 'On', petRewardsOff: 'Off',
@@ -400,6 +416,10 @@ const TEXT = {
     confirmRefund: 'Return this item and get your coins back?',
     hunger: 'Hunger', happiness: 'Happiness', feedSky: 'Feed Sky',
     tapToPet: 'Tap her to pet her 💛', yummy: 'Yummy! Thank you 💛',
+    petGreetings: ['Hi! So good to see you 💛', 'You are here! I was waiting for you 🐾', 'Hello, hello! One step at a time ✨'],
+    petPhrases: ['I am right here with you 💛', 'One little step at a time 🐾', 'Did you drink some water? 💧', 'You can do it, I am with you ✨', 'Breathe softly… me too 🌿', 'I love seeing you here 💛'],
+    petTapPhrases: ['Hehe! I love your pets 💛', 'Yes! Happy wiggle 🐾', 'Love you! One more pet, please 💗'],
+    petHabitPhrase: 'You did it! I am so proud of you 🎉',
     skyHungry: 'Sky is a little hungry. Give her something yummy? 🥣',
     skyFull: 'Sky is full and happy. 💛', petReaction: 'She loves your pets! 💛',
     petEnough: 'Sky already got lots of pets today. More tomorrow. 💛',
@@ -556,19 +576,19 @@ function emptyData(lang) {
 function exampleData(lang) {
   const t = TEXT[lang];
   const today = toKey(new Date());
-  const habit = (id, title, icon, time, days, coins = 10, endTime = '') => ({
-    id, title, icon, time, endTime, days, startDate: today, endDate: '', reminderTime: '', coins,
+  const habit = (id, title, icon, time, days, endTime = '') => ({
+    id, title, icon, time, endTime, days, startDate: today, endDate: '', reminderTime: '', coins: habitCoins({ title, icon, time, endTime }),
   });
   return {
     ...emptyData(lang),
     habits: [
       habit('ex-habit-wake', t.exWake, '☀️', '07:00', [0, 1, 2, 3, 4, 5, 6]),
-      habit('ex-habit-uber', t.exUber, '🚗', '09:00', [1, 2, 3, 4, 5, 6], 15, '15:00'),
-      habit('ex-habit-english', t.exEnglishPractice, '🗣️', '17:00', [1, 2, 3, 4, 5], 10, '17:30'),
-      habit('ex-habit-study', t.exStudy, '📚', '18:00', [1, 2, 3, 4, 5], 15, '19:00'),
-      habit('ex-habit-exercise', t.exExercise, '🏃‍♀️', '19:30', [1, 3, 5], 10, '20:15'),
-      habit('ex-habit-videos', t.exVideos, '🎥', '20:30', [2, 4, 6], 10, '21:15'),
-      habit('ex-habit-skin', t.exSkin, '🧴', '21:30', [0, 1, 2, 3, 4, 5, 6], 10, '21:45'),
+      habit('ex-habit-uber', t.exUber, '🚗', '09:00', [1, 2, 3, 4, 5, 6], '15:00'),
+      habit('ex-habit-english', t.exEnglishPractice, '🗣️', '17:00', [1, 2, 3, 4, 5], '17:30'),
+      habit('ex-habit-study', t.exStudy, '📚', '18:00', [1, 2, 3, 4, 5], '19:00'),
+      habit('ex-habit-exercise', t.exExercise, '🏃‍♀️', '19:30', [1, 3, 5], '20:15'),
+      habit('ex-habit-videos', t.exVideos, '🎥', '20:30', [2, 4, 6], '21:15'),
+      habit('ex-habit-skin', t.exSkin, '🧴', '21:30', [0, 1, 2, 3, 4, 5, 6], '21:45'),
     ],
     subjects: [{ id: 'ex-subject-1', name: t.exSubject }],
     notebooks: [personalNotebook(lang), { id: 'ex-notebook-1', title: t.exSubject, subjectId: 'ex-subject-1', color: 'purple' }],
@@ -582,10 +602,76 @@ function exampleData(lang) {
   };
 }
 
+// Repetición del hábito (2026-12-30, hoja tipo Apple Recordatorios):
+// repeatType none/daily/weekly/monthly/yearly/weekdays/custom. Los
+// hábitos viejos sin repeatType se interpretan desde days/endDate, tal
+// cual funcionaban: una sola vez, diario, entre semana, semanal o
+// personalizado semanal. Mensual/anual usan startDate como ancla (con
+// ajuste al último día del mes: 31 ene -> 28/29 feb; 29 feb -> 28 feb).
+const REPEAT_TYPES = ['none', 'daily', 'weekly', 'monthly', 'yearly', 'weekdays', 'custom'];
+const REPEAT_UNITS = ['day', 'week', 'month', 'year'];
+function sameDaySet(days, expected) {
+  const list = [...new Set(Array.isArray(days) ? days : [])].sort((a, b) => a - b);
+  return list.length === expected.length && list.every((day, i) => day === expected[i]);
+}
+function inferRepeatType(habit) {
+  if (REPEAT_TYPES.includes(habit?.repeatType)) return habit.repeatType;
+  if (habit?.startDate && habit?.endDate && habit.endDate === habit.startDate) return 'none';
+  if (sameDaySet(habit?.days, [0, 1, 2, 3, 4, 5, 6])) return 'daily';
+  if (sameDaySet(habit?.days, [1, 2, 3, 4, 5])) return 'weekdays';
+  if (Array.isArray(habit?.days) && habit.days.length === 1) return 'weekly';
+  return 'custom';
+}
+function normalizeHabitRepeat(habit) {
+  const repeatType = inferRepeatType(habit);
+  const repeatUnit = REPEAT_UNITS.includes(habit?.repeatUnit)
+    ? habit.repeatUnit
+    : ({ daily: 'day', weekly: 'week', monthly: 'month', yearly: 'year', weekdays: 'week', none: 'day', custom: 'week' }[repeatType]);
+  const repeatInterval = Math.min(99, Math.max(1, Math.floor(Number(habit?.repeatInterval) || 1)));
+  const anchorDay = habit?.startDate ? fromKey(habit.startDate).getDay() : 1;
+  let days = [...new Set(Array.isArray(habit?.days) ? habit.days.filter((d) => d >= 0 && d <= 6) : [])].sort((a, b) => a - b);
+  if (repeatType === 'daily') days = [0, 1, 2, 3, 4, 5, 6];
+  else if (repeatType === 'weekdays') days = [1, 2, 3, 4, 5];
+  else if (['none', 'weekly', 'monthly', 'yearly'].includes(repeatType)) days = [anchorDay];
+  else if (repeatUnit === 'week' && days.length === 0) days = [anchorDay];
+  else if (days.length === 0) days = [anchorDay];
+  return { ...habit, days, repeatType, repeatUnit, repeatInterval };
+}
+function utcDayNumber(date) {
+  return Math.floor(Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()) / 86400000);
+}
+function lastDayOfMonth(year, month) {
+  return new Date(year, month + 1, 0).getDate();
+}
+function anchoredMonthDay(anchor, date) {
+  return date.getDate() === Math.min(anchor.getDate(), lastDayOfMonth(date.getFullYear(), date.getMonth()));
+}
 function habitOnDate(habit, key) {
-  if (habit.startDate && key < habit.startDate) return false;
+  if (!habit?.startDate || key < habit.startDate) return false;
   if (habit.endDate && key > habit.endDate) return false;
-  return habit.days.includes(fromKey(key).getDay());
+  const anchor = fromKey(habit.startDate);
+  const date = fromKey(key);
+  const repeatType = inferRepeatType(habit);
+  if (repeatType === 'none') return key === habit.startDate;
+  if (repeatType === 'daily') return true;
+  if (repeatType === 'weekdays') return date.getDay() >= 1 && date.getDay() <= 5;
+  if (repeatType === 'weekly') return date.getDay() === anchor.getDay();
+  if (repeatType === 'monthly') return anchoredMonthDay(anchor, date);
+  if (repeatType === 'yearly') return date.getMonth() === anchor.getMonth() && anchoredMonthDay(anchor, date);
+  const { repeatUnit, repeatInterval, days } = normalizeHabitRepeat(habit);
+  if (repeatUnit === 'day') return (utcDayNumber(date) - utcDayNumber(anchor)) % repeatInterval === 0;
+  if (repeatUnit === 'week') {
+    if (!days.includes(date.getDay())) return false;
+    const anchorMonday = utcDayNumber(anchor) - ((anchor.getDay() + 6) % 7);
+    const dateMonday = utcDayNumber(date) - ((date.getDay() + 6) % 7);
+    return ((dateMonday - anchorMonday) / 7) % repeatInterval === 0;
+  }
+  if (repeatUnit === 'month') {
+    const months = (date.getFullYear() - anchor.getFullYear()) * 12 + date.getMonth() - anchor.getMonth();
+    return months % repeatInterval === 0 && anchoredMonthDay(anchor, date);
+  }
+  return (date.getFullYear() - anchor.getFullYear()) % repeatInterval === 0
+    && date.getMonth() === anchor.getMonth() && anchoredMonthDay(anchor, date);
 }
 
 // Hora de inicio y hora final (2026-12-29, pedido de Marian): la final es
@@ -635,9 +721,21 @@ function normalizeRewards(raw) {
   };
 }
 
+// Monedas predeterminadas SOLO por tiempo (decisión de Marian,
+// 2026-12-30), sin selector y sin tabla por tipo: menos de 30 min = 5;
+// 30 min a 1 h = 10; 1 a 2 h = 15; 2 a 3 h = 20; 3 a 4 h = 25; más de
+// 4 h = 30. Sin hora final (momentico) = 5. Lo ya ganado vive en
+// rewards.earned y no se toca, así recalcular nunca duplica ni quita saldo.
 function habitCoins(habit) {
-  const value = Number(habit?.coins);
-  return [5, 10, 15, 20].includes(value) ? value : 10;
+  const toMin = (v) => { const m = /^(\d{1,2}):(\d{2})$/.exec(String(v || '')); return m ? Number(m[1]) * 60 + Number(m[2]) : null; };
+  const start = toMin(habit?.time); const end = toMin(habit?.endTime);
+  const mins = start !== null && end !== null && end > start ? end - start : 0;
+  if (mins < 30) return 5;
+  if (mins <= 60) return 10;
+  if (mins <= 120) return 15;
+  if (mins <= 180) return 20;
+  if (mins <= 240) return 25;
+  return 30;
 }
 
 function pushHistory(rewards, entry) {
@@ -805,6 +903,8 @@ const ICON_PATHS = {
   sparkle: 'M12 3l1.8 5.7L19.5 10l-5.7 1.8L12 17.5l-1.8-5.7L4.5 10l5.7-1.3L12 3ZM19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8L19 16Z',
   camera: 'M4 8h3l2-2.5h6L17 8h3v11H4V8ZM12 16.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7Z',
   check: 'M4.5 12.5 10 18 19.5 6.5',
+  repeat: 'M17 2.5 21 6.5l-4 4M21 6.5H8a4 4 0 0 0-4 4v1M7 21.5 3 17.5l4-4M3 17.5h13a4 4 0 0 0 4-4v-1',
+  alarm: 'M12 21a7.5 7.5 0 1 0 0-15 7.5 7.5 0 0 0 0 15ZM12 9.5V13l2.5 1.5M5.5 3.5 3 6M18.5 3.5 21 6',
 };
 function Icon({ name, size = 22 }) {
   return (
@@ -959,6 +1059,8 @@ export default function App() {
   const [langMenuOpen, setLangMenuOpen] = useState(false);
   const [themeMenuOpen, setThemeMenuOpen] = useState(false);
   const [habitForm, setHabitForm] = useState(null);
+  const [habitMoreOpen, setHabitMoreOpen] = useState(false);
+  const [reminderSheet, setReminderSheet] = useState(null);
   const [taskForm, setTaskForm] = useState(null);
   const [classForm, setClassForm] = useState(null);
   const [subjectName, setSubjectName] = useState('');
@@ -975,6 +1077,9 @@ export default function App() {
   const [skyReaction, setSkyReaction] = useState({ id: 0, message: '', kind: '' });
   const [petReactionPose, setPetReactionPose] = useState('');
   const [petShowering, setPetShowering] = useState(false);
+  const [petBubble, setPetBubble] = useState({ id: 0, text: '' });
+  const petGreetedRef = useRef(false);
+  const petTapRef = useRef(0);
   const [petPhotoError, setPetPhotoError] = useState('');
   const [skyGame, setSkyGame] = useState({ active: false, score: 0, timeLeft: 25, x: 45, y: 40 });
   const [authForm, setAuthForm] = useState({ email: '', password: '', mode: 'login', error: '', busy: false });
@@ -1111,13 +1216,101 @@ export default function App() {
     localStorage.setItem(VIEW_KEY, next);
     if (data) update({ viewMode: next });
   }
+  // Formulario de hábito simple (2026-12-30): lo esencial visible, un
+  // solo botón 🔔 Recordatorio y monedas/fechas en «Más opciones»
+  // plegado. La hoja de recordatorio edita un borrador: ✕ descarta y ✓
+  // aplica fecha/hora/recordatorio/repetición al habitForm sin guardar
+  // todavía el hábito ni perder ningún dato existente.
+  function openHabitForm(form) {
+    const normalized = normalizeHabitRepeat({ reminderTime: '', endTime: '', coins: 10, ...form });
+    setReminderSheet(null);
+    setHabitMoreOpen(Boolean(normalized.id && normalized.endDate && normalized.endDate !== normalized.startDate));
+    setHabitForm(normalized);
+  }
+
+  function openReminderSheet() {
+    if (!habitForm) return;
+    const date = habitForm.startDate || selectedDate;
+    setReminderSheet({
+      date,
+      monthCursor: date.slice(0, 7),
+      time: habitForm.time || '',
+      reminderTime: habitForm.reminderTime || '',
+      repeatType: inferRepeatType(habitForm),
+      repeatUnit: habitForm.repeatUnit || 'week',
+      repeatInterval: habitForm.repeatInterval || 1,
+      customDays: [...(habitForm.days || [])],
+      originalRepeatType: inferRepeatType(habitForm),
+      originalEndDate: habitForm.endDate || '',
+      repeatMenuOpen: false,
+    });
+  }
+
+  function chooseReminderRepeat(repeatType) {
+    setReminderSheet((sheet) => {
+      if (!sheet) return sheet;
+      const weekday = fromKey(sheet.date).getDay();
+      let { repeatUnit, repeatInterval, customDays } = sheet;
+      if (repeatType === 'custom' && sheet.repeatType !== 'custom') {
+        repeatInterval = 1;
+        if (sheet.repeatType === 'daily') { repeatUnit = 'day'; customDays = [weekday]; }
+        else if (sheet.repeatType === 'monthly') { repeatUnit = 'month'; customDays = [weekday]; }
+        else if (sheet.repeatType === 'yearly') { repeatUnit = 'year'; customDays = [weekday]; }
+        else if (sheet.repeatType === 'weekdays') { repeatUnit = 'week'; customDays = [1, 2, 3, 4, 5]; }
+        else { repeatUnit = 'week'; customDays = [weekday]; }
+      }
+      return { ...sheet, repeatType, repeatUnit, repeatInterval, customDays, repeatMenuOpen: false };
+    });
+  }
+
+  function applyReminderSheet() {
+    if (!habitForm || !reminderSheet) return;
+    const weekday = fromKey(reminderSheet.date).getDay();
+    const customDays = [...new Set(reminderSheet.customDays)].sort((a, b) => a - b);
+    if (reminderSheet.repeatType === 'custom' && reminderSheet.repeatUnit === 'week' && customDays.length === 0) return;
+    let days = [weekday];
+    if (reminderSheet.repeatType === 'daily') days = [0, 1, 2, 3, 4, 5, 6];
+    else if (reminderSheet.repeatType === 'weekdays') days = [1, 2, 3, 4, 5];
+    else if (reminderSheet.repeatType === 'custom' && reminderSheet.repeatUnit === 'week') days = customDays;
+    let endDate = reminderSheet.originalEndDate;
+    if (reminderSheet.repeatType === 'none') endDate = reminderSheet.date;
+    else if (reminderSheet.originalRepeatType === 'none' || (endDate && endDate < reminderSheet.date)) endDate = '';
+    setHabitForm(normalizeHabitRepeat({
+      ...habitForm,
+      startDate: reminderSheet.date,
+      endDate,
+      time: reminderSheet.time,
+      reminderTime: reminderSheet.reminderTime,
+      days,
+      repeatType: reminderSheet.repeatType,
+      repeatUnit: reminderSheet.repeatUnit,
+      repeatInterval: reminderSheet.repeatInterval,
+    }));
+    setReminderSheet(null);
+  }
+
+  function repeatOptionLabel(repeatType, dateKey) {
+    const date = fromKey(dateKey);
+    const weekday = date.toLocaleDateString(lang === 'es' ? 'es-ES' : 'en-US', { weekday: 'long' });
+    if (repeatType === 'none') return t.repeatNone;
+    if (repeatType === 'daily') return t.repeatDaily;
+    if (repeatType === 'weekly') return `${t.repeatWeekly} (${weekday})`;
+    if (repeatType === 'monthly') return `${t.repeatMonthly} (${t.repeatDay} ${date.getDate()})`;
+    if (repeatType === 'yearly') {
+      const label = date.toLocaleDateString(lang === 'es' ? 'es-ES' : 'en-US', { day: 'numeric', month: 'long' });
+      return `${t.repeatYearly} (${label})`;
+    }
+    if (repeatType === 'weekdays') return t.repeatWeekdays;
+    return t.repeatCustom;
+  }
+
   function openNewHabitAt(dateKey, hour) {
     const hh = String(hour).padStart(2, '0');
     const endHh = String(Math.min(23, hour + 1)).padStart(2, '0');
     setSelectedDate(dateKey);
-    setHabitForm({
+    openHabitForm({
       id: '', title: '', icon: '✨', time: `${hh}:00`, endTime: hour < 23 ? `${endHh}:00` : '',
-      days: [fromKey(dateKey).getDay()], startDate: dateKey, endDate: '', reminderTime: '', coins: 10,
+      days: [fromKey(dateKey).getDay()], startDate: dateKey, endDate: '', reminderTime: '', coins: 10, repeatType: 'weekly', repeatUnit: 'week', repeatInterval: 1,
     });
   }
 
@@ -1237,16 +1430,81 @@ export default function App() {
       return () => { clearTimeout(showerTimer); clearTimeout(happyTimer); };
     }
     setPetShowering(false);
-    const poseByKind = { pet: 'happy', habit: 'happy', wake: 'happy', play: 'happy', playdone: 'happy', feed: 'eating' };
+    const poseByKind = { greet: 'happy', pet: 'happy', habit: 'happy', wake: 'happy', play: 'happy', playdone: 'happy', feed: 'eating' };
     const pose = poseByKind[skyReaction.kind] || '';
     if (!pose) return undefined;
     setPetReactionPose(pose);
     // El meneo feliz dura ~1,8 s; la pose feliz lo acompaña hasta que termina.
     const wagging = ['pet', 'habit', 'playdone'].includes(skyReaction.kind);
-    const timer = setTimeout(() => setPetReactionPose(''), skyReaction.kind === 'feed' ? 2000 : wagging ? 1900 : 1700);
+    const timer = setTimeout(() => setPetReactionPose(''), skyReaction.kind === 'feed' ? 2200 : skyReaction.kind === 'greet' ? 2400 : wagging ? 1900 : 1700);
     return () => clearTimeout(timer);
   }, [skyReaction]);
 
+
+  // Sky viva (2026-12-30, Marian: "quiero que sky se vea mas animada
+  // como muse"): saluda al abrir la app, muestra burbujita con la
+  // reacción y de vez en cuando dice una frase cortita. Sin parpadeo:
+  // nunca se cambia la imagen periódicamente, solo se mueve suave.
+  useEffect(() => {
+    if (!data || petGreetedRef.current || data.petRewards === false) return undefined;
+    petGreetedRef.current = true;
+    const sleepingNow = effectiveCare(data.petCare).sleeping;
+    const timer = setTimeout(() => {
+      if (sleepingNow) {
+        setPetBubble({ id: Date.now(), text: t.sleepingMsg });
+      } else {
+        const greetings = t.petGreetings || [];
+        const text = greetings[Math.floor(Math.random() * greetings.length)] || '';
+        setSkyReaction({ id: Date.now(), message: text, kind: 'greet' });
+      }
+    }, 650);
+    return () => clearTimeout(timer);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [data]);
+
+  // Burbujita sincronizada con cada reacción (completar, comer, bañar,
+  // dormir, jugar, acariciar, saludar). Se esconde sola.
+  useEffect(() => {
+    if (!skyReaction.id) return undefined;
+    const text = skyReaction.message || (skyReaction.kind === 'habit' ? t.petHabitPhrase : '');
+    if (!text) return undefined;
+    setPetBubble({ id: skyReaction.id, text });
+    const timer = setTimeout(() => {
+      setPetBubble((bubble) => (bubble.id === skyReaction.id ? { id: 0, text: '' } : bubble));
+    }, skyReaction.kind === 'bath' ? 3600 : 4200);
+    return () => clearTimeout(timer);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [skyReaction]);
+
+  // Frase ocasional, sin molestar: cada ~30-45 s, solo con la app
+  // visible, despierta, sin ducha ni juego y sin burbuja activa.
+  const petBubbleRef = useRef(0);
+  useEffect(() => { petBubbleRef.current = petBubble.id; }, [petBubble]);
+  useEffect(() => {
+    if (!data || data.petRewards === false) return undefined;
+    let timer;
+    let hideTimer;
+    const schedule = () => {
+      timer = setTimeout(() => {
+        const sleepingNow = effectiveCare(data.petCare).sleeping;
+        if (!document.hidden && !sleepingNow && !petShowering && !skyGame.active && !petBubbleRef.current) {
+          const phrases = t.petPhrases || [];
+          const text = phrases[Math.floor(Math.random() * phrases.length)] || '';
+          if (text) {
+            const id = Date.now();
+            setPetBubble({ id, text });
+            hideTimer = setTimeout(() => {
+              setPetBubble((bubble) => (bubble.id === id ? { id: 0, text: '' } : bubble));
+            }, 4600);
+          }
+        }
+        schedule();
+      }, 30000 + Math.random() * 15000);
+    };
+    schedule();
+    return () => { clearTimeout(timer); clearTimeout(hideTimer); };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [Boolean(data), data?.petRewards, data?.petCare?.sleeping, petShowering, skyGame.active, lang]);
 
   // Precarga de poses para que el cambio no parpadee en blanco.
   useEffect(() => {
@@ -1447,20 +1705,27 @@ export default function App() {
       return;
     }
     const petCount = care.petDay === todayKey ? care.petCount : 0;
-    if (petCount >= 10) {
-      setSkyReaction({ id: Date.now(), message: t.petEnough });
-      return;
+    const variant = petTapRef.current % 3;
+    petTapRef.current += 1;
+    if (petCount < 10) {
+      update({
+        petCare: {
+          ...care,
+          happiness: Math.min(100, care.happiness + 2),
+          lastAt: new Date().toISOString(),
+          petDay: todayKey,
+          petCount: petCount + 1,
+        },
+      });
     }
-    update({
-      petCare: {
-        ...care,
-        happiness: Math.min(100, care.happiness + 2),
-        lastAt: new Date().toISOString(),
-        petDay: todayKey,
-        petCount: petCount + 1,
-      },
+    // Aunque ya no sume felicidad hoy, siempre reacciona al tocarla:
+    // salta/menea con corazón y frase distinta según el toque.
+    setSkyReaction({
+      id: Date.now(),
+      message: petCount >= 10 ? t.petEnough : (t.petTapPhrases?.[variant] || t.petReaction),
+      kind: 'pet',
+      variant,
     });
-    setSkyReaction({ id: Date.now(), message: t.petReaction, kind: 'pet' });
   }
 
   function bathSky() {
@@ -1505,6 +1770,7 @@ export default function App() {
       return;
     }
     setSkyGame({ active: true, score: 0, timeLeft: 25, x: 45, y: 40 });
+    setSkyReaction({ id: Date.now(), message: t.playDone, kind: 'play' });
   }
 
   function catchBall() {
@@ -1574,27 +1840,30 @@ export default function App() {
   }
 
   function openNewHabit() {
-    setHabitForm({
+    openHabitForm({
       id: '', title: '', icon: '✨', time: '08:00', endTime: '09:00',
-      days: [fromKey(selectedDate).getDay()], startDate: selectedDate, endDate: '', reminderTime: '', coins: 10,
+      days: [fromKey(selectedDate).getDay()], startDate: selectedDate, endDate: '', reminderTime: '', coins: 10, repeatType: 'weekly', repeatUnit: 'week', repeatInterval: 1,
     });
   }
 
   function saveHabit(event) {
     event.preventDefault();
     if (!habitForm.title.trim() || habitForm.days.length === 0) return;
+    if (!habitForm.startDate) { setHabitMoreOpen(true); return; }
     if (!validTimeRange(habitForm.time, habitForm.endTime)) return;
-    const habit = { ...habitForm, endTime: habitForm.endTime || '', title: habitForm.title.trim(), id: habitForm.id || uid() };
+    const habit = normalizeHabitRepeat({ ...habitForm, endTime: habitForm.endTime || '', reminderTime: habitForm.reminderTime || '', title: habitForm.title.trim(), coins: habitCoins(habitForm), id: habitForm.id || uid() });
     const habits = habitForm.id
       ? data.habits.map((h) => (h.id === habit.id ? habit : h))
       : [...data.habits, habit];
     update({ habits });
+    setReminderSheet(null);
     setHabitForm(null);
   }
 
   function deleteHabit(id) {
     if (!window.confirm(t.confirmDelete)) return;
     update({ habits: data.habits.filter((h) => h.id !== id) });
+    setReminderSheet(null);
     setHabitForm(null);
   }
 
@@ -1938,7 +2207,43 @@ export default function App() {
     ? 'pet-anim-sleep'
     : showering ? 'pet-anim-shower'
       : skyGame.active ? 'pet-anim-play'
-        : skyReaction.kind ? `pet-anim-${skyReaction.kind}` : '';
+        : skyReaction.kind
+          ? `pet-anim-${skyReaction.kind}${skyReaction.kind === 'pet' ? ` pet-anim-pet-${skyReaction.variant || 0}` : ''}`
+          : '';
+  // Capas vivas: respiración + rebotito + inclinación en envolturas
+  // separadas para que se compongan con la reacción de la imagen.
+  // Igual para Sky por defecto y mascota personalizada (foto/personaje).
+  const alivePet = (img, extraClass = '') => (
+    <span className={`pet-alive ${extraClass} ${care.sleeping ? 'pet-alive-sleeping' : ''}`}>
+      <span className="pet-alive-sway">
+        <span className="pet-alive-breathe">{img}</span>
+      </span>
+      <span className="pet-alive-shadow" aria-hidden="true" />
+    </span>
+  );
+  const petSparkles = (
+    <span className="pet-sparkles" aria-hidden="true"><i>✦</i><i>✦</i><i>✦</i><i>✦</i></span>
+  );
+  const renderPetBubble = (mini = false) => (petBubble.text && !showering ? (
+    <span key={`bubble-${petBubble.id}`} className={`pet-bubble${mini ? ' pet-bubble-mini' : ''}`} role="status">
+      {withPetName(petBubble.text)}
+    </span>
+  ) : null);
+  const renderPetHearts = (prefix) => {
+    if (!skyReaction.id || showering) return null;
+    const icons = skyReaction.kind === 'bath'
+      ? ['🫧', '🫧', '🫧', '🫧', '🫧']
+      : skyReaction.kind === 'feed' ? ['💛', '🍽️', '💛', '✨']
+        : skyReaction.kind === 'sleep' ? ['💤', '🌙', '💤']
+          : ['💛', '💗', '💛', '✨', '💗'];
+    return (
+      <span key={`${prefix}-hearts-${skyReaction.id}`} className="sky-hearts" aria-hidden="true">
+        {icons.map((icon, index) => (
+          <i key={index} style={{ '--heart-x': `${(index - (icons.length - 1) / 2) * 34}px`, animationDelay: `${index * 0.09}s` }}>{icon}</i>
+        ))}
+      </span>
+    );
+  };
   const petPhotoSettings = (
     <div className="pet-photo-settings">
       <h3>📸 {petProfile.photo ? t.changePetPhoto : t.createPet}</h3>
@@ -2083,11 +2388,11 @@ export default function App() {
             <section className="card hero-card">
               {petEnabled && (
                 <button type="button" className="sky-hero" onClick={() => setTab('pet')} aria-label={petName}>
-                  <span className="pet-idle pet-thumb-wrap">
-                    <img key={skyReaction.id} src={currentPetImage} alt={petName} className={`sky-thumb ${petAnimClass}`} />
-                    {skyReaction.id > 0 && skyReaction.kind === 'habit' && (
-                      <span key={`hearts-${skyReaction.id}`} className="sky-hearts sky-hearts-thumb" aria-hidden="true">💛 💗 💛</span>
-                    )}
+                  <span className="pet-thumb-wrap">
+                    {alivePet(<img key={skyReaction.id} src={currentPetImage} alt={petName} className={`sky-thumb ${petAnimClass}`} />, 'pet-alive-thumb')}
+                    {petSparkles}
+                    {renderPetBubble(true)}
+                    {renderPetHearts('today')}
                   </span>
                 </button>
               )}
@@ -2147,7 +2452,7 @@ export default function App() {
                               const done = Boolean(data.completions[selectedDate]?.[habit.id]);
                               return (
                                 <div key={habit.id} className={done ? 'agenda-block done' : 'agenda-block'}>
-                                  <button type="button" className="agenda-block-main" onClick={() => setHabitForm({ reminderTime: '', endTime: '', ...habit })}>
+                                  <button type="button" className="agenda-block-main" onClick={() => openHabitForm({ reminderTime: '', endTime: '', ...habit })}>
                                     {habit.icon || '✨'} {habit.title} · {timeRange(habit.time, habit.endTime)}
                                     {petEnabled ? ` · +${habitCoins(habit)} 🪙` : ''}
                                   </button>
@@ -2198,7 +2503,7 @@ export default function App() {
                       <span className="timeline-time">{habit.time || t.noTime}</span>
                       <span className="timeline-dot" />
                       <div className={done ? 'habit done grow' : 'habit grow'}>
-                        <button type="button" className="habit-main" onClick={() => setHabitForm({ reminderTime: '', endTime: '', ...habit })}>
+                        <button type="button" className="habit-main" onClick={() => openHabitForm({ reminderTime: '', endTime: '', ...habit })}>
                           <span className="habit-icon">{habit.icon || '✨'}</span>
                           <span className="habit-text">
                             <span className="habit-title">{habit.title}</span>
@@ -2305,8 +2610,9 @@ export default function App() {
                   <p className="hint">{t.gentleStreak}</p>
                 </div>
                 <button type="button" className="sky-hero" onClick={() => setTab('pet')} aria-label={petName}>
-                  <span className="pet-idle pet-thumb-wrap">
-                    <img src={basePetImage} alt={petName} className="sky-thumb mood-thumb" />
+                  <span className="pet-thumb-wrap">
+                    {alivePet(<img key={skyReaction.id} src={currentPetImage} alt={petName} className={`sky-thumb mood-thumb ${petAnimClass}`} />, 'pet-alive-thumb')}
+                    {renderPetHearts('week')}
                   </span>
                 </button>
               </section>
@@ -2341,7 +2647,7 @@ export default function App() {
                               })}
                               {hourHabits.map((habit) => (
                                 <span key={habit.id} className={data.completions[key]?.[habit.id] ? 'agenda-chip done' : 'agenda-chip'}>
-                                  {habit.icon || '✨'} {habit.title}
+                                  {habit.icon || '✨'} {habit.title}{petEnabled ? ` · +${habitCoins(habit)} 🪙` : ''}
                                 </span>
                               ))}
                               <button type="button" className="agenda-add small" aria-label={`${t.writeAtHour} ${hour}:00`}
@@ -2375,7 +2681,7 @@ export default function App() {
                     <span className="week-habits">
                       {habits.map((h) => (
                         <span key={h.id} className={data.completions[key]?.[h.id] ? 'chip done-chip' : 'chip'}>
-                          {h.icon} {timeRange(h.time, h.endTime)} {h.title}
+                          {h.icon} {timeRange(h.time, h.endTime)} {h.title}{petEnabled ? ` · +${habitCoins(h)} 🪙` : ''}
                         </span>
                       ))}
                     </span>
@@ -2404,8 +2710,9 @@ export default function App() {
             <section className="card notebook-card">
               {petEnabled && (
                 <div className="notebook-sky">
-                  <span className="pet-idle pet-thumb-wrap">
-                    <img src={basePetImage} alt={petName} className="sky-thumb notebook-thumb" />
+                  <span className="pet-thumb-wrap">
+                    {alivePet(<img key={skyReaction.id} src={currentPetImage} alt={petName} className={`sky-thumb notebook-thumb ${petAnimClass}`} />, 'pet-alive-thumb')}
+                    {renderPetHearts('notebook')}
                   </span>
                   <p className="notebook-phrase">{phrase}</p>
                 </div>
@@ -2515,8 +2822,9 @@ export default function App() {
           <>
             <section className="card student-hero">
               {petEnabled && (
-                <span className="pet-idle pet-thumb-wrap">
-                  <img src={basePetImage} alt={petName} className="sky-thumb student-thumb" />
+                <span className="pet-thumb-wrap">
+                  {alivePet(<img key={skyReaction.id} src={currentPetImage} alt={petName} className={`sky-thumb student-thumb ${petAnimClass}`} />, 'pet-alive-thumb')}
+                  {renderPetHearts('student')}
                 </span>
               )}
               <div className="hero-main">
@@ -2672,18 +2980,19 @@ export default function App() {
           <>
             <section className="card sky-card pet-stage-card">
               <div className={`sky-photo-wrap ${care.sleeping ? 'sky-sleeping' : ''} ${showering ? 'sky-showering' : ''} ${customShowerFrame ? 'custom-shower-frame' : ''}`}>
-                <button type="button" className="sky-photo-btn pet-idle" onClick={petSky} aria-label={petName}>
-                  <img
-                    key={`${skyReaction.id}-${showering ? 'shower' : 'normal'}`} src={currentPetImage} alt={petName}
-                    className={`sky-photo ${petProfile.useCustom ? 'pet-custom-photo' : ''} ${petAnimClass}`}
-                  />
+                <button type="button" className="sky-photo-btn" onClick={petSky} aria-label={petName}>
+                  {alivePet(
+                    <img
+                      key={`${skyReaction.id}-${showering ? 'shower' : 'normal'}`} src={currentPetImage} alt={petName}
+                      className={`sky-photo ${petProfile.useCustom ? 'pet-custom-photo' : ''} ${petAnimClass}`}
+                    />,
+                    'pet-alive-stage',
+                  )}
                 </button>
+                {petSparkles}
+                {renderPetBubble()}
                 {showerBubbles}
-                {skyReaction.id > 0 && skyReaction.kind !== 'habit' && !showering && (
-                  <span key={`hearts-${skyReaction.id}`} className="sky-hearts" aria-hidden="true">
-                    {skyReaction.kind === 'bath' ? '🫧 🫧 🫧 🫧 🫧' : skyReaction.kind === 'feed' ? '💛 🍽️ 💛' : '💛 💗 💛'}
-                  </span>
-                )}
+                {renderPetHearts('stage')}
                 {care.sleeping && <span className="sky-zzz" aria-hidden="true">Z z z</span>}
                 {care.sleeping && equippedBed && (
                   <span className="sleeping-bed">
@@ -3003,18 +3312,19 @@ export default function App() {
       {showPetPanel && (
         <aside className="desktop-pet-panel card">
           <div className={`sky-photo-wrap ${care.sleeping ? 'sky-sleeping' : ''} ${showering ? 'sky-showering' : ''} ${customShowerFrame ? 'custom-shower-frame' : ''}`}>
-            <button type="button" className="sky-photo-btn pet-idle" onClick={petSky} aria-label={petName}>
-              <img
-                key={`panel-${skyReaction.id}-${showering ? 'shower' : 'normal'}`} src={currentPetImage} alt={petName}
-                className={`sky-photo ${petProfile.useCustom ? 'pet-custom-photo' : ''} ${petAnimClass}`}
-              />
+            <button type="button" className="sky-photo-btn" onClick={petSky} aria-label={petName}>
+              {alivePet(
+                <img
+                  key={`panel-${skyReaction.id}-${showering ? 'shower' : 'normal'}`} src={currentPetImage} alt={petName}
+                  className={`sky-photo ${petProfile.useCustom ? 'pet-custom-photo' : ''} ${petAnimClass}`}
+                />,
+                'pet-alive-stage',
+              )}
             </button>
+            {petSparkles}
+            {renderPetBubble()}
             {showerBubbles}
-            {skyReaction.id > 0 && !showering && (
-              <span key={`panel-hearts-${skyReaction.id}`} className="sky-hearts" aria-hidden="true">
-                {skyReaction.kind === 'bath' ? '🫧 🫧 🫧 🫧 🫧' : skyReaction.kind === 'feed' ? '💛 🍽️ 💛' : '💛 💗 💛'}
-              </span>
-            )}
+            {renderPetHearts('panel')}
             {care.sleeping && <span className="sky-zzz" aria-hidden="true">Z z z</span>}
             {care.sleeping && equippedBed && (
               <span className="sleeping-bed">
@@ -3050,14 +3360,14 @@ export default function App() {
       )}
 
       {habitForm && (
-        <div className="modal-backdrop" onClick={() => setHabitForm(null)}>
-          <form className="modal" onClick={(e) => e.stopPropagation()} onSubmit={saveHabit}>
+        <div className="modal-backdrop" onClick={() => { setReminderSheet(null); setHabitForm(null); }}>
+          <form className="modal schedule-form-modal habit-form-modal" onClick={(e) => e.stopPropagation()} onSubmit={saveHabit}>
             <h2>{habitForm.id ? t.editHabit : t.newHabit}</h2>
             <label>
               {t.habitName}
               <input required value={habitForm.title} onChange={(e) => setHabitForm({ ...habitForm, title: e.target.value })} />
             </label>
-            <div className="row gap time-row">
+            <div className="habit-time-grid">
               <label className="icon-field">
                 {t.icon}
                 <input maxLength={4} value={habitForm.icon} onChange={(e) => setHabitForm({ ...habitForm, icon: e.target.value })} />
@@ -3077,80 +3387,76 @@ export default function App() {
                 />
               </label>
             </div>
-            <p className="hint time-hint">{t.timeRangeHint}</p>
             {!validTimeRange(habitForm.time, habitForm.endTime) && (
               <p className="error" role="alert">{t.invalidTimeRange}</p>
             )}
-            <div>
-              <span className="field-label">🔔 {t.reminder}</span>
-              <p className="hint">{t.reminderHint}</p>
-              <div className="row gap wrap">
-                <button
-                  type="button"
-                  className={!habitForm.reminderTime ? 'btn small gold' : 'btn small ghost'}
-                  onClick={() => setHabitForm({ ...habitForm, reminderTime: '' })}
-                >
-                  {t.reminderNone}
-                </button>
-                <label className="reminder-time">
-                  {t.reminderAt}
-                  <input
-                    type="time" value={habitForm.reminderTime || ''}
-                    onChange={(e) => setHabitForm({ ...habitForm, reminderTime: e.target.value })}
-                  />
-                </label>
-              </div>
-            </div>
-            {data.petRewards !== false && (
-              <label>
-                🪙 {t.coinReward}
-                <select
-                  value={habitForm.coins ?? 10}
-                  onChange={(e) => setHabitForm({ ...habitForm, coins: Number(e.target.value) })}
-                >
-                  {[5, 10, 15, 20].map((value) => (
-                    <option key={value} value={value}>{value} {t.coins}</option>
-                  ))}
-                </select>
-              </label>
-            )}
+            <p className="auto-coins">🪙 {habitCoins(habitForm)} {t.coins} · {t.autoCoins}</p>
             <div>
               <span className="field-label">{t.repeatDays}</span>
               <div className="row gap wrap">
-                <button type="button" className="btn small ghost" onClick={() => setHabitForm({ ...habitForm, days: [0, 1, 2, 3, 4, 5, 6] })}>{t.everyDay}</button>
-                <button type="button" className="btn small ghost" onClick={() => setHabitForm({ ...habitForm, days: [1, 2, 3, 4, 5] })}>{t.weekdays}</button>
-                <button type="button" className="btn small ghost" onClick={() => setHabitForm({ ...habitForm, days: [fromKey(habitForm.startDate).getDay()], endDate: habitForm.startDate })}>{t.once}</button>
+                <button type="button" className="btn small ghost" onClick={() => setHabitForm({ ...habitForm, days: [0, 1, 2, 3, 4, 5, 6], repeatType: 'daily', repeatUnit: 'day', repeatInterval: 1, endDate: habitForm.repeatType === 'none' ? '' : habitForm.endDate })}>{t.everyDay}</button>
+                <button type="button" className="btn small ghost" onClick={() => setHabitForm({ ...habitForm, days: [1, 2, 3, 4, 5], repeatType: 'weekdays', repeatUnit: 'week', repeatInterval: 1, endDate: habitForm.repeatType === 'none' ? '' : habitForm.endDate })}>{t.weekdays}</button>
+                <button type="button" className="btn small ghost" onClick={() => setHabitForm({ ...habitForm, days: [fromKey(habitForm.startDate).getDay()], endDate: habitForm.startDate, repeatType: 'none', repeatUnit: 'day', repeatInterval: 1 })}>{t.once}</button>
               </div>
               <div className="day-picker">
                 {[1, 2, 3, 4, 5, 6, 0].map((day, index) => (
                   <button
                     key={day} type="button"
                     className={habitForm.days.includes(day) ? 'day-btn active' : 'day-btn'}
-                    onClick={() => setHabitForm({
-                      ...habitForm,
-                      days: habitForm.days.includes(day)
+                    onClick={() => {
+                      const days = habitForm.days.includes(day)
                         ? habitForm.days.filter((d) => d !== day)
-                        : [...habitForm.days, day].sort(),
-                    })}
+                        : [...habitForm.days, day].sort((a, b) => a - b);
+                      const repeatType = sameDaySet(days, [0, 1, 2, 3, 4, 5, 6])
+                        ? 'daily'
+                        : sameDaySet(days, [1, 2, 3, 4, 5]) ? 'weekdays' : days.length === 1 ? 'weekly' : 'custom';
+                      setHabitForm({
+                        ...habitForm, days, repeatType,
+                        repeatUnit: repeatType === 'daily' ? 'day' : 'week',
+                        repeatInterval: 1,
+                        endDate: habitForm.repeatType === 'none' && repeatType !== 'none' ? '' : habitForm.endDate,
+                      });
+                    }}
                   >
                     {t.dayNames[index]}
                   </button>
                 ))}
               </div>
             </div>
-            <div className="row gap">
-              <label className="grow">
-                {t.startDate}
-                <input type="date" required value={habitForm.startDate} onChange={(e) => setHabitForm({ ...habitForm, startDate: e.target.value })} />
-              </label>
-              <label className="grow">
-                {t.endDate}
-                <input type="date" value={habitForm.endDate} min={habitForm.startDate} onChange={(e) => setHabitForm({ ...habitForm, endDate: e.target.value })} />
-              </label>
-            </div>
+            <button type="button" className="habit-reminder-button" onClick={openReminderSheet}>
+              <span>🔔 {t.reminder}</span>
+              <span className="habit-reminder-button-value">
+                {habitForm.reminderTime
+                  ? new Date(`2000-01-01T${habitForm.reminderTime}:00`).toLocaleTimeString(locale, { hour: 'numeric', minute: '2-digit' })
+                  : ''}
+                <span aria-hidden="true">›</span>
+              </span>
+            </button>
+            <details
+              className="habit-more-options"
+              open={habitMoreOpen}
+              onToggle={(e) => setHabitMoreOpen(e.currentTarget.open)}
+            >
+              <summary>
+                <span>{t.moreOptions}</span>
+                <span className="habit-more-chevron" aria-hidden="true">{habitMoreOpen ? '▴' : '▾'}</span>
+              </summary>
+              <div className="habit-more-content">
+                <div className="habit-date-grid">
+                  <label>
+                    {t.startDate}
+                    <input type="date" value={habitForm.startDate} onChange={(e) => e.target.value && setHabitForm(normalizeHabitRepeat({ ...habitForm, startDate: e.target.value, endDate: habitForm.repeatType === 'none' ? e.target.value : habitForm.endDate }))} />
+                  </label>
+                  <label>
+                    {t.endDate}
+                    <input type="date" value={habitForm.endDate} min={habitForm.startDate} onChange={(e) => setHabitForm({ ...habitForm, endDate: e.target.value })} />
+                  </label>
+                </div>
+              </div>
+            </details>
             <button type="submit" className="btn gold big" disabled={!validTimeRange(habitForm.time, habitForm.endTime)}>{t.save}</button>
             <div className="row gap">
-              <button type="button" className="btn ghost grow" onClick={() => setHabitForm(null)}>{t.cancel}</button>
+              <button type="button" className="btn ghost grow" onClick={() => { setReminderSheet(null); setHabitForm(null); }}>{t.cancel}</button>
               {habitForm.id && (
                 <button type="button" className="btn danger grow" onClick={() => deleteHabit(habitForm.id)}>{t.delete}</button>
               )}
@@ -3159,9 +3465,169 @@ export default function App() {
         </div>
       )}
 
+
+      {habitForm && reminderSheet && (() => {
+        const [cursorYear, cursorMonth] = reminderSheet.monthCursor.split('-').map(Number);
+        const firstOfMonth = new Date(cursorYear, cursorMonth - 1, 1);
+        const leadingBlanks = (firstOfMonth.getDay() + 6) % 7;
+        const daysInMonth = lastDayOfMonth(cursorYear, cursorMonth - 1);
+        const calendarCells = [
+          ...Array.from({ length: leadingBlanks }, () => null),
+          ...Array.from({ length: daysInMonth }, (_, i) => i + 1),
+        ];
+        const monthTitle = firstOfMonth.toLocaleDateString(locale, { month: 'long', year: 'numeric' });
+        const moveMonth = (delta) => {
+          const next = new Date(cursorYear, cursorMonth - 1 + delta, 1);
+          setReminderSheet({
+            ...reminderSheet,
+            monthCursor: `${next.getFullYear()}-${String(next.getMonth() + 1).padStart(2, '0')}`,
+            repeatMenuOpen: false,
+          });
+        };
+        const timeRow = (label, icon, field) => (
+          <div className="reminder-sheet-row">
+            <span className="reminder-sheet-row-label"><Icon name={icon} size={22} />{label}</span>
+            <span className="reminder-sheet-time-control">
+              {!reminderSheet[field] && <span className="reminder-sheet-none">{t.reminderNoneValue}</span>}
+              <input
+                type="time" aria-label={label} value={reminderSheet[field] || ''}
+                className={reminderSheet[field] ? '' : 'is-empty'}
+                onChange={(e) => setReminderSheet({ ...reminderSheet, [field]: e.target.value, repeatMenuOpen: false })}
+              />
+              {reminderSheet[field] && (
+                <button
+                  type="button" className="reminder-sheet-time-clear" aria-label={`${t.reminderClear} ${label}`}
+                  onClick={() => setReminderSheet({ ...reminderSheet, [field]: '', repeatMenuOpen: false })}
+                >×</button>
+              )}
+            </span>
+          </div>
+        );
+        return (
+          <div className="reminder-sheet-backdrop" onClick={() => setReminderSheet(null)}>
+            <section
+              className="reminder-sheet" role="dialog" aria-modal="true" aria-label={t.reminder}
+              onClick={(e) => e.stopPropagation()}
+            >
+              <div className="reminder-sheet-head">
+                <button type="button" className="reminder-sheet-circle" aria-label={t.cancel} onClick={() => setReminderSheet(null)}>×</button>
+                <strong>{t.reminder}</strong>
+                <button
+                  type="button" className="reminder-sheet-circle confirm" aria-label={t.save}
+                  disabled={reminderSheet.repeatType === 'custom' && reminderSheet.repeatUnit === 'week' && reminderSheet.customDays.length === 0}
+                  onClick={applyReminderSheet}
+                >✓</button>
+              </div>
+
+              <div className="reminder-calendar-head">
+                <button type="button" aria-label={t.previousMonth} onClick={() => moveMonth(-1)}>‹</button>
+                <strong>{monthTitle}</strong>
+                <button type="button" aria-label={t.nextMonth} onClick={() => moveMonth(1)}>›</button>
+              </div>
+              <div className="reminder-calendar-weekdays" aria-hidden="true">
+                {t.dayNames.map((day) => <span key={day}>{day.charAt(0)}</span>)}
+              </div>
+              <div className="reminder-calendar-grid">
+                {calendarCells.map((day, index) => {
+                  if (!day) return <span key={`blank-${index}`} aria-hidden="true" />;
+                  const key = `${cursorYear}-${String(cursorMonth).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+                  const selected = key === reminderSheet.date;
+                  return (
+                    <button
+                      key={key} type="button" aria-pressed={selected}
+                      aria-label={fromKey(key).toLocaleDateString(locale, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })}
+                      className={`reminder-calendar-day${selected ? ' selected' : ''}${key === todayKey ? ' today' : ''}`}
+                      onClick={() => setReminderSheet({ ...reminderSheet, date: key, monthCursor: key.slice(0, 7), repeatMenuOpen: false })}
+                    >{day}</button>
+                  );
+                })}
+              </div>
+
+              <div className="reminder-sheet-rows">
+                {timeRow(t.time, 'clock', 'time')}
+                {timeRow(t.reminderAt, 'alarm', 'reminderTime')}
+                <div className="reminder-sheet-row reminder-repeat-row">
+                  <span className="reminder-sheet-row-label"><Icon name="repeat" size={22} />{t.repeat}</span>
+                  <button
+                    type="button" className="reminder-repeat-value" aria-haspopup="menu" aria-expanded={reminderSheet.repeatMenuOpen}
+                    onClick={() => setReminderSheet({ ...reminderSheet, repeatMenuOpen: !reminderSheet.repeatMenuOpen })}
+                  >
+                    <span>{repeatOptionLabel(reminderSheet.repeatType, reminderSheet.date)}</span>
+                    <span aria-hidden="true">⌄</span>
+                  </button>
+                  {reminderSheet.repeatMenuOpen && (
+                    <div className="reminder-repeat-menu" role="menu" aria-label={t.repeat}>
+                      {REPEAT_TYPES.map((repeatType) => (
+                        <button
+                          key={repeatType} type="button" role="menuitemradio"
+                          aria-checked={reminderSheet.repeatType === repeatType}
+                          className={reminderSheet.repeatType === repeatType ? 'selected' : ''}
+                          onClick={() => chooseReminderRepeat(repeatType)}
+                        >
+                          <span>{repeatOptionLabel(repeatType, reminderSheet.date)}</span>
+                          {reminderSheet.repeatType === repeatType && <span aria-hidden="true">✓</span>}
+                        </button>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              </div>
+
+              {reminderSheet.repeatType === 'custom' && (
+                <div className="reminder-custom-panel">
+                  <label>
+                    {t.repeatEvery}
+                    <input
+                      type="number" min="1" max="99" inputMode="numeric" value={reminderSheet.repeatInterval}
+                      onChange={(e) => setReminderSheet({
+                        ...reminderSheet,
+                        repeatInterval: Math.min(99, Math.max(1, Math.floor(Number(e.target.value) || 1))),
+                      })}
+                    />
+                  </label>
+                  <label>
+                    {t.repeat}
+                    <select
+                      value={reminderSheet.repeatUnit}
+                      onChange={(e) => setReminderSheet({ ...reminderSheet, repeatUnit: e.target.value })}
+                    >
+                      <option value="day">{t.repeatUnitDay}</option>
+                      <option value="week">{t.repeatUnitWeek}</option>
+                      <option value="month">{t.repeatUnitMonth}</option>
+                      <option value="year">{t.repeatUnitYear}</option>
+                    </select>
+                  </label>
+                  {reminderSheet.repeatUnit === 'week' && (
+                    <div className="day-picker reminder-custom-days">
+                      {[1, 2, 3, 4, 5, 6, 0].map((day, index) => (
+                        <button
+                          key={day} type="button" aria-pressed={reminderSheet.customDays.includes(day)}
+                          className={reminderSheet.customDays.includes(day) ? 'day-btn active' : 'day-btn'}
+                          onClick={() => setReminderSheet({
+                            ...reminderSheet,
+                            customDays: reminderSheet.customDays.includes(day)
+                              ? reminderSheet.customDays.filter((d) => d !== day)
+                              : [...reminderSheet.customDays, day].sort((a, b) => a - b),
+                          })}
+                        >{t.dayNames[index]}</button>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              )}
+
+              <button
+                type="button" className="reminder-sheet-clear"
+                onClick={() => setReminderSheet({ ...reminderSheet, reminderTime: '', repeatMenuOpen: false })}
+              >{t.reminderClear}</button>
+            </section>
+          </div>
+        );
+      })()}
+
       {classForm && studentEnabled && (
         <div className="modal-backdrop" onClick={() => setClassForm(null)}>
-          <form className="modal" onClick={(e) => e.stopPropagation()} onSubmit={saveClass}>
+          <form className="modal schedule-form-modal class-form-modal" onClick={(e) => e.stopPropagation()} onSubmit={saveClass}>
             <h2>{classForm.id ? t.editClass : t.newClass}</h2>
             <label>
               {t.subject}
@@ -3186,12 +3652,12 @@ export default function App() {
                 ))}
               </div>
             </div>
-            <div className="row gap">
-              <label className="grow">
+            <div className="class-time-grid">
+              <label>
                 {t.startTime}
                 <input type="time" required value={classForm.startTime} onChange={(e) => setClassForm({ ...classForm, startTime: e.target.value })} />
               </label>
-              <label className="grow">
+              <label>
                 {t.endTimeOptional}
                 <input type="time" value={classForm.endTime || ''} onChange={(e) => setClassForm({ ...classForm, endTime: e.target.value })} />
               </label>
