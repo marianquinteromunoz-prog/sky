@@ -116,6 +116,18 @@ const SHOP_ITEMS = [
   { id: 'ballToy', group: 'things', icon: '🎾', price: 35, name: { es: 'Pelotita', en: 'Little ball' }, desc: { es: 'Su favorita para jugar', en: 'Her favorite for playing' } },
   { id: 'boneToy', group: 'things', icon: '🦴', price: 40, name: { es: 'Huesito de juguete', en: 'Toy bone' }, desc: { es: 'Para morder feliz', en: 'For happy chewing' } },
   { id: 'toy', group: 'things', icon: '🧸', price: 50, name: { es: 'Juguete', en: 'Toy' }, desc: { es: 'Para jugar contigo', en: 'To play with you' } },
+  { id: 'denimVest', group: 'clothes', icon: '🦺', price: 45, name: { es: 'Chalequito de jean', en: 'Denim vest' }, desc: { es: 'Fresco y con estilo', en: 'Fresh and stylish' } },
+  { id: 'starDress', group: 'clothes', icon: '⭐', price: 60, name: { es: 'Vestido de estrellas', en: 'Star dress' }, desc: { es: 'Brilla como Luna', en: 'Shines like Luna' } },
+  { id: 'pumpkinHat', group: 'accessories', icon: '🎃', price: 25, name: { es: 'Gorrito calabaza', en: 'Pumpkin hat' }, desc: { es: 'Para Halloween', en: 'For Halloween' } },
+  { id: 'santaHat', group: 'accessories', icon: '🎅', price: 25, name: { es: 'Gorrito Santa', en: 'Santa hat' }, desc: { es: 'Para Navidad', en: 'For Christmas' } },
+  { id: 'heartGlasses', group: 'accessories', icon: '😍', price: 30, name: { es: 'Gafas de corazón', en: 'Heart glasses' }, desc: { es: 'Tiernas y divertidas', en: 'Cute and fun' } },
+  { id: 'moonCharm', group: 'accessories', icon: '🌙', price: 35, name: { es: 'Dije de Luna', en: 'Luna charm' }, desc: { es: 'Luna siempre cerquita', en: 'Luna always close' } },
+  { id: 'rainbowBed', group: 'beds', icon: '🌈', price: 70, name: { es: 'Camita arcoíris', en: 'Rainbow bed' }, desc: { es: 'Colores para soñar', en: 'Colors for dreaming' } },
+  { id: 'moonBed', group: 'beds', icon: '🌙', price: 90, name: { es: 'Camita Luna', en: 'Luna bed' }, desc: { es: 'Bajo la lunita dorada', en: 'Under the golden moon' } },
+  { id: 'frisbee', group: 'things', icon: '🥏', price: 20, name: { es: 'Frisbee', en: 'Frisbee' }, desc: { es: 'Para correr feliz', en: 'For happy running' } },
+  { id: 'moonPlush', group: 'things', icon: '🌙', price: 40, name: { es: 'Peluchito Luna', en: 'Luna plush' }, desc: { es: 'Para abrazar al dormir', en: 'To hug at bedtime' } },
+  { id: 'puzzleToy', group: 'things', icon: '🧩', price: 30, name: { es: 'Rompecabezas', en: 'Puzzle toy' }, desc: { es: 'Para pensar jugando', en: 'Think while playing' } },
+  { id: 'bubbleToy', group: 'things', icon: '🫧', price: 15, name: { es: 'Burbujas', en: 'Bubbles' }, desc: { es: 'A perseguir burbujas', en: 'Chase the bubbles' } },
 ];
 const CLOTHING_IDS = SHOP_ITEMS.filter((item) => item.group === 'clothes').map((item) => item.id);
 const BED_IDS = SHOP_ITEMS.filter((item) => item.group === 'beds').map((item) => item.id);
@@ -135,6 +147,10 @@ const FOOD_ITEMS = [
   { id: 'dogIceCream', icon: '🍦', price: 18, hunger: 18, happiness: 28, name: { es: 'Helado para perritos', en: 'Dog ice cream' } },
   { id: 'cupcake', icon: '🧁', price: 20, hunger: 30, happiness: 25, name: { es: 'Pastelito', en: 'Cupcake' } },
   { id: 'salmon', icon: '🐟', price: 25, hunger: 55, happiness: 18, name: { es: 'Salmón', en: 'Salmon' } },
+  { id: 'strawberry', icon: '🍓', price: 7, hunger: 16, happiness: 12, name: { es: 'Fresa', en: 'Strawberry' } },
+  { id: 'banana', icon: '🍌', price: 7, hunger: 22, happiness: 8, name: { es: 'Banano', en: 'Banana' } },
+  { id: 'yogurt', icon: '🥛', price: 9, hunger: 20, happiness: 12, name: { es: 'Yogur', en: 'Yogurt' } },
+  { id: 'pumpkinSoup', icon: '🍲', price: 14, hunger: 38, happiness: 14, name: { es: 'Sopita de calabaza', en: 'Pumpkin soup' } },
 ];
 
 const THEMES = [
@@ -316,8 +332,7 @@ const TEXT = {
     pageText: 'Escribir con teclado', pageTextPlaceholder: 'Escribe aquí tus apuntes…',
     notebookHint2: 'Un cuaderno por materia y tu cuaderno personal para tus ideas.',
     createPetShort: 'Sube su foto y tu Muse crea su personaje', food: 'Comida',
-    viewList: 'Lista', viewAgenda: 'Agenda', agendaHint: 'Escribe cada cosa en su hora: toca una hora vacía para agregar, o toca un bloque para editarlo.',
-    writeAtHour: 'Escribir aquí', agendaNoTime: 'Sin hora',
+    viewList: 'Lista', viewAgenda: 'Agenda', agendaHint: '', market: 'Mercado', cart: 'Carrito', addToCart: 'Al carrito', inCart: 'En el carrito', emptyCart: 'Tu carrito está vacío. Desliza en el mercado y agrega lo que quieras.', checkout: 'Comprar todo', total: 'Total', clearCart: 'Vaciar', wardrobe: 'Armario', pantryShelf: 'Alacena', scheduleTile: 'Horario', exams: 'Exámenes', nextClass: 'Próxima clase', noNextClass: 'Sin clases próximas', swipeHint: 'Desliza con el dedo →', emptyWardrobe: 'Todavía no tienes ropa ni cositas. Compra en el mercado y aparecerán aquí.', emptyPantry: 'Tu alacena está vacía. Compra comida en el mercado y aparecerá aquí.', lunaMoon: 'Luna cuidando a Sky',
     testNotification: 'Probar notificación', testNotificationBody: 'Así se verán tus recordatorios de Sky. 💛',
     connectMuse: 'Conectar a Muse', connectMuseTitle: 'Conectar Sky con Muse',
     connectMuseText: 'Cuando esté activa, conectar será así de simple: marcas las condiciones, tocas Conectar a Muse y confirmas. Sin copiar tokens. Tu información es completamente privada: tu Muse solo la usa para ayudarte a ti y no la comparte con nadie.',
@@ -461,8 +476,7 @@ const TEXT = {
     notebookHint2: 'One notebook per subject, plus your personal notebook for your ideas.',
     howFeel: 'How do you feel today?', moodHint: "Tap the Sky face that feels most like you today. You can change it anytime.", moodComment: 'Want to share something? (optional)', moodCommentPlaceholder: 'Write a little about your day…', 
     createPetShort: 'Upload their photo and your Muse creates their character', food: 'Food',
-    viewList: 'List', viewAgenda: 'Agenda', agendaHint: 'Write each thing at its hour: tap an empty hour to add, or tap a block to edit it.',
-    writeAtHour: 'Write here', agendaNoTime: 'No time',
+    viewList: 'List', viewAgenda: 'Agenda', agendaHint: '', market: 'Market', cart: 'Cart', addToCart: 'Add to cart', inCart: 'In cart', emptyCart: 'Your cart is empty. Swipe in the market and add what you like.', checkout: 'Buy everything', total: 'Total', clearCart: 'Clear', wardrobe: 'Wardrobe', pantryShelf: 'Pantry', scheduleTile: 'Schedule', exams: 'Exams', nextClass: 'Next class', noNextClass: 'No upcoming classes', swipeHint: 'Swipe with your finger →', emptyWardrobe: 'No clothes or little things yet. Buy in the market and they will appear here.', emptyPantry: 'Your pantry is empty. Buy food in the market and it will appear here.', lunaMoon: 'Luna watching over Sky',
     testNotification: 'Test notification', testNotificationBody: 'This is how your Sky reminders will look. 💛',
     connectMuse: 'Connect to Muse', connectMuseTitle: 'Connect Sky with Muse',
     connectMuseText: 'When it is active, connecting will be this simple: check the terms, tap Connect to Muse and confirm. No copying tokens. Your information is completely private: your Muse only uses it to help you and never shares it.',
@@ -1118,6 +1132,8 @@ export default function App() {
     () => ('Notification' in window ? Notification.permission : 'unsupported'),
   );
   const [taskFilter, setTaskFilter] = useState('pending');
+  const [studentPanel, setStudentPanel] = useState('subjects');
+  const [cart, setCart] = useState([]);
   const [skyReaction, setSkyReaction] = useState({ id: 0, message: '', kind: '' });
   const [petReactionPose, setPetReactionPose] = useState('');
   const [petShowering, setPetShowering] = useState(false);
@@ -1709,6 +1725,29 @@ export default function App() {
         history: pushHistory(rewards, { type: 'buyFood', amount: -food.price, itemId: food.id, date: todayKey }),
       },
     });
+  }
+
+  function addToCart(kind, item) {
+    setCart((prev) => {
+      const found = prev.find((entry) => entry.kind === kind && entry.id === item.id);
+      if (found) return kind === 'food' ? prev.map((entry) => (entry === found ? { ...entry, qty: entry.qty + 1 } : entry)) : prev;
+      return [...prev, { kind, id: item.id, qty: 1 }];
+    });
+  }
+  function checkoutCart() {
+    let rewards = normalizeRewards(data.rewards);
+    const entries = cart.map((entry) => ({ ...entry, item: entry.kind === 'food' ? FOOD_ITEMS.find((f) => f.id === entry.id) : SHOP_ITEMS.find((i) => i.id === entry.id) })).filter((entry) => entry.item && (entry.kind === 'food' || !rewards.owned.includes(entry.id)));
+    const total = entries.reduce((sum, entry) => sum + entry.item.price * entry.qty, 0);
+    if (!entries.length || rewards.balance < total) return;
+    let history = rewards.history;
+    const pantry = { ...rewards.pantry }; const owned = [...rewards.owned]; let equipped = [...rewards.equipped];
+    for (const entry of entries) {
+      if (entry.kind === 'food') pantry[entry.id] = (pantry[entry.id] || 0) + entry.qty;
+      else { owned.push(entry.id); equipped = [...equipped.filter((id) => !(EXCLUSIVE_GROUPS[entry.item.group] || []).includes(id)), entry.id]; }
+      history = pushHistory({ history }, { type: entry.kind === 'food' ? 'buyFood' : 'buy', amount: -entry.item.price * entry.qty, itemId: entry.id, date: todayKey });
+    }
+    update({ rewards: { ...rewards, balance: rewards.balance - total, pantry, owned, equipped, history } });
+    setCart([]);
   }
 
   function feedSky(food) {
@@ -2321,9 +2360,11 @@ export default function App() {
   const dayClasses = (studentEnabled ? data.classes || [] : [])
     .filter((c) => c.day === fromKey(selectedDate).getDay())
     .sort((a, b) => (a.startTime || '').localeCompare(b.startTime || ''));
+  const dayTasks = (studentEnabled ? data.tasks || [] : []).filter((task) => task.date === selectedDate);
   const timeline = [
     ...dayHabits.map((habit) => ({ kind: 'habit', time: habit.time || '99:99', habit })),
     ...dayClasses.map((item) => ({ kind: 'class', time: item.startTime || '99:99', item })),
+    ...dayTasks.map((task) => ({ kind: 'task', time: task.time || '99:99', task })),
   ].sort((a, b) => a.time.localeCompare(b.time));
   const selectedPage = (data.notebook || []).find((page) => page.id === selectedPageId) || null;
 
@@ -2344,6 +2385,7 @@ export default function App() {
     .filter((task) => task.type === 'exam' && !task.done && task.date >= todayKey)
     .sort((a, b) => `${a.date}${a.time}`.localeCompare(`${b.date}${b.time}`))[0] || null;
 
+  const nextClass = (() => { const now = new Date(); const list = (studentEnabled ? data.classes || [] : []).map((c) => { const d = new Date(now); d.setDate(d.getDate() + ((c.day - now.getDay() + 7) % 7)); const [h,m] = (c.startTime || '00:00').split(':').map(Number); d.setHours(h||0,m||0,0,0); if (d < now) d.setDate(d.getDate()+7); return { ...c, at: d }; }).sort((a,b)=>a.at-b.at); return list[0] || null; })();
   const visibleTasks = data.tasks
     .filter((task) => taskFilter === 'all' || !task.done)
     .sort((a, b) => `${a.date}${a.time}`.localeCompare(`${b.date}${b.time}`));
@@ -2361,22 +2403,6 @@ export default function App() {
   // Panel derecho de la mascota activa, solo en computador (>=1100px, CSS)
   // y fuera de la pestaña Mascota/Ajustes, donde ya tiene su espacio.
   const showPetPanel = petEnabled && ['today', 'week', 'student', 'notebook'].includes(tab);
-  const viewSelector = (
-    <div className="view-selector" role="group" aria-label={`${t.viewList} / ${t.viewAgenda}`}>
-      <button type="button" className={viewMode === 'list' ? 'btn small gold' : 'btn small ghost'} onClick={() => changeViewMode('list')}>☰ {t.viewList}</button>
-      <button type="button" className={viewMode === 'agenda' ? 'btn small gold' : 'btn small ghost'} onClick={() => changeViewMode('agenda')}>🗓️ {t.viewAgenda}</button>
-    </div>
-  );
-  const agendaHours = Array.from({ length: 19 }, (_, i) => i + 5); // 05:00–23:00
-  const agendaEntriesFor = (dateKey, hour) => {
-    const hh = String(hour).padStart(2, '0');
-    const habits = data.habits
-      .filter((h) => habitOnDate(h, dateKey) && (h.time || '').startsWith(`${hh}:`))
-      .sort((a, b) => (a.time || '').localeCompare(b.time || ''));
-    const classes = (studentEnabled ? data.classes || [] : [])
-      .filter((c) => c.day === fromKey(dateKey).getDay() && (c.startTime || '').startsWith(`${hh}:`));
-    return { habits, classes };
-  };
   const petStateText = withPetName(care.sleeping ? t.sleepingMsg : care.hunger < 35 ? t.skyHungry : care.energy < 30 ? t.skySleepy : care.cleanliness < 35 ? t.skyDirty : care.hunger > 85 ? t.skyFull : t.skyHappy);
 
   return (
@@ -2467,109 +2493,42 @@ export default function App() {
               <button type="button" className="icon-btn" aria-label="→" onClick={() => setSelectedDate(addDaysKey(selectedDate, 1))}>›</button>
             </section>
 
-            <section className="card timeline-card">
-              <div className="row between wrap">
-                <h2 className="section-h"><span className="h-icon"><Icon name="sparkle" size={18} /></span>{t.yourDay}</h2>
-                {viewSelector}
-              </div>
-              {viewMode === 'agenda' ? (
-                <>
-                  <p className="hint">{t.agendaHint}</p>
-                  <div className="agenda-day">
-                    {agendaHours.map((hour) => {
-                      const { habits: hourHabits, classes: hourClasses } = agendaEntriesFor(selectedDate, hour);
-                      const hh = String(hour).padStart(2, '0');
-                      return (
-                        <div key={hour} className="agenda-row">
-                          <span className="agenda-hour">{hh}:00</span>
-                          <div className="agenda-cell">
-                            {hourClasses.map((item) => {
-                              const subject = data.subjects.find((sub) => sub.id === item.subjectId);
-                              return (
-                                <button key={`class-${item.id}`} type="button" className="agenda-block class-block" onClick={() => setClassForm({ ...item })}>
-                                  🎓 {subject ? subject.name : t.classes} · {timeRange(item.startTime, item.endTime)}{item.place ? ` · ${item.place}` : ''}
-                                </button>
-                              );
-                            })}
-                            {hourHabits.map((habit) => {
-                              const done = Boolean(data.completions[selectedDate]?.[habit.id]);
-                              return (
-                                <div key={habit.id} className={done ? 'agenda-block done' : 'agenda-block'}>
-                                  <button type="button" className="agenda-block-main" onClick={() => openHabitForm({ reminderTime: '', endTime: '', ...habit })}>
-                                    {habit.icon || '✨'} {habit.title} · {timeRange(habit.time, habit.endTime)}
-                                    {petEnabled ? ` · +${habitCoins(habit)} 🪙` : ''}
-                                  </button>
-                                  <button type="button" className="check" aria-label={habit.title} onClick={() => toggleHabit(habit.id)}>{done ? '✓' : ''}</button>
-                                </div>
-                              );
-                            })}
-                            <button type="button" className="agenda-add" onClick={() => openNewHabitAt(selectedDate, hour)}>
-                              ＋ {t.writeAtHour}
-                            </button>
-                          </div>
-                        </div>
-                      );
-                    })}
-                  </div>
-                  {dayHabits.some((h) => !h.time) && (
-                    <p className="hint">{t.agendaNoTime}: {dayHabits.filter((h) => !h.time).map((h) => `${h.icon || '✨'} ${h.title}`).join(' · ')}</p>
-                  )}
-                </>
-              ) : (
-              <>
+            <section className="card timeline-card simple-day-card">
+              <h2 className="section-h"><span className="h-icon"><Icon name="sparkle" size={18} /></span>{t.yourDay}</h2>
               {timeline.length === 0 && <p className="empty">{t.emptyDay}</p>}
-              <ol className="timeline">
+              <ol className="timeline simple-day-list">
                 {timeline.map((entry) => {
-                  if (entry.kind === 'class') {
-                    const subject = data.subjects.find((sub) => sub.id === entry.item.subjectId);
-                    return (
-                      <li key={`class-${entry.item.id}`} className="timeline-item">
-                        <span className="timeline-time">{entry.item.startTime}</span>
-                        <span className="timeline-dot class-dot" />
-                        <button type="button" className="habit class-row" onClick={() => setClassForm({ ...entry.item })}>
-                          <span className="habit-icon"><Icon name="grad" size={24} /></span>
-                          <span className="habit-text">
-                            <span className="habit-title">{subject ? subject.name : t.classes}</span>
-                            <span className="habit-time">
-                              {timeRange(entry.item.startTime, entry.item.endTime)}
-                              {entry.item.place ? ` · ${entry.item.place}` : ''}
-                            </span>
-                          </span>
+                  if (entry.kind === 'class') { const subject = data.subjects.find((sub) => sub.id === entry.item.subjectId); return (
+                    <li key={`class-${entry.item.id}`} className="timeline-item simple-day-item">
+                      <span className="timeline-time">{timeRange(entry.item.startTime, entry.item.endTime)}</span>
+                      <button type="button" className="habit class-row grow" onClick={() => setClassForm({ ...entry.item })}>
+                        <span className="habit-icon"><Icon name="grad" size={24} /></span>
+                        <span className="habit-text"><span className="habit-title">{subject ? subject.name : t.classes}</span>{entry.item.place ? <span className="habit-time">{entry.item.place}</span> : null}</span>
+                      </button></li>); }
+                  if (entry.kind === 'task') { const task = entry.task; const subject = data.subjects.find((sub) => sub.id === task.subjectId); return (
+                    <li key={`task-${task.id}`} className="timeline-item simple-day-item">
+                      <span className="timeline-time">{task.time || t.noTime}</span>
+                      <div className={task.done ? 'habit done grow' : 'habit grow'}>
+                        <button type="button" className="habit-main" onClick={() => setTaskForm({ ...task })}>
+                          <span className="habit-icon">{task.type === 'exam' ? '🎓' : task.type === 'delivery' ? '📦' : '📝'}</span>
+                          <span className="habit-text"><span className="habit-title">{task.title}</span><span className="habit-time">{t[task.type]}{subject ? ` · ${subject.name}` : ''}</span></span>
                         </button>
-                      </li>
-                    );
-                  }
-                  const habit = entry.habit;
-                  const done = Boolean(data.completions[selectedDate]?.[habit.id]);
-                  return (
-                    <li key={habit.id} className="timeline-item">
-                      <span className="timeline-time">{habit.time || t.noTime}</span>
-                      <span className="timeline-dot" />
+                        <button type="button" className="check big-check" aria-label={task.title} onClick={() => update({ tasks: data.tasks.map((item) => (item.id === task.id ? { ...item, done: !item.done } : item)) })}>{task.done ? '✓' : ''}</button>
+                      </div></li>); }
+                  const habit = entry.habit; const done = Boolean(data.completions[selectedDate]?.[habit.id]); return (
+                    <li key={habit.id} className="timeline-item simple-day-item">
+                      <span className="timeline-time">{timeRange(habit.time, habit.endTime) || t.noTime}</span>
                       <div className={done ? 'habit done grow' : 'habit grow'}>
                         <button type="button" className="habit-main" onClick={() => openHabitForm({ reminderTime: '', endTime: '', ...habit })}>
                           <span className="habit-icon">{habit.icon || '✨'}</span>
-                          <span className="habit-text">
-                            <span className="habit-title">{habit.title}</span>
-                            <span className="habit-time">
-                              {timeRange(habit.time, habit.endTime) || t.noTime}
-                              {habit.reminderTime ? ` · 🔔 ${habit.reminderTime}` : ''}
-                            </span>
-                            {petEnabled && <span className="coin-tag"><Icon name="coin" size={14} /> +{habitCoins(habit)} {t.coins}</span>}
-                          </span>
+                          <span className="habit-text"><span className="habit-title">{habit.title}</span>
+                            {habit.reminderTime ? <span className="habit-time">🔔 {habit.reminderTime}</span> : null}
+                            {petEnabled && <span className="coin-tag"><Icon name="coin" size={14} /> +{habitCoins(habit)} {t.coins}</span>}</span>
                         </button>
-                        <button
-                          type="button" className="check big-check" aria-label={habit.title}
-                          onClick={() => toggleHabit(habit.id)}
-                        >
-                          {done ? '✓' : ''}
-                        </button>
-                      </div>
-                    </li>
-                  );
+                        <button type="button" className="check big-check" aria-label={habit.title} onClick={() => toggleHabit(habit.id)}>{done ? '✓' : ''}</button>
+                      </div></li>);
                 })}
               </ol>
-              </>
-              )}
             </section>
 
             <button type="button" className="btn gold big add-habit-btn" onClick={openNewHabit}>
@@ -2627,8 +2586,8 @@ export default function App() {
               </div>
               <div className="week-circles">
                 {weekStats.map((d, index) => (
-                  <button key={d.key} type="button" className="week-circle-btn"
-                    onClick={() => { setSelectedDate(d.key); setTab('today'); }}>
+                  <button key={d.key} type="button" className={`week-circle-btn${d.key === selectedDate ? ' selected' : ''}`}
+                    onClick={() => setSelectedDate(d.key)}>
                     <span className="week-circle-day">{t.dayNames[index]}</span>
                     <span className={`week-circle${d.pct === 100 ? ' full' : ''}${d.key === todayKey ? ' today' : ''}`}
                       style={d.pct !== null && d.pct < 100 ? { background: `conic-gradient(var(--accent) ${d.pct * 3.6}deg, var(--chip-bg) 0deg)` } : undefined}>
@@ -2660,80 +2619,18 @@ export default function App() {
                 </button>
               </section>
             )}
-            <div className="row between wrap pad-x week-days-title">
-              <h2 className="section-h"><span className="h-icon"><Icon name="sparkle" size={18} /></span>{t.weekHabits}</h2>
-              {viewSelector}
-            </div>
-            {viewMode === 'agenda' ? (
-              <section className="card agenda-week-card">
-                <p className="hint">{t.agendaHint}</p>
-                <div className="agenda-week-scroll">
-                  <div className="agenda-week">
-                    <span className="agenda-week-corner" />
-                    {weekDays.map((key, index) => (
-                      <button key={key} type="button" className={`agenda-week-day${key === todayKey ? ' is-today' : ''}`}
-                        onClick={() => { setSelectedDate(key); setTab('today'); }}>
-                        {t.dayNames[index]} {fromKey(key).getDate()}
-                        {(() => { const m = MOODS.find((x) => x.id === moodOf(data, key).id); return m ? <img src={m.image} alt={lang === 'es' ? m.es : m.en} className="week-day-mood" /> : null; })()}
-                      </button>
-                    ))}
-                    {agendaHours.map((hour) => (
-                      <Fragment key={`row-${hour}`}>
-                        <span className="agenda-hour">{String(hour).padStart(2, '0')}:00</span>
-                        {weekDays.map((key) => {
-                          const { habits: hourHabits, classes: hourClasses } = agendaEntriesFor(key, hour);
-                          return (
-                            <div key={`${key}-${hour}`} className="agenda-week-cell">
-                              {hourClasses.map((item) => {
-                                const subject = data.subjects.find((sub) => sub.id === item.subjectId);
-                                return <span key={`c-${item.id}`} className="agenda-chip class-chip">🎓 {subject ? subject.name : t.classes}</span>;
-                              })}
-                              {hourHabits.map((habit) => (
-                                <span key={habit.id} className={data.completions[key]?.[habit.id] ? 'agenda-chip done' : 'agenda-chip'}>
-                                  {habit.icon || '✨'} {habit.title}{petEnabled ? ` · +${habitCoins(habit)} 🪙` : ''}
-                                </span>
-                              ))}
-                              <button type="button" className="agenda-add small" aria-label={`${t.writeAtHour} ${hour}:00`}
-                                onClick={() => openNewHabitAt(key, hour)}>＋</button>
-                            </div>
-                          );
-                        })}
-                      </Fragment>
-                    ))}
-                  </div>
-                </div>
-              </section>
-            ) : (
-            <>
-            {weekDays.map((key, index) => {
-              const habits = data.habits
-                .filter((h) => habitOnDate(h, key))
-                .sort((a, b) => (a.time || '').localeCompare(b.time || ''));
-              const done = habits.filter((h) => data.completions[key]?.[h.id]).length;
-              return (
-                <button
-                  key={key} type="button"
-                  className={`card week-day${key === todayKey ? ' is-today' : ''}`}
-                  onClick={() => { setSelectedDate(key); setTab('today'); }}
-                >
-                  <span className="week-day-head">
-                    <strong>{t.dayNames[index]} {fromKey(key).getDate()}{(() => { const m = MOODS.find((x) => x.id === moodOf(data, key).id); return m ? <> <img src={m.image} alt={lang === 'es' ? m.es : m.en} className="week-day-mood" /> <span className="week-day-mood-label" style={{ color: m.color }}>{m.badge} {lang === 'es' ? m.es : m.en}</span></> : null; })()}</strong>
-                    <span>{habits.length ? `${done}/${habits.length}` : t.noHabitsShort}</span>
-                  </span>
-                  {habits.length > 0 && (
-                    <span className="week-habits">
-                      {habits.map((h) => (
-                        <span key={h.id} className={data.completions[key]?.[h.id] ? 'chip done-chip' : 'chip'}>
-                          {h.icon} {timeRange(h.time, h.endTime)} {h.title}{petEnabled ? ` · +${habitCoins(h)} 🪙` : ''}
-                        </span>
-                      ))}
-                    </span>
-                  )}
-                </button>
-              );
-            })}
-            </>
-            )}
+            <section className="card week-selected-card">
+              <h2 className="section-h"><span className="h-icon"><Icon name="sparkle" size={18} /></span>{fromKey(selectedDate).toLocaleDateString(locale, { weekday: 'long', day: 'numeric', month: 'long' })}</h2>
+              {(() => { const habits = data.habits.filter((h) => habitOnDate(h, selectedDate)).sort((a,b)=>(a.time||'').localeCompare(b.time||''));
+                const classes = (studentEnabled ? data.classes || [] : []).filter((c)=>c.day===fromKey(selectedDate).getDay()).sort((a,b)=>(a.startTime||'').localeCompare(b.startTime||''));
+                const tasks = (studentEnabled ? data.tasks || [] : []).filter((task)=>task.date===selectedDate);
+                if (!habits.length && !classes.length && !tasks.length) return <p className="empty">{t.emptyDay}</p>;
+                return <ol className="timeline simple-day-list">
+                  {classes.map((item)=>{const subject=data.subjects.find((sub)=>sub.id===item.subjectId);return <li key={`wc-${item.id}`} className="timeline-item simple-day-item"><span className="timeline-time">{timeRange(item.startTime,item.endTime)}</span><button type="button" className="habit class-row grow" onClick={()=>setClassForm({...item})}><span className="habit-icon"><Icon name="grad" size={24}/></span><span className="habit-text"><span className="habit-title">{subject?subject.name:t.classes}</span></span></button></li>;})}
+                  {tasks.map((task)=><li key={`wt-${task.id}`} className="timeline-item simple-day-item"><span className="timeline-time">{task.time||t.noTime}</span><div className={task.done?'habit done grow':'habit grow'}><button type="button" className="habit-main" onClick={()=>setTaskForm({...task})}><span className="habit-icon">{task.type==='exam'?'🎓':'📝'}</span><span className="habit-text"><span className="habit-title">{task.title}</span><span className="habit-time">{t[task.type]}</span></span></button><button type="button" className="check big-check" aria-label={task.title} onClick={()=>update({tasks:data.tasks.map((item)=>(item.id===task.id?{...item,done:!item.done}:item))})}>{task.done?'✓':''}</button></div></li>)}
+                  {habits.map((habit)=>{const done=Boolean(data.completions[selectedDate]?.[habit.id]);return <li key={habit.id} className="timeline-item simple-day-item"><span className="timeline-time">{timeRange(habit.time,habit.endTime)||t.noTime}</span><div className={done?'habit done grow':'habit grow'}><button type="button" className="habit-main" onClick={()=>openHabitForm({reminderTime:'',endTime:'',...habit})}><span className="habit-icon">{habit.icon||'✨'}</span><span className="habit-text"><span className="habit-title">{habit.title}</span>{petEnabled&&<span className="coin-tag"><Icon name="coin" size={14}/> +{habitCoins(habit)} {t.coins}</span>}</span></button><button type="button" className="check big-check" aria-label={habit.title} onClick={()=>toggleHabit(habit.id)}>{done?'✓':''}</button></div></li>;})}
+                </ol>; })()}
+            </section>
             <section className="card free-day-card">
               <span className="h-icon big"><Icon name="moon" size={26} /></span>
               <div>
@@ -2872,7 +2769,7 @@ export default function App() {
               )}
               <div className="hero-main">
                 <strong className="hero-title">{t.helloStudent}</strong>
-                <p className="hint">{withPetName(t.studentHello)}</p>
+                <p className="hint">{t.nextClass}: {nextClass ? `${data.subjects.find((sub)=>sub.id===nextClass.subjectId)?.name || t.classes} · ${nextClass.at.toLocaleDateString(locale,{weekday:'short',day:'numeric',month:'short'})} ${timeRange(nextClass.startTime,nextClass.endTime)}` : t.noNextClass}</p>
               </div>
               <label className="switch-row student-switch">
                 <span>{t.studentSection}<small>{studentEnabled ? t.studentSectionOn : t.studentSectionOff}</small></span>
@@ -2881,7 +2778,13 @@ export default function App() {
                   onChange={(e) => changeStudentSection(e.target.checked)} />
               </label>
             </section>
-            <section className="card subjects-card">
+            <div className="student-tiles" role="tablist" aria-label={t.student}>
+              {[['subjects','📚',t.subjects],['schedule','🗓️',t.scheduleTile],['tasks','📝',t.tasks.split(' y ')[0].split(' and ')[0]],['exams','🎓',t.exams]].map(([key,icon,label]) => (
+                <button key={key} type="button" role="tab" aria-selected={studentPanel===key} className={studentPanel===key?'student-tile selected':'student-tile'} onClick={()=>setStudentPanel(key)}>
+                  <span className="student-tile-icon">{icon}</span><strong>{label}</strong>
+                </button>))}
+            </div>
+            {studentPanel === 'subjects' && (<section className="card subjects-card student-panel">
               <div className="row between">
                 <h2 className="section-h"><span className="h-icon"><Icon name="grad" size={18} /></span>{t.mySubjects}</h2>
                 <span className="hint">{data.subjects.length} {t.inCourse}</span>
@@ -2895,9 +2798,6 @@ export default function App() {
                       {subject.name}
                     </button>
                     <span className="hint">{(data.classes || []).filter((c) => c.subjectId === subject.id).length} {t.classes}</span>
-                    <button type="button" className="btn small gold subject-notebook-btn" onClick={() => openSubjectNotebook(subject)}>
-                      📓 {t.openNotebook}
-                    </button>
                     <button type="button" className="subject-delete" aria-label={t.delete} onClick={() => deleteSubject(subject.id)}>×</button>
                   </div>
                 ))}
@@ -2922,7 +2822,8 @@ export default function App() {
             </section>
 
 
-            <section className="card classes-card">
+                        )}
+            {studentPanel === 'schedule' && (<section className="card classes-card student-panel">
               <h2 className="section-h"><span className="h-icon"><Icon name="calendar" size={18} /></span>{t.classes}</h2>
               {(data.classes || []).length === 0 && <p className="empty">{t.emptyClasses}</p>}
               {[1, 2, 3, 4, 5, 6, 0].map((day, index) => {
@@ -2960,7 +2861,8 @@ export default function App() {
               </button>
             </section>
 
-            <section className="card tasks-card">
+                        )}
+            {studentPanel === 'tasks' && (<section className="card tasks-card student-panel">
               <div className="row between">
                 <h2 className="section-h"><span className="h-icon"><Icon name="book" size={18} /></span>{t.tasks}</h2>
                 <div className="row gap">
@@ -2970,7 +2872,7 @@ export default function App() {
               </div>
               {visibleTasks.length === 0 && <p className="empty">{t.emptyTasks}</p>}
               <ul className="habit-list">
-                {visibleTasks.map((task) => {
+                {visibleTasks.filter((task)=>task.type!=='exam').map((task) => {
                   const subject = data.subjects.find((s) => s.id === task.subjectId);
                   const overdue = !task.done && task.date < todayKey;
                   return (
@@ -3002,7 +2904,8 @@ export default function App() {
               </button>
             </section>
 
-            <section className="card next-exam-card">
+                        )}
+            {studentPanel === 'exams' && (<section className="card next-exam-card student-panel">
               <span className="exam-tag">📌 {t.nextExam}</span>
               {nextExam ? (
                 <>
@@ -3015,14 +2918,16 @@ export default function App() {
                   </p>
                 </>
               ) : <p className="hint">{t.noExam}</p>}
-            </section>
+              <ul className="habit-list">{data.tasks.filter((task)=>task.type==='exam').sort((a,b)=>`${a.date}${a.time}`.localeCompare(`${b.date}${b.time}`)).map((task)=>(<li key={task.id} className={task.done?'habit done':'habit'}><button type="button" className="check" aria-label={task.title} onClick={()=>update({tasks:data.tasks.map((item)=>(item.id===task.id?{...item,done:!item.done}:item))})}>{task.done?'✓':''}</button><button type="button" className="habit-main" onClick={()=>setTaskForm({...task})}><span className="habit-icon">🎓</span><span className="habit-text"><span className="habit-title">{task.title}</span><span className="habit-time">{fromKey(task.date).toLocaleDateString(locale,{day:'numeric',month:'short'})}{task.time?` · ${task.time}`:''}</span></span></button></li>))}</ul>
+              <button type="button" className="btn gold big" onClick={openNewTask}>＋ {t.addTask}</button>
+            </section>)}
           </>
         )}
 
         {tab === 'pet' && petEnabled && (
           <>
             <section className="card sky-card pet-stage-card">
-              <div className={`sky-photo-wrap ${care.sleeping ? 'sky-sleeping' : ''} ${showering ? 'sky-showering' : ''} ${customShowerFrame ? 'custom-shower-frame' : ''}`}>
+              <div className={`sky-photo-wrap has-luna-moon ${care.sleeping ? 'sky-sleeping' : ''} ${showering ? 'sky-showering' : ''} ${customShowerFrame ? 'custom-shower-frame' : ''}`}>
                 <button type="button" className="sky-photo-btn" onClick={petSky} aria-label={petName}>
                   {alivePet(
                     <img
@@ -3032,7 +2937,7 @@ export default function App() {
                     'pet-alive-stage',
                   )}
                 </button>
-                {petSparkles}
+                {petSparkles}<span className="luna-moon" role="img" aria-label={t.lunaMoon} title={t.lunaMoon}>🌙</span>
                 {renderPetBubble()}
                 {showerBubbles}
                 {renderPetHearts('stage')}
@@ -3097,141 +3002,48 @@ export default function App() {
               <p className="hint">{t.rewardOnlyToday}</p>
             </section>
 
-            <section className="card pet-food-card" id="sky-food">
-              <h2 className="section-h"><span className="h-icon"><Icon name="bowl" size={18} /></span>{withPetName(t.feedSky)}</h2>
-              <p className="hint">🧺 {t.pantry}: {FOOD_ITEMS.reduce((sum, food) => sum + (rewards.pantry[food.id] || 0), 0)}</p>
-              <div className="shop-grid">
-                {FOOD_ITEMS.map((food) => {
-                  const count = rewards.pantry[food.id] || 0;
-                  return (
-                  <div key={food.id} className="shop-item">
-                    <span className="shop-icon">{food.icon}</span>
-                    <strong>{food.name[lang]}</strong>
-                    <small>🥣 +{food.hunger} · 💛 +{food.happiness}</small>
-                    <span className="owned-label">{t.youHave}: {count}</span>
-                    <span className="shop-price">🪙 {food.price}</span>
-                    <button
-                      type="button" className="btn gold small"
-                      disabled={care.sleeping || (count === 0 && rewards.balance < food.price)}
-                      onClick={() => feedSky(food)}
-                    >
-                      {count > 0 ? t.giveFromPantry : `${t.buyAndFeed} · 🪙 ${food.price}`}
-                    </button>
-                  </div>
-                  );
-                })}
-              </div>
-              {rewards.balance < Math.min(...FOOD_ITEMS.map((food) => food.price))
-                && FOOD_ITEMS.every((food) => !(rewards.pantry[food.id] > 0)) && (
-                <p className="hint">{t.notEnoughFood}</p>
-              )}
+            <section className="card pet-market-card" id="sky-food">
+              <div className="row between wrap"><h2 className="section-h"><span className="h-icon"><Icon name="sparkle" size={18} /></span>🛒 {t.market}</h2><span className="hint">{t.swipeHint}</span></div>
+              {[['food',t.shopFood],['clothes',t.shopClothes],['accessories',t.shopAccessories],['beds',t.shopBeds],['things',t.shopThings]].map(([group,label]) => (
+                <div key={group}><h3 className="shop-group-h">{label}</h3>
+                <div className="shop-carousel" aria-label={label}>
+                  {group==='food' && FOOD_ITEMS.map((food)=>{const inCart=cart.find((e)=>e.kind==='food'&&e.id===food.id);return (
+                    <div key={food.id} className="shop-item carousel-item"><span className="shop-icon">{food.icon}</span><strong>{food.name[lang]}</strong><small>🥣 +{food.hunger} · 💛 +{food.happiness}</small><span className="owned-label">{t.youHave}: {rewards.pantry[food.id]||0}</span><span className="shop-price">🪙 {food.price}</span>
+                    <button type="button" className="btn gold small" onClick={()=>addToCart('food',food)}>🛒 {inCart?`${t.inCart} ×${inCart.qty}`:t.addToCart}</button></div>);})}
+                  {SHOP_ITEMS.filter((item)=>item.group===group).map((item)=>{const isOwned=rewards.owned.includes(item.id);const inCart=cart.some((e)=>e.kind==='item'&&e.id===item.id);return (
+                    <div key={item.id} className="shop-item carousel-item">{SKY_OUTFITS[item.id]?<img className="shop-thumb" src={SKY_OUTFITS[item.id]} alt={item.name[lang]}/>:BED_IMAGES[item.id]?<img className="shop-thumb" src={BED_IMAGES[item.id]} alt={item.name[lang]}/>:<span className="shop-icon">{item.icon}</span>}
+                    <strong>{item.name[lang]}</strong><small>{item.desc[lang]}</small><span className="shop-price">🪙 {item.price}</span>
+                    {isOwned?<span className="owned-label">✓ {t.owned}</span>:<button type="button" className="btn gold small" disabled={inCart} onClick={()=>addToCart('item',item)}>🛒 {inCart?t.inCart:t.addToCart}</button>}</div>);})}
+                </div></div>))}
             </section>
 
-            <section className="card pet-shop-card">
-              <h2 className="section-h"><span className="h-icon"><Icon name="sparkle" size={18} /></span>{withPetName(t.skyShop)}</h2>
-              {rewards.balance < Math.min(...SHOP_ITEMS.map((item) => item.price)) && (
-                <p className="hint">{t.notEnough}</p>
-              )}
-              {[['clothes', t.shopClothes], ['accessories', t.shopAccessories], ['food', t.shopFood], ['beds', t.shopBeds], ['things', t.shopThings]].map(([group, label]) => (
-                <div key={group}>
-                  <h3 className="shop-group-h">{label}</h3>
-                  <div className="shop-grid">
-                    {group === 'food' && FOOD_ITEMS.map((food) => (
-                      <div key={food.id} className="shop-item">
-                        <span className="shop-icon">{food.icon}</span>
-                        <strong>{food.name[lang]}</strong>
-                        <small>🥣 +{food.hunger} · 💛 +{food.happiness}</small>
-                        <span className="owned-label">{t.youHave}: {rewards.pantry[food.id] || 0}</span>
-                        <span className="shop-price">🪙 {food.price}</span>
-                        <button
-                          type="button" className="btn gold small" disabled={rewards.balance < food.price}
-                          onClick={() => buyFood(food)}
-                        >
-                          {t.buyFood} · 🪙 {food.price}
-                        </button>
-                      </div>
-                    ))}
-                    {SHOP_ITEMS.filter((item) => item.group === group).map((item) => {
-                      const isOwned = rewards.owned.includes(item.id);
-                      const isEquipped = rewards.equipped.includes(item.id);
-                      return (
-                    <div key={item.id} className="shop-item">
-                      {item.group === 'clothes' ? <img className="shop-thumb" src={SKY_OUTFITS[item.id]} alt={item.name[lang]} /> : item.group === 'beds' ? <img className="shop-thumb" src={BED_IMAGES[item.id]} alt={item.name[lang]} /> : <span className="shop-icon">{item.icon}</span>}
-                      <strong>{item.name[lang]}</strong>
-                      <small>{item.desc[lang]}</small>
-                      <span className="shop-price">🪙 {item.price}</span>
-                      {!isOwned && (
-                        <button
-                          type="button" className="btn gold small" disabled={rewards.balance < item.price}
-                          onClick={() => buyItem(item)}
-                        >
-                          {t.buy}
-                        </button>
-                      )}
-                      {isOwned && (
-                        <>
-                          <span className="owned-label">✓ {t.owned}{isEquipped ? ` · ${t.equipped}` : ''}</span>
-                          <div className="row gap wrap shop-actions">
-                            <button type="button" className="btn ghost small" onClick={() => toggleEquip(item)}>
-                              {isEquipped ? t.unequip : t.equip}
-                            </button>
-                            <button type="button" className="btn ghost small" onClick={() => refundItem(item)}>
-                              {t.refund}
-                            </button>
-                          </div>
-                        </>
-                      )}
-                    </div>
-                      );
-                    })}
-                  </div>
-                </div>
-              ))}
+            <section className="card pet-cart-card">
+              <h2 className="section-h">🛒 {t.cart} {cart.length?`(${cart.reduce((n,e)=>n+e.qty,0)})`:''}</h2>
+              {cart.length===0?<p className="empty">{t.emptyCart}</p>:<>
+                <ul className="cart-list">{cart.map((entry)=>{const item=entry.kind==='food'?FOOD_ITEMS.find((f)=>f.id===entry.id):SHOP_ITEMS.find((i)=>i.id===entry.id);if(!item)return null;return <li key={`${entry.kind}-${entry.id}`} className="cart-row"><span>{item.icon} {item.name[lang]}{entry.qty>1?` ×${entry.qty}`:''}</span><strong>🪙 {item.price*entry.qty}</strong><button type="button" className="icon-btn small" aria-label={t.delete} onClick={()=>setCart(cart.filter((e)=>e!==entry))}>×</button></li>;})}</ul>
+                <div className="row between"><strong>{t.total}: 🪙 {cart.reduce((sum,e)=>{const item=e.kind==='food'?FOOD_ITEMS.find((f)=>f.id===e.id):SHOP_ITEMS.find((i)=>i.id===e.id);return sum+(item?item.price*e.qty:0);},0)}</strong><span className="hint">{t.skyBalance}: {rewards.balance}</span></div>
+                <div className="row gap wrap"><button type="button" className="btn gold big grow" disabled={rewards.balance<cart.reduce((sum,e)=>{const item=e.kind==='food'?FOOD_ITEMS.find((f)=>f.id===e.id):SHOP_ITEMS.find((i)=>i.id===e.id);return sum+(item?item.price*e.qty:0);},0)} onClick={checkoutCart}>{t.checkout}</button><button type="button" className="btn ghost" onClick={()=>setCart([])}>{t.clearCart}</button></div>
+              </>}
             </section>
 
-            <section className="card pet-history-card">
-              <h2>🧾 {t.rewardHistory}</h2>
-              {rewards.history.length === 0 && <p className="empty">{t.noHistory}</p>}
-              <ul className="history-list">
-                {rewards.history.slice(0, 15).map((entry) => {
-                  const item = SHOP_ITEMS.find((shopItem) => shopItem.id === entry.itemId) || FOOD_ITEMS.find((food) => food.id === entry.itemId);
-                  const label = entry.type === 'earn' ? `${t.earnedFor} ${entry.label || ''}`
-                    : entry.type === 'unearn' ? `${t.unEarnedFor} ${entry.label || ''}`
-                      : entry.type === 'buy' ? `${t.boughtItem} ${item ? item.name[lang] : ''}`
-                        : entry.type === 'buyFood' ? `${t.boughtFood} ${item ? item.name[lang] : ''}`
-                          : entry.type === 'food' ? `${withPetName(t.fedSky)}: ${item ? item.name[lang] : ''}`
-                          : entry.type === 'play' ? t.playReward
-                            : `${t.refundedItem} ${item ? item.name[lang] : ''}`;
-                  return (
-                    <li key={entry.id} className="history-row">
-                      <span>{label}<small>{entry.date || ''}</small></span>
-                      <strong className={entry.amount >= 0 ? 'amount-plus' : 'amount-minus'}>
-                        {entry.amount >= 0 ? '+' : ''}{entry.amount} 🪙
-                      </strong>
-                    </li>
-                  );
-                })}
-              </ul>
+            <section className="card pet-pantry-card">
+              <div className="row between wrap"><h2 className="section-h">🧺 {t.pantryShelf}</h2><span className="hint">{t.swipeHint}</span></div>
+              {FOOD_ITEMS.every((food)=>!(rewards.pantry[food.id]>0))?<p className="empty">{t.emptyPantry}</p>:
+              <div className="shop-carousel">{FOOD_ITEMS.filter((food)=>rewards.pantry[food.id]>0).map((food)=>(
+                <div key={food.id} className="shop-item carousel-item"><span className="shop-icon">{food.icon}</span><strong>{food.name[lang]}</strong><span className="owned-label">{t.youHave}: {rewards.pantry[food.id]}</span>
+                <button type="button" className="btn gold small" disabled={care.sleeping} onClick={()=>feedSky(food)}>{t.giveFromPantry}</button></div>))}</div>}
             </section>
 
-            <section className="card create-pet-card">
-              <span className="h-icon big"><Icon name="paw" size={26} /></span>
-              <div className="grow">
-                <strong>{t.createPet}</strong>
-                <p className="hint">{t.createPetShort}</p>
-              </div>
-              <span className="create-pet-arrow">›</span>
-            </section>
-            <section className="card pet-photo-card">
-              {petPhotoSettings}
+            <section className="card pet-wardrobe-card">
+              <div className="row between wrap"><h2 className="section-h">👗 {t.wardrobe}</h2><span className="hint">{t.swipeHint}</span></div>
+              {rewards.owned.length===0?<p className="empty">{t.emptyWardrobe}</p>:
+              <div className="shop-carousel">{SHOP_ITEMS.filter((item)=>rewards.owned.includes(item.id)).map((item)=>{const isEquipped=rewards.equipped.includes(item.id);return (
+                <div key={item.id} className="shop-item carousel-item">{SKY_OUTFITS[item.id]?<img className="shop-thumb" src={SKY_OUTFITS[item.id]} alt={item.name[lang]}/>:BED_IMAGES[item.id]?<img className="shop-thumb" src={BED_IMAGES[item.id]} alt={item.name[lang]}/>:<span className="shop-icon">{item.icon}</span>}
+                <strong>{item.name[lang]}</strong>{isEquipped&&<span className="owned-label">✓ {t.equipped}</span>}
+                <div className="row gap wrap shop-actions"><button type="button" className="btn gold small" onClick={()=>toggleEquip(item)}>{isEquipped?t.unequip:t.equip}</button><button type="button" className="btn ghost small" onClick={()=>refundItem(item)}>{t.refund}</button></div></div>);})}</div>}
             </section>
 
-            <section className="card pet-ai-card">
-              <h2>✨ {t.aiPetTitle}</h2>
-              <p className="hint">{t.aiPetText}</p>
-              {petProfile.characterStatus === 'ready' && <p className="saved-msg">{t.characterReady}</p>}
-              {petProfile.photo && petProfile.characterStatus !== 'ready' && <p className="hint">{t.characterWaiting}</p>}
-            </section>
+            
           </>
         )}
 

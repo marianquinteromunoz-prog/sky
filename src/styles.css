@@ -2176,3 +2176,32 @@ input::placeholder, textarea::placeholder { color: var(--muted); opacity: .85; }
   .habit-modal-backdrop { padding: 24px; }
   .habit-form-modal { max-height: calc(100dvh - 48px); }
 }
+
+/* Lista aprobada 2026-12-30: simple, carruseles, cuadritos, Luna */
+.simple-day-list{display:grid;gap:10px;list-style:none;padding:0;margin:12px 0 0}
+.simple-day-item{display:grid;grid-template-columns:104px 1fr;align-items:center;gap:10px}
+.simple-day-item .timeline-time{font-weight:800;color:var(--accent-light);font-size:.9rem}
+.simple-day-item .habit{width:100%}
+@media(max-width:430px){.simple-day-item{grid-template-columns:82px 1fr}.simple-day-item .timeline-time{font-size:.78rem}}
+.week-circle-btn.selected{background:var(--chip-bg);border-radius:18px;outline:2px solid var(--accent)}
+.sky-thumb{width:132px;height:132px}
+.mood-thumb,.student-thumb,.notebook-thumb{width:112px;height:112px}
+.sky-photo-wrap{max-width:430px}
+.luna-moon{position:absolute;top:10px;right:14px;font-size:58px;z-index:3;filter:drop-shadow(0 0 18px #ffe08a);pointer-events:none;animation:lunaFloat 3.6s ease-in-out infinite}
+@keyframes lunaFloat{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-8px) rotate(4deg)}}
+@media(prefers-reduced-motion:reduce){.luna-moon{animation:none}}
+.care-grid{grid-template-columns:1fr 1fr!important;gap:10px}
+.care-row{aspect-ratio:1.35;background:var(--card-2);border:1px solid var(--border);border-radius:18px;padding:12px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:7px}
+.care-row .care-main{width:100%}
+.shop-carousel{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;padding:6px 2px 14px;scrollbar-width:thin}
+.carousel-item{flex:0 0 158px;scroll-snap-align:start}
+.shop-carousel .shop-thumb{width:100%;height:128px;object-fit:cover}
+.cart-list{list-style:none;padding:0;display:grid;gap:8px}
+.cart-row{display:flex;align-items:center;gap:10px;background:var(--card-2);border:1px solid var(--border);border-radius:14px;padding:10px 12px}
+.cart-row span{flex:1}
+.student-tiles{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:16px 0}
+.student-tile{background:var(--card);color:var(--text);border:1px solid var(--border);border-radius:22px;padding:24px 12px;display:grid;gap:8px;place-items:center;cursor:pointer;font-size:1rem}
+.student-tile-icon{font-size:34px}
+.student-tile.selected{background:linear-gradient(160deg,var(--accent-light),var(--accent));color:var(--on-accent)}
+.student-panel{margin-top:4px}
+@media(min-width:768px){.student-tiles{grid-template-columns:repeat(4,1fr)}.carousel-item{flex-basis:178px}}
