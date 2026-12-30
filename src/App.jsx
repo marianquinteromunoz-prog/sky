@@ -186,7 +186,7 @@ const TEXT = {
     today: 'Hoy', week: 'Semana', student: 'Estudiante', settings: 'Ajustes',
     morning: 'Mañana', afternoon: 'Tarde', night: 'Noche',
     addHabit: 'Agregar hábito', editHabit: 'Editar hábito', newHabit: 'Nuevo hábito',
-    habitName: 'Nombre del hábito', icon: 'Icono', time: 'Hora', block: 'Bloque del día',
+    habitName: 'Nombre del hábito', icon: 'Icono', chooseIcon: 'Elegir icono', autoIcon: 'Automático según el nombre', time: 'Hora', block: 'Bloque del día',
     repeatDays: 'Se repite', everyDay: 'Todos los días', weekdays: 'Entre semana', once: 'Una sola vez',
     moreOptions: 'Más opciones (opcional)',
     startDate: 'Fecha de inicio', endDate: 'Fecha final (opcional)',
@@ -256,7 +256,7 @@ const TEXT = {
     exEnglishPractice: 'Ejemplo: practicar inglés', exStudy: 'Ejemplo: estudiar',
     exExercise: 'Ejemplo: hacer ejercicio', exVideos: 'Ejemplo: grabar videos',
     exSkin: 'Ejemplo: cuidar mi piel', exClassPlace: 'Ejemplo: virtual',
-    pet: 'Mascota', coins: 'monedas', coinReward: 'Recompensa en monedas', autoCoins: 'automáticas según el tiempo',
+    pet: 'Mascota', coins: 'monedas', coinReward: 'Recompensa en monedas',
     petRewards: 'Mascota y recompensas',
     petRewardsHint: 'Si lo apagas, se ocultan la pestaña Mascota y las monedas, pero no se borra nada: tu saldo y tus compras vuelven igual al encenderlo. Mientras está apagado no se ganan monedas.',
     petRewardsOn: 'Activada', petRewardsOff: 'Desactivada',
@@ -332,7 +332,7 @@ const TEXT = {
     today: 'Today', week: 'Week', student: 'Student', settings: 'Settings',
     morning: 'Morning', afternoon: 'Afternoon', night: 'Night',
     addHabit: 'Add habit', editHabit: 'Edit habit', newHabit: 'New habit',
-    habitName: 'Habit name', icon: 'Icon', time: 'Time', block: 'Time of day',
+    habitName: 'Habit name', icon: 'Icon', chooseIcon: 'Choose icon', autoIcon: 'Automatic from the name', time: 'Time', block: 'Time of day',
     repeatDays: 'Repeats', everyDay: 'Every day', weekdays: 'Weekdays', once: 'Only once',
     moreOptions: 'More options (optional)',
     startDate: 'Start date', endDate: 'End date (optional)',
@@ -402,7 +402,7 @@ const TEXT = {
     exEnglishPractice: 'Example: practice English', exStudy: 'Example: study',
     exExercise: 'Example: exercise', exVideos: 'Example: record videos',
     exSkin: 'Example: skincare', exClassPlace: 'Example: online',
-    pet: 'Pet', coins: 'coins', coinReward: 'Coin reward', autoCoins: 'automatic by time',
+    pet: 'Pet', coins: 'coins', coinReward: 'Coin reward',
     petRewards: 'Pet and rewards',
     petRewardsHint: 'If you turn it off, the Pet tab and coins are hidden, but nothing is deleted: your balance and purchases come back as they were when you turn it on. No coins are earned while it is off.',
     petRewardsOn: 'On', petRewardsOff: 'Off',
@@ -738,6 +738,53 @@ function habitCoins(habit) {
   return 30;
 }
 
+// Icono automático según el nombre (2026-12-30): Marian escribe y el
+// icono aparece solo, en español o inglés. Si toca el icono y elige
+// uno de la grilla, su elección manual manda y ya no cambia al escribir.
+const HABIT_ICON_CHOICES = ['✨', '☀️', '🚗', '💪', '🇬🇧', '📚', '🎬', '🧴', '🌙', '💧', '🍽️', '🧹', '🛒', '💰', '🧘', '✍️', '💻', '🎵', '💃', '🐾', '🚿', '🪥', '💊', '📞', '❤️', '🙏', '✈️', '🎮', '🎨', '📖', '👩‍🍳', '🏃', '🎒', '🌸', '⭐', '🔔'];
+const HABIT_ICON_RULES = [
+  [/uber|conduc|drive|driving|carro|auto\b/, '🚗'],
+  [/ingles|english/, '🇬🇧'],
+  [/espanol|spanish/, '🇪🇸'],
+  [/frances|french/, '🇫🇷'],
+  [/idioma|language|vocabulario|vocabulary/, '🗣️'],
+  [/video|tiktok|youtube|grabar|record|contenido|content|reel/, '🎬'],
+  [/ejerc|exercise|gym|gimnasio|entren|workout|pesas|weights/, '💪'],
+  [/correr|run|running|trotar/, '🏃'],
+  [/yoga|medit|respirar|breathe/, '🧘'],
+  [/piel|skin|skincare|facial|cara|face|maquillaje|makeup/, '✨'],
+  [/despert|wake|levantar|get up/, '☀️'],
+  [/dormir|sleep|siesta|nap|descansar|rest/, '🌙'],
+  [/estudi|study|clase|class|universidad|university|tarea|homework|examen|exam|curso|course|aprender|learn/, '📚'],
+  [/leer|read|libro|book/, '📖'],
+  [/program|code|coding|computador|computer|app\b/, '💻'],
+  [/trabaj|work|job|empleo|oficina|office|entrega|delivery/, '💼'],
+  [/agua|water|hidrat/, '💧'],
+  [/cocinar|cook|cocina|kitchen/, '👩‍🍳'],
+  [/comer|eat|desayuno|breakfast|almuerzo|lunch|cena|dinner|comida|food/, '🍽️'],
+  [/limp|clean|ordenar|organizar|organize|lavar|laundry/, '🧹'],
+  [/comprar|buy|mercado|grocery|groceries|tienda|store/, '🛒'],
+  [/dinero|money|finanza|finance|banco|bank|pagar|pay|presupuesto|budget/, '💰'],
+  [/escrib|write|diario|journal/, '✍️'],
+  [/musica|music|cantar|sing|piano|guitarra|guitar/, '🎵'],
+  [/bailar|dance|baile/, '💃'],
+  [/caminar|walk|pasear|perro|dog|mascota|pet/, '🐾'],
+  [/ducha|shower|bano|bath|banar/, '🚿'],
+  [/dientes|teeth|dental/, '🪥'],
+  [/medicina|medicine|vitamina|vitamin|pastilla|pill/, '💊'],
+  [/llamar|call|telefono|phone/, '📞'],
+  [/familia|family|mama|mom|hermana|sister/, '❤️'],
+  [/iglesia|church|orar|pray|oracion/, '🙏'],
+  [/viajar|travel|viaje|trip|vuelo|flight/, '✈️'],
+  [/jugar|play|juego|game/, '🎮'],
+  [/dibujar|draw|pintar|paint|arte|art/, '🎨'],
+];
+function habitIconForTitle(title) {
+  const clean = String(title || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+  const rule = HABIT_ICON_RULES.find(([pattern]) => pattern.test(clean));
+  return rule ? rule[1] : '✨';
+}
+
 function pushHistory(rewards, entry) {
   return [{ id: uid(), at: new Date().toISOString(), ...entry }, ...rewards.history].slice(0, 200);
 }
@@ -1060,6 +1107,8 @@ export default function App() {
   const [themeMenuOpen, setThemeMenuOpen] = useState(false);
   const [habitForm, setHabitForm] = useState(null);
   const [habitMoreOpen, setHabitMoreOpen] = useState(false);
+  const [habitIconPickerOpen, setHabitIconPickerOpen] = useState(false);
+  const [habitIconManual, setHabitIconManual] = useState(false);
   const [reminderSheet, setReminderSheet] = useState(null);
   const [taskForm, setTaskForm] = useState(null);
   const [classForm, setClassForm] = useState(null);
@@ -1224,6 +1273,8 @@ export default function App() {
   function openHabitForm(form) {
     const normalized = normalizeHabitRepeat({ reminderTime: '', endTime: '', coins: 10, ...form });
     setReminderSheet(null);
+    setHabitIconPickerOpen(false);
+    setHabitIconManual(Boolean(normalized.id));
     setHabitMoreOpen(Boolean(normalized.id && normalized.endDate && normalized.endDate !== normalized.startDate));
     setHabitForm(normalized);
   }
@@ -1234,14 +1285,13 @@ export default function App() {
     setReminderSheet({
       date,
       monthCursor: date.slice(0, 7),
-      time: habitForm.time || '',
       reminderTime: habitForm.reminderTime || '',
       repeatType: inferRepeatType(habitForm),
       repeatUnit: habitForm.repeatUnit || 'week',
       repeatInterval: habitForm.repeatInterval || 1,
       customDays: [...(habitForm.days || [])],
+      endDate: habitForm.endDate || '',
       originalRepeatType: inferRepeatType(habitForm),
-      originalEndDate: habitForm.endDate || '',
       repeatMenuOpen: false,
     });
   }
@@ -1272,14 +1322,13 @@ export default function App() {
     if (reminderSheet.repeatType === 'daily') days = [0, 1, 2, 3, 4, 5, 6];
     else if (reminderSheet.repeatType === 'weekdays') days = [1, 2, 3, 4, 5];
     else if (reminderSheet.repeatType === 'custom' && reminderSheet.repeatUnit === 'week') days = customDays;
-    let endDate = reminderSheet.originalEndDate;
+    let endDate = reminderSheet.endDate || '';
     if (reminderSheet.repeatType === 'none') endDate = reminderSheet.date;
-    else if (reminderSheet.originalRepeatType === 'none' || (endDate && endDate < reminderSheet.date)) endDate = '';
+    else if (endDate && endDate < reminderSheet.date) endDate = '';
     setHabitForm(normalizeHabitRepeat({
       ...habitForm,
       startDate: reminderSheet.date,
       endDate,
-      time: reminderSheet.time,
       reminderTime: reminderSheet.reminderTime,
       days,
       repeatType: reminderSheet.repeatType,
@@ -3365,13 +3414,20 @@ export default function App() {
             <h2>{habitForm.id ? t.editHabit : t.newHabit}</h2>
             <label>
               {t.habitName}
-              <input required value={habitForm.title} onChange={(e) => setHabitForm({ ...habitForm, title: e.target.value })} />
+              <input required value={habitForm.title} onChange={(e) => setHabitForm({ ...habitForm, title: e.target.value, icon: habitIconManual ? habitForm.icon : habitIconForTitle(e.target.value) })} />
             </label>
             <div className="habit-time-grid">
-              <label className="icon-field">
-                {t.icon}
-                <input maxLength={4} value={habitForm.icon} onChange={(e) => setHabitForm({ ...habitForm, icon: e.target.value })} />
-              </label>
+              <div className="icon-field">
+                <span className="field-label">{t.icon}</span>
+                <button
+                  type="button" className="habit-icon-button" aria-label={t.chooseIcon}
+                  aria-expanded={habitIconPickerOpen}
+                  onClick={() => setHabitIconPickerOpen(!habitIconPickerOpen)}
+                >
+                  <span aria-hidden="true">{habitForm.icon || '✨'}</span>
+                  <span className="habit-icon-chevron" aria-hidden="true">▾</span>
+                </button>
+              </div>
               <label className="grow">
                 {t.startTime}
                 <input
@@ -3387,10 +3443,30 @@ export default function App() {
                 />
               </label>
             </div>
+            {habitIconPickerOpen && (
+              <div className="habit-icon-picker" role="group" aria-label={t.chooseIcon}>
+                <button
+                  type="button" className={!habitIconManual ? 'habit-icon-auto active' : 'habit-icon-auto'}
+                  onClick={() => { setHabitIconManual(false); setHabitForm({ ...habitForm, icon: habitIconForTitle(habitForm.title) }); setHabitIconPickerOpen(false); }}
+                >
+                  ✨ {t.autoIcon}
+                </button>
+                <div className="habit-icon-grid">
+                  {HABIT_ICON_CHOICES.map((choice) => (
+                    <button
+                      key={choice} type="button" aria-label={choice} aria-pressed={habitForm.icon === choice}
+                      className={habitForm.icon === choice ? 'habit-icon-choice active' : 'habit-icon-choice'}
+                      onClick={() => { setHabitIconManual(true); setHabitForm({ ...habitForm, icon: choice }); setHabitIconPickerOpen(false); }}
+                    >
+                      {choice}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            )}
             {!validTimeRange(habitForm.time, habitForm.endTime) && (
               <p className="error" role="alert">{t.invalidTimeRange}</p>
             )}
-            <p className="auto-coins">🪙 {habitCoins(habitForm)} {t.coins} · {t.autoCoins}</p>
             <div>
               <span className="field-label">{t.repeatDays}</span>
               <div className="row gap wrap">
@@ -3446,10 +3522,6 @@ export default function App() {
                   <label>
                     {t.startDate}
                     <input type="date" value={habitForm.startDate} onChange={(e) => e.target.value && setHabitForm(normalizeHabitRepeat({ ...habitForm, startDate: e.target.value, endDate: habitForm.repeatType === 'none' ? e.target.value : habitForm.endDate }))} />
-                  </label>
-                  <label>
-                    {t.endDate}
-                    <input type="date" value={habitForm.endDate} min={habitForm.startDate} onChange={(e) => setHabitForm({ ...habitForm, endDate: e.target.value })} />
                   </label>
                 </div>
               </div>
@@ -3544,8 +3616,24 @@ export default function App() {
               </div>
 
               <div className="reminder-sheet-rows">
-                {timeRow(t.time, 'clock', 'time')}
                 {timeRow(t.reminderAt, 'alarm', 'reminderTime')}
+                <div className="reminder-sheet-row">
+                  <span className="reminder-sheet-row-label"><Icon name="calendar" size={22} />{t.endDate}</span>
+                  <span className="reminder-sheet-time-control reminder-sheet-date-control">
+                    {!reminderSheet.endDate && <span className="reminder-sheet-none">{t.reminderNoneValue}</span>}
+                    <input
+                      type="date" aria-label={t.endDate} value={reminderSheet.endDate || ''} min={reminderSheet.date}
+                      className={reminderSheet.endDate ? '' : 'is-empty'}
+                      onChange={(e) => setReminderSheet({ ...reminderSheet, endDate: e.target.value, repeatMenuOpen: false })}
+                    />
+                    {reminderSheet.endDate && (
+                      <button
+                        type="button" className="reminder-sheet-time-clear" aria-label={`${t.reminderClear} ${t.endDate}`}
+                        onClick={() => setReminderSheet({ ...reminderSheet, endDate: '', repeatMenuOpen: false })}
+                      >×</button>
+                    )}
+                  </span>
+                </div>
                 <div className="reminder-sheet-row reminder-repeat-row">
                   <span className="reminder-sheet-row-label"><Icon name="repeat" size={22} />{t.repeat}</span>
                   <button
