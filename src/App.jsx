@@ -1,4 +1,4 @@
-import { Fragment, useEffect, useMemo, useRef, useState } from 'react';
+import { Fragment, cloneElement, useEffect, useMemo, useRef, useState } from 'react';
 import {
   createUserWithEmailAndPassword,
   onAuthStateChanged,
@@ -21,6 +21,17 @@ import skyPajamaImage from './assets/sky-pajama.webp';
 import skyTutuImage from './assets/sky-tutu.webp';
 import skyDenimVestImage from './assets/sky-denim-vest.webp';
 import skyStarDressImage from './assets/sky-star-dress.webp';
+import skyBabyBlinkImage from './assets/sky-baby-blink.webp';
+import skyCharacterBlinkImage from './assets/sky-character-blink.webp';
+import skyBandanaBlinkImage from './assets/sky-bandana-blink.webp';
+import skyPinkJacketBlinkImage from './assets/sky-pink-jacket-blink.webp';
+import skyRedDressBlinkImage from './assets/sky-red-dress-blink.webp';
+import skyChristmasSweaterBlinkImage from './assets/sky-christmas-sweater-blink.webp';
+import skyRaincoatBlinkImage from './assets/sky-raincoat-blink.webp';
+import skyPajamaBlinkImage from './assets/sky-pajama-blink.webp';
+import skyTutuBlinkImage from './assets/sky-tutu-blink.webp';
+import skyDenimVestBlinkImage from './assets/sky-denim-vest-blink.webp';
+import skyStarDressBlinkImage from './assets/sky-star-dress-blink.webp';
 import bedRoundImage from './assets/bed-round.webp';
 import bedHouseImage from './assets/bed-house.webp';
 import bedCloudImage from './assets/bed-cloud.webp';
@@ -33,9 +44,10 @@ import moodSadImage from './assets/sky-mood-sad.webp';
 import moodStressedImage from './assets/sky-mood-stressed.webp';
 import moodAngryImage from './assets/sky-mood-angry.webp';
 
-// Poses de Sky aprobadas por Marian el 2026-12-29: no solo se mueve la
-// imagen completa, Sky salta feliz, come y duerme en su camita.
-// Sin parpadeo: Marian lo quitó el 2026-12-29 ("no quiero parpadeo").
+// Poses de Sky aprobadas por Marian. El 2026-12-30 pidió Sky quietica
+// como Angela, con gestos suaves y que sí pestañee: cada versión de
+// ojos cerrados es la MISMA imagen (bebé/ropa) con solo los párpados
+// cerrados, mismo tamaño, para que no salte la imagen al pestañear.
 const SKY_POSES = {
   happy: skyHappyImage,
   sleeping: skySleepingImage,
@@ -84,6 +96,19 @@ const SKY_OUTFITS = {
   denimVest: skyDenimVestImage,
   starDress: skyStarDressImage,
 };
+const SKY_BLINK = new Map([
+  [skyBabyImage, skyBabyBlinkImage],
+  [skyCharacterImage, skyCharacterBlinkImage],
+  [skyBandanaImage, skyBandanaBlinkImage],
+  [skyPinkJacketImage, skyPinkJacketBlinkImage],
+  [skyRedDressImage, skyRedDressBlinkImage],
+  [skyChristmasSweaterImage, skyChristmasSweaterBlinkImage],
+  [skyRaincoatImage, skyRaincoatBlinkImage],
+  [skyPajamaImage, skyPajamaBlinkImage],
+  [skyTutuImage, skyTutuBlinkImage],
+  [skyDenimVestImage, skyDenimVestBlinkImage],
+  [skyStarDressImage, skyStarDressBlinkImage],
+]);
 // Camitas con diseños (2026-12-29): solo una puesta a la vez; al dormir se
 // muestra la elegida junto a la pose pancita arriba.
 const BED_IMAGES = {
@@ -1151,6 +1176,7 @@ export default function App() {
   const [skyReaction, setSkyReaction] = useState({ id: 0, message: '', kind: '' });
   const [petReactionPose, setPetReactionPose] = useState('');
   const [petShowering, setPetShowering] = useState(false);
+  const [petBlinking, setPetBlinking] = useState(false);
   const [petBubble, setPetBubble] = useState({ id: 0, text: '' });
   const petGreetedRef = useRef(false);
   const petTapRef = useRef(0);
@@ -1579,9 +1605,32 @@ export default function App() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [Boolean(data), data?.petRewards, data?.petCare?.sleeping, petShowering, skyGame.active, lang]);
 
-  // Precarga de poses para que el cambio no parpadee en blanco.
+  // Pestañeo natural (Marian, 2026-12-30): ojos cerrados ~150 ms cada
+  // 3,5-5,5 s, solo despierta, sin ducha y con la app visible. Respeta
+  // movimiento reducido. La imagen de ojos cerrados ya va precargada.
   useEffect(() => {
-    [...Object.values(SKY_POSES), skyShowerImage].forEach((src) => { const img = new Image(); img.src = src; });
+    if (!data || data.petRewards === false) return undefined;
+    if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return undefined;
+    let timer; let openTimer; let alive = true;
+    const schedule = () => {
+      timer = setTimeout(() => {
+        if (!alive) return;
+        const sleepingNow = effectiveCare(data.petCare).sleeping;
+        if (!document.hidden && !sleepingNow && !petShowering) {
+          setPetBlinking(true);
+          openTimer = setTimeout(() => { if (alive) setPetBlinking(false); }, 150);
+        }
+        schedule();
+      }, 3500 + Math.random() * 2000);
+    };
+    schedule();
+    return () => { alive = false; clearTimeout(timer); clearTimeout(openTimer); setPetBlinking(false); };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [Boolean(data), data?.petRewards, data?.petCare?.sleeping, petShowering]);
+
+  // Precarga de poses y ojos cerrados para que el cambio no parpadee en blanco.
+  useEffect(() => {
+    [...Object.values(SKY_POSES), skyShowerImage, ...SKY_BLINK.values()].forEach((src) => { const img = new Image(); img.src = src; });
   }, []);
 
   const todayKey = toKey(new Date());
@@ -2320,15 +2369,19 @@ export default function App() {
   // Capas vivas: respiración + rebotito + inclinación en envolturas
   // separadas para que se compongan con la reacción de la imagen.
   // Igual para Sky por defecto y mascota personalizada (foto/personaje).
-  const alivePet = (img, extraClass = '') => (
+  const alivePet = (img, extraClass = '') => {
+    const blinkSrc = petBlinking && !care.sleeping && !showering ? SKY_BLINK.get(img.props.src) : '';
+    const shownImg = blinkSrc ? cloneElement(img, { src: blinkSrc }) : img;
+    return (
     <span className={`pet-alive ${extraClass} ${care.sleeping ? 'pet-alive-sleeping' : ''}`}>
       <span className="pet-alive-sway">
-        <span className="pet-alive-breathe">{img}</span>
+        <span className="pet-alive-breathe">{shownImg}</span>
       </span>
       <span className="pet-wave-paw" aria-hidden="true">🐾</span>
       <span className="pet-alive-shadow" aria-hidden="true" />
     </span>
-  );
+    );
+  };
   const petSparkles = (
     <span className="pet-sparkles" aria-hidden="true"><i>✦</i><i>✦</i><i>✦</i><i>✦</i></span>
   );
