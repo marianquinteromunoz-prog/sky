@@ -2573,3 +2573,91 @@ input::placeholder, textarea::placeholder { color: var(--muted); opacity: .85; }
   .flying-bites i,.bite-hearts,.bite-plus,.character-img.is-eating,
   .plate-eating .ks-plate-food,.character-stage .pet-need-tile.need-rising{animation:none}
 }
+
+/* Menú del carrito como captura Angela (2026-12-30): escena atenuada,
+   píldoras rosadas/doradas en diagonal desde el carrito abajo izquierda,
+   conectadas por línea, tocar fuera cierra. Sin cámara. */
+.pet-cart-menu{position:absolute;inset:0;z-index:8;border-radius:inherit}
+.pet-cart-menu-backdrop{position:absolute;inset:0;width:100%;height:100%;border:0;cursor:pointer;
+  background:linear-gradient(180deg,rgba(190,232,240,.42),rgba(246,201,220,.38));
+  backdrop-filter:blur(2px) saturate(.75);-webkit-backdrop-filter:blur(2px) saturate(.75)}
+.pet-cart-menu-line{position:absolute;left:52px;bottom:96px;width:4px;height:292px;border-radius:999px;
+  background:#3a2408;transform:rotate(9deg);transform-origin:bottom center;opacity:.85;pointer-events:none}
+.pet-cart-pill{position:absolute;left:14px;display:flex;align-items:center;gap:0;border:0;background:none;
+  padding:0;cursor:pointer;font:inherit;animation:cart-pill-in .28s ease-out both}
+.pet-cart-pill-icon{position:relative;z-index:2;width:64px;height:64px;flex:none;display:grid;place-items:center;
+  font-size:34px;background:linear-gradient(160deg,#fffdf6,#f3e7cf);border:3px solid #fff;
+  border-radius:20px;box-shadow:0 10px 22px rgba(58,35,5,.38)}
+.pet-cart-pill-label{margin-left:-14px;padding:15px 26px 15px 30px;border-radius:0 999px 999px 0;
+  background:linear-gradient(180deg,#f78fc0,#e85d9e);border:2px solid #ffd9ea;border-left:0;
+  color:#fff;font-size:1.18rem;font-weight:900;letter-spacing:.04em;text-transform:uppercase;
+  text-shadow:0 2px 4px rgba(120,20,70,.45);box-shadow:0 10px 22px rgba(120,20,70,.35);white-space:nowrap}
+.pet-cart-pill-badge{position:absolute;top:-8px;right:-8px;z-index:3;min-width:26px;height:26px;
+  border-radius:999px;background:#e8322a;color:#fff;border:2.5px solid #fff;font-size:.85rem;
+  font-weight:900;display:grid;place-items:center;padding:0 6px;box-shadow:0 6px 14px rgba(0,0,0,.35)}
+.pill-food{bottom:96px;left:64px;animation-delay:.02s}
+.pill-kitchen{bottom:176px;left:14px;animation-delay:.07s}
+.pill-wardrobe{bottom:256px;left:64px;animation-delay:.12s}
+.pill-shop{bottom:336px;left:14px;animation-delay:.17s}
+@keyframes cart-pill-in{from{opacity:0;transform:translate(-16px,14px) scale(.9)}to{opacity:1;transform:none}}
+.pet-character-scene .pet-cart-fab.menu-open{z-index:9;outline:3px solid #fff;box-shadow:0 0 0 5px #e85d9e,0 12px 26px rgba(0,0,0,.4)}
+@media(max-width:430px){
+  .pet-cart-pill-icon{width:58px;height:58px;font-size:30px;border-radius:18px}
+  .pet-cart-pill-label{font-size:1.02rem;padding:13px 20px 13px 27px}
+  .pill-food{bottom:92px;left:56px}.pill-kitchen{bottom:166px}
+  .pill-wardrobe{bottom:240px;left:56px}.pill-shop{bottom:314px}
+  .pet-cart-menu-line{left:46px;bottom:92px;height:272px}
+}
+@media(prefers-reduced-motion:reduce){.pet-cart-pill{animation:none}}
+
+/* Comprar comida: pueblito de tiendas + mercado de estantes (capturas Marian),
+   diseño original oscuro dorado de Sky */
+.food-village-screen,.food-market-screen{padding:0;overflow:hidden;background:#171008}
+.food-shop-topbar{position:relative;z-index:8;display:flex;align-items:flex-start;justify-content:space-between;padding:14px 16px 0}
+.food-shop-topbar.over-awning{margin-top:-58px}
+.food-shop-coins{display:inline-flex;align-items:center;gap:7px;background:linear-gradient(160deg,#fff8e6,#f3d27a);color:#2a1d05;font-weight:900;font-size:1.05rem;border-radius:999px;padding:7px 14px;box-shadow:0 6px 16px rgba(0,0,0,.4)}
+.food-shop-coins i{font-style:normal}
+.food-shop-close{width:52px;height:52px;border:0;background:transparent;color:#fff;font-size:38px;font-weight:900;line-height:1;cursor:pointer;text-shadow:0 3px 0 rgba(0,0,0,.55),0 0 14px rgba(0,0,0,.5)}
+.food-village-scene{position:relative;min-height:560px;margin-top:-64px;background:linear-gradient(180deg,#241733 0%,#3a2440 30%,#5a3a2e 58%,#2e1c10 100%)}
+.fv-moon{position:absolute;top:78px;right:26px;font-size:44px;filter:drop-shadow(0 0 16px rgba(255,224,138,.85))}
+.fv-stars{position:absolute;top:84px;left:110px;color:#ffe9a8;letter-spacing:14px;opacity:.9}
+.fv-building{position:absolute;border-radius:10px 10px 0 0;background:linear-gradient(180deg,#6b4630,#4a2c1c);box-shadow:inset 0 0 0 2px rgba(243,210,122,.25)}
+.fv-building::before{content:"";position:absolute;left:-8%;right:-8%;top:-34px;height:40px;background:linear-gradient(160deg,#a83a32,#7c241e);clip-path:polygon(50% 0,100% 100%,0 100%);border-radius:6px}
+.fv-building i{position:absolute;inset:18px 14px;background:repeating-linear-gradient(180deg,rgba(255,214,120,.95) 0 20px,transparent 20px 42px),repeating-linear-gradient(90deg,rgba(255,214,120,.95) 0 18px,transparent 18px 40px);opacity:.75;border-radius:4px}
+.fv-b1{left:4%;top:190px;width:34%;height:250px}
+.fv-b2{left:36%;top:150px;width:32%;height:290px;background:linear-gradient(180deg,#7c4a34,#54301e)}
+.fv-b3{right:3%;top:205px;width:31%;height:235px;background:linear-gradient(180deg,#5d3a52,#3e2438)}
+.fv-b4{left:16%;top:330px;width:26%;height:150px;background:linear-gradient(180deg,#4a5a3a,#2f3d24)}
+.fv-street{position:absolute;left:30%;right:8%;bottom:0;height:190px;background:linear-gradient(180deg,#8a7358,#5d4a36);clip-path:polygon(38% 0,72% 0,100% 100%,0 100%);opacity:.95}
+.fv-lamp{position:absolute;font-size:30px;filter:drop-shadow(0 0 12px rgba(255,190,90,.9))}
+.fv-lamp-1{left:12%;bottom:150px}.fv-lamp-2{right:10%;bottom:205px}
+.fv-shop{position:absolute;z-index:4;display:grid;justify-items:center;gap:2px;background:transparent;border:0;cursor:pointer;font:inherit;padding:0}
+.fv-shop-icon{width:72px;height:72px;display:grid;place-items:center;font-size:40px;background:linear-gradient(160deg,#fffdf6,#f3e3bd);border:3px solid rgba(212,175,55,.8);border-radius:22px;box-shadow:0 10px 22px rgba(0,0,0,.45)}
+.fv-shop small{background:rgba(20,13,5,.82);color:#f7e7bd;font-weight:800;font-size:.72rem;border-radius:999px;padding:3px 9px;white-space:nowrap}
+.fv-shop:active .fv-shop-icon{transform:scale(.94)}
+.fv-pos-0{left:24%;top:118px}
+.fv-pos-1{right:8%;top:196px}
+.fv-pos-2{left:7%;top:300px}
+.fv-pos-3{right:10%;top:356px}
+.fv-pos-4{left:38%;bottom:118px}
+.fv-pos-5{left:6%;bottom:34px}
+.fv-hint{margin:0;padding:13px 16px;text-align:center;color:#f3d27a;font-weight:800;background:#171008}
+.food-market-awning{height:72px;background:repeating-linear-gradient(90deg,#2f7d4f 0 44px,#3f9d63 44px 88px);border-bottom:10px solid #256b41;border-radius:0 0 50% 50%/0 0 18px 18px;box-shadow:0 10px 20px rgba(0,0,0,.35)}
+.food-market-screen{background:repeating-linear-gradient(90deg,#5a3a20 0 46px,#654226 46px 92px),#5a3a20}
+.food-shelves{display:grid;grid-template-columns:1fr 1fr;gap:26px 14px;padding:34px 18px 8px}
+.food-shelf-item{position:relative;display:grid;justify-items:center;gap:5px;background:transparent;border:0;border-bottom:14px solid #c98f3d;border-radius:4px;color:#fff8e6;font:inherit;cursor:pointer;padding:0 4px 16px;box-shadow:0 14px 0 -6px rgba(0,0,0,.28)}
+.food-tray{display:grid;place-items:center;width:min(100%,168px);min-height:92px;background:linear-gradient(180deg,#7fae7a,#527a4e);border-radius:10px;box-shadow:inset 0 -10px 0 rgba(0,0,0,.18),0 8px 14px rgba(0,0,0,.35);padding:8px}
+.food-shelf-icon{font-size:64px;line-height:1.05;filter:drop-shadow(0 6px 6px rgba(0,0,0,.35))}
+.food-shelf-item strong{font-size:.95rem;text-shadow:0 2px 4px rgba(0,0,0,.6)}
+.food-price-tag{background:#fffdf4;color:#241806;font-weight:900;border:2px solid #7fb3d5;border-radius:5px;padding:3px 10px;transform:rotate(-3deg);box-shadow:0 4px 8px rgba(0,0,0,.35)}
+.food-price-tag i{font-style:normal}
+.food-shelf-item:active .food-tray{transform:scale(.96)}
+.food-basket-zone{position:relative;z-index:5;display:grid;justify-items:center;gap:8px;padding:18px 16px 10px;text-align:center;color:#fff8e6}
+.food-basket{font-size:92px;line-height:1;filter:drop-shadow(0 14px 16px rgba(0,0,0,.45))}
+.food-basket-info{display:grid;justify-items:center;gap:6px}
+.food-basket-info small{color:#f3dcc0}
+.food-basket-fall{bottom:238px}
+.food-market-footer{display:flex;align-items:center;justify-content:space-between;gap:12px;background:linear-gradient(180deg,#d9a84e,#b97f2c);padding:12px 16px 18px;color:#2a1d05}
+.food-market-footer strong{font-size:1.12rem;letter-spacing:.04em;text-align:center;text-shadow:0 1px 0 rgba(255,255,255,.45)}
+.food-cat-arrow{width:56px;height:56px;border:0;background:transparent;color:#ff8fc7;font-size:58px;font-weight:900;line-height:.8;cursor:pointer;text-shadow:0 3px 0 rgba(90,20,60,.55)}
+@media(max-width:430px){.food-village-scene{min-height:520px}.fv-shop-icon{width:64px;height:64px;font-size:35px}.food-shelf-icon{font-size:54px}.food-tray{min-height:82px}.food-basket{font-size:78px}}
