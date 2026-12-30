@@ -2777,3 +2777,136 @@ input::placeholder, textarea::placeholder { color: var(--muted); opacity: .85; }
 @media(prefers-reduced-motion:reduce){
   .pet-alive,.pet-alive-sway,.pet-alive-breathe,.pet-alive-shadow{animation:none!important}
 }
+
+/* Mascota fija sin scroll (Marian, 2026-12-30): la escena ocupa
+   exactamente el alto visible sobre la navegación inferior, sin
+   franja negra abajo. El mercado conserva su scroll interno. */
+.app.app-main.app-pet-fullscreen{
+  height:100dvh;
+  min-height:0;
+  max-height:100dvh;
+  overflow:hidden;
+  overscroll-behavior:none;
+}
+.app-pet-fullscreen .content{
+  height:100%;
+  min-height:0;
+  overflow:hidden;
+}
+.app-pet-fullscreen .character-stage{
+  height:100%;
+  min-height:0;
+  max-height:100%;
+  overflow:hidden;
+  overscroll-behavior:none;
+  touch-action:manipulation;
+}
+@media(max-width:1099px){
+  .app-pet-fullscreen .content{
+    height:calc(100dvh - 92px - env(safe-area-inset-bottom));
+  }
+  .app-pet-fullscreen .bottom-nav{
+    height:calc(92px + env(safe-area-inset-bottom));
+    min-height:calc(92px + env(safe-area-inset-bottom));
+    overflow:hidden;
+  }
+  .app-pet-fullscreen .character-stage .pet-space{
+    max-height:min(46dvh,calc(100% - 118px));
+  }
+}
+@media(max-height:640px) and (max-width:1099px){
+  .app-pet-fullscreen .character-stage .pet-needs-bar{bottom:6px}
+  .app-pet-fullscreen .pet-character-scene .pet-cart-fab{bottom:88px}
+  .app-pet-fullscreen .is-food-scene .pet-cart-fab{bottom:168px}
+  .app-pet-fullscreen .pet-cart-menu-line{bottom:158px}
+  .app-pet-fullscreen .pill-food{bottom:158px}
+  .app-pet-fullscreen .pill-kitchen{bottom:232px}
+  .app-pet-fullscreen .pill-wardrobe{bottom:306px}
+}
+
+/* Botones a un lado (Marian, 2026-12-30): necesidades en iconos
+   verticales a la derecha; click despliega % y nombre hacia la
+   izquierda y abre las opciones de ese espacio. Carrito a la
+   izquierda. Mascota fija a pantalla completa, sin scroll ni negro. */
+.app-pet-fullscreen .character-stage .pet-needs-bar.pet-needs-side{
+  position:absolute;right:10px;left:auto;top:50%;bottom:auto;
+  transform:translateY(-50%);z-index:14;
+  display:flex;flex-direction:column;align-items:flex-end;gap:8px;
+  width:auto;margin:0;padding:0;background:transparent;border:0;box-shadow:none;
+}
+.app-pet-fullscreen .pet-needs-side .pet-need-tile{
+  position:relative;overflow:hidden;flex:none;
+  width:52px;height:52px;padding:0 7px;border-radius:18px;
+  display:flex;align-items:center;justify-content:flex-start;gap:2px;
+  background:color-mix(in srgb,var(--card) 88%,transparent);
+  border:1px solid var(--gold-line,var(--border));
+  box-shadow:0 8px 20px rgba(0,0,0,.32);backdrop-filter:blur(6px);
+  transition:width .28s ease,background .2s ease;
+}
+.app-pet-fullscreen .pet-needs-side .pet-need-tile.open{width:136px}
+.app-pet-fullscreen .pet-needs-side .pet-need-icon{
+  position:relative;z-index:1;flex:0 0 36px;text-align:center;font-size:24px;line-height:1;
+}
+.app-pet-fullscreen .pet-needs-side .pet-need-details{
+  position:relative;z-index:1;display:grid;justify-items:start;gap:0;
+  min-width:0;opacity:0;transform:translateX(8px);pointer-events:none;
+  transition:opacity .2s ease,transform .28s ease;white-space:nowrap;
+}
+.app-pet-fullscreen .pet-needs-side .pet-need-tile.open .pet-need-details{opacity:1;transform:none}
+.app-pet-fullscreen .pet-needs-side .pet-need-details strong{font-size:.95rem;line-height:1.05}
+.app-pet-fullscreen .pet-needs-side .pet-need-details small{font-size:.68rem;line-height:1.1}
+.app-pet-fullscreen .pet-needs-side .pet-need-fill{
+  position:absolute;left:0;right:0;bottom:0;z-index:0;
+  background:linear-gradient(180deg,rgba(255,105,180,.28),rgba(255,105,180,.5));
+  transition:height .5s ease;
+}
+.app-pet-fullscreen .pet-needs-side .pet-need-tile.active{
+  outline:2px solid var(--accent);
+  background:linear-gradient(160deg,color-mix(in srgb,var(--accent-light) 88%,transparent),color-mix(in srgb,var(--accent) 88%,transparent));
+}
+/* Sin barra abajo: Sky y su alfombra bajan, carrito a la izquierda. */
+.app-pet-fullscreen .pet-character-scene .pet-alive{padding-bottom:26px;padding-right:58px}
+.app-pet-fullscreen .pet-rug{bottom:30px}
+.app-pet-fullscreen .pet-character-scene .pet-cart-fab{left:14px;bottom:16px;z-index:13}
+.app-pet-fullscreen .pet-cart-menu-line{bottom:96px}
+.app-pet-fullscreen .pill-food{bottom:96px}
+.app-pet-fullscreen .pill-kitchen{bottom:170px}
+.app-pet-fullscreen .pill-wardrobe{bottom:244px}
+/* Comida: mesa sin tapar los iconos de la derecha. */
+.app-pet-fullscreen .is-food-scene .ks-table{left:0;right:66px;width:auto;bottom:12px;height:24%}
+.app-pet-fullscreen .is-food-scene .pet-alive{padding-bottom:178px}
+.app-pet-fullscreen .is-food-scene .pet-cart-fab{bottom:calc(24% + 24px)}
+/* Opciones del espacio desplegadas junto a los iconos, sin bajar. */
+.app-pet-fullscreen .character-stage .pet-space{
+  left:auto;right:74px;bottom:16px;
+  width:min(300px,calc(100% - 92px));
+  max-height:min(48dvh,calc(100% - 32px));overflow-y:auto;z-index:13;
+}
+@media(max-height:640px) and (max-width:1099px){
+  .app-pet-fullscreen .character-stage .pet-needs-bar.pet-needs-side{gap:6px}
+  .app-pet-fullscreen .pet-needs-side .pet-need-tile{width:48px;height:48px;border-radius:16px}
+  .app-pet-fullscreen .pet-needs-side .pet-need-tile.open{width:126px}
+  .app-pet-fullscreen .pet-needs-side .pet-need-icon{flex-basis:32px;font-size:22px}
+  .app-pet-fullscreen .pet-character-scene .pet-cart-fab{bottom:12px}
+  .app-pet-fullscreen .is-food-scene .pet-cart-fab{bottom:calc(24% + 18px)}
+  .app-pet-fullscreen .pet-cart-menu-line{bottom:86px}
+  .app-pet-fullscreen .pill-food{bottom:86px}
+  .app-pet-fullscreen .pill-kitchen{bottom:156px}
+  .app-pet-fullscreen .pill-wardrobe{bottom:226px}
+}
+@media(prefers-reduced-motion:reduce){
+  .app-pet-fullscreen .pet-needs-side .pet-need-tile,
+  .app-pet-fullscreen .pet-needs-side .pet-need-details{transition:none}
+}
+
+/* Menú carrito sin Cocina (Marian): solo Armario y Comida. */
+.app-pet-fullscreen .pill-wardrobe{bottom:170px}
+@media(max-height:640px) and (max-width:1099px){
+  .app-pet-fullscreen .pill-wardrobe{bottom:156px}
+}
+
+/* Modal Permitir/Allow de Muse: encima de cualquier pestaña, navegación
+   y demás modales al volver del OAuth sin aceptación reciente. */
+.muse-allow-backdrop { z-index: 80; }
+.muse-allow-modal .hint { margin: 0; }
+.muse-allow-modal .error { margin: 0; }

@@ -80,6 +80,125 @@ const VIEW_KEY = 'sky-view-mode';
 // Nombre oficial elegido por Marian el 2026-12-29: Sky, como su perrita.
 const APP_NAME = 'Sky';
 
+// --- Conexión Sky con Muse (patrón My Wallet) ---
+// Simple para Marian: casilla de condiciones + tocar Conectar a Muse,
+// sin copiar tokens y sin ventanas emergentes (navegación completa, así
+// funciona también desde el icono instalado). Cada usuaria conecta solo
+// su propio Muse con su sesión de Sky; su información es privada.
+const SKY_API_URL = String(
+  import.meta.env.VITE_SKY_API_URL
+    || 'https://sky-assistant-api.marianquinteromunoz.workers.dev',
+).replace(/\/+$/, '');
+const MUSE_TERMS_KEY = 'skyClaudeTermsAcceptedAt';
+const MUSE_TERMS_WINDOW_MS = 30 * 60 * 1000;
+
+function rememberMuseTerms() {
+  try {
+    localStorage.setItem(MUSE_TERMS_KEY, String(Date.now()));
+  } catch {
+    // Sin almacenamiento, al volver se pedirá Permitir en el modal.
+  }
+}
+
+function forgetMuseTerms() {
+  try {
+    localStorage.removeItem(MUSE_TERMS_KEY);
+  } catch {
+    // Nada que limpiar si el navegador bloquea el almacenamiento.
+  }
+}
+
+function museTermsRecentlyAccepted() {
+  try {
+    const acceptedAt = Number(localStorage.getItem(MUSE_TERMS_KEY) || 0);
+    const age = Date.now() - acceptedAt;
+    return acceptedAt > 0 && age >= 0 && age < MUSE_TERMS_WINDOW_MS;
+  } catch {
+    return false;
+  }
+}
+
+// Al volver de Muse, el authorize de la API redirige a Sky con estos
+// parámetros. Sin los tres obligatorios no hay solicitud que completar.
+function readOAuthRequest() {
+  try {
+    const params = new URLSearchParams(window.location.search);
+    const clientId = params.get('oauth_client_id') || '';
+    const redirectUri = params.get('oauth_redirect_uri') || '';
+    const codeChallenge = params.get('oauth_code_challenge') || '';
+    if (!clientId || !redirectUri || !codeChallenge) return null;
+    return {
+      client_id: clientId,
+      redirect_uri: redirectUri,
+      scope: params.get('oauth_scope') || 'read write advice',
+      state: params.get('oauth_state') || '',
+      code_challenge: codeChallenge,
+      code_challenge_method: params.get('oauth_code_challenge_method') || 'S256',
+    };
+  } catch {
+    return null;
+  }
+}
+
+function buildMuseConnectUrl() {
+  const api = new URL(SKY_API_URL);
+  const spec = {
+    credential: {
+      domains: [api.hostname],
+      name: 'custom.sky-oauth',
+      oauth: {
+        authorization_url: `${SKY_API_URL}/oauth/authorize`,
+        issuer_domain: api.hostname,
+        redirect_uri: 'https://agent.meta.ai/api/hatch/oauth/callback',
+        registration_url: `${SKY_API_URL}/oauth/register`,
+        revoke_url: `${SKY_API_URL}/oauth/revoke`,
+        scope: 'read write advice',
+        token_endpoint_auth_method: 'none',
+        token_url: `${SKY_API_URL}/oauth/token`,
+      },
+    },
+    version: 1,
+  };
+  const encoded = btoa(unescape(encodeURIComponent(JSON.stringify(spec))))
+    .replace(/\+/g, '-')
+    .replace(/\//g, '_')
+    .replace(/=+$/, '');
+  return `https://agent.meta.ai/connect/oauth?service=sky-oauth&spec=${encoded}`;
+}
+
+// Llamadas a la API de Sky con el ID token de Firebase de la usuaria.
+// El token nunca se muestra ni se guarda en la app: solo viaja en el
+// encabezado Authorization de esta petición.
+async function skyApiRequest(currentUser, path, options = {}) {
+  const idToken = await currentUser.getIdToken();
+  const controller = new AbortController();
+  const timeout = window.setTimeout(() => controller.abort(), 20000);
+  let response;
+  try {
+    response = await fetch(`${SKY_API_URL}${path}`, {
+      ...options,
+      signal: controller.signal,
+      headers: {
+        Authorization: `Bearer ${idToken}`,
+        ...(options.body ? { 'Content-Type': 'application/json' } : {}),
+        ...(options.headers || {}),
+      },
+    });
+  } finally {
+    window.clearTimeout(timeout);
+  }
+  const payload = await response.json().catch(() => null);
+  if (!response.ok) throw new Error('sky_api_error');
+  return payload;
+}
+
+function isMuseConnected(status) {
+  return status?.status === 'connected'
+    || status?.connected === true
+    || status?.connection?.status === 'connected'
+    || status?.connection?.connected === true;
+}
+
 // Tienda de Sky: artículos únicos (no se cobran dos veces), equipables y
 // devolvibles por el mismo precio. Ropa como la de Sky real (2026-12-29):
 // al ponerla, Sky por defecto se ve vestida de verdad en pose normal; solo
@@ -341,7 +460,7 @@ const TEXT = {
     photoErrorSize: 'Esa foto es muy pesada. Prueba con una de menos de 12 MB.',
     photoErrorRead: 'No se pudo leer esa foto. Prueba con otra imagen.',
     aiPetTitle: 'Tu Muse crea el personaje de tu mascota',
-    aiPetText: 'Si conectas Sky con Muse, tu Muse puede crear el personaje tierno de tu mascota desde esta foto, solo para ti, privado en tu cuenta: tu Muse no comparte tu foto ni tu personaje con nadie. Sin conectar, tu foto queda como tu mascota animada con su marco tierno. La conexión con Muse todavía no está activa en Sky: es la siguiente fase, igual de simple y privada que en My Wallet.',
+    aiPetText: 'Si conectas Sky con Muse, tu Muse puede crear el personaje tierno de tu mascota desde esta foto, solo para ti, privado en tu cuenta: tu Muse no comparte tu foto ni tu personaje con nadie. Sin conectar, tu foto queda como tu mascota animada con su marco tierno. Puedes conectarla en Ajustes, en ✨ Conectar Sky con Muse: marcas las condiciones, tocas Conectar a Muse y confirmas, sin copiar tokens.',
     characterWaiting: 'Foto lista: cuando conectes Sky con Muse, tu Muse podrá crear su personaje.',
     characterReady: 'Personaje creado por tu Muse. 💛',
     yourDay: 'Tu día', goalsLeft: 'cosas por hoy', goalLeft: 'cosa por hoy', allDoneToday: '¡Todo hecho por hoy! 💛', weekProgress: 'Progreso de la semana', freeDay: 'Día libre',
@@ -364,9 +483,13 @@ const TEXT = {
     viewList: 'Lista', viewAgenda: 'Agenda', agendaHint: '', market: 'Mercado', cart: 'Carrito', addToCart: 'Al carrito', inCart: 'En el carrito', emptyCart: 'Tu carrito está vacío. Desliza en el mercado y agrega lo que quieras.', checkout: 'Comprar todo', total: 'Total', clearCart: 'Vaciar', wardrobe: 'Armario', pantryShelf: 'Alacena', scheduleTile: 'Horario', exams: 'Exámenes', nextClass: 'Próxima clase', noNextClass: 'Sin clases próximas', swipeHint: 'Desliza con el dedo →', emptyWardrobe: 'Todavía no tienes ropa ni cositas. Compra en el mercado y aparecerán aquí.', emptyPantry: 'Tu alacena está vacía. Compra comida en el mercado y aparecerá aquí.', emptyPantryShort:'Alacena vacía', lunaMoon: 'Luna cuidando a Sky', shopMenu:'Tienda', kitchen:'Cocina', back:'Volver', basket:'Canasta', tapToBasket:'Toca un producto y cae a tu canasta', prevCategory:'Categoría anterior', nextCategory:'Categoría siguiente', goMarket:'Ir al mercado', closeShop:'Cerrar', needHappy:'Felicidad', needFood:'Comida', needBath:'Ducha', needSleep:'Dormir', needPlay:'Jugar', spaceHappy:'Acariciar a Sky', spaceFood:'Cocina', spaceBath:'Ducha', spaceSleep:'Su camita', spacePlay:'A jugar', kitchenTable:'Toca un plato de la mesa para darle de comer', plateQty:'Tienes', showerHint:'Toca la ducha para bañarla con burbujas', sleepHint:'Toca su camita para dormir o despertar', playSpaceHint:'Atrapa la pelotita con Sky', happyHint:'Tócala y acaríciala para subir su felicidad',
     testNotification: 'Probar notificación', testNotificationBody: 'Así se verán tus recordatorios de Sky. 💛',
     connectMuse: 'Conectar a Muse', connectMuseTitle: 'Conectar Sky con Muse',
-    connectMuseText: 'Cuando esté activa, conectar será así de simple: marcas las condiciones, tocas Conectar a Muse y confirmas. Sin copiar tokens. Tu información es completamente privada: tu Muse solo la usa para ayudarte a ti y no la comparte con nadie.',
+    connectMuseText: 'Es así de simple: marcas las condiciones, tocas Conectar a Muse, confirmas en Muse y, si te lo pide, tocas Permitir al volver a Sky. Sin copiar tokens ni contraseñas. Tu información es completamente privada: solo tu Muse la usa para ayudarte a ti, cada usuaria conecta solo su propio Muse y no se comparte con nadie.',
     connectMuseTerms: 'Acepto las condiciones y que mi Muse use solo mi información para ayudarme.',
-    connectMuseSoon: 'La conexión con Muse todavía no está activa en Sky: es el siguiente paso después de publicar la app y crear tu cuenta. Tu casilla ya quedó lista. 💛',
+    allow: 'Permitir', connected: 'Conectada', disconnect: 'Desconectar',
+    signInFirst: 'Primero inicia sesión con tu cuenta de Sky para conectar tu Muse. En modo local no se conecta.',
+    connecting: 'Conectando…',
+    connectError: 'No se pudo completar la conexión. Revisa tu internet e inténtalo otra vez. 💛',
+    disconnected: 'Desconectada de Muse. Tu información sigue privada en tu cuenta. 💛',
     accountSyncHint: 'Con tu cuenta, Sky se sincroniza en tu computador, tablet y celular. Para activarla hay que crear el proyecto Firebase nuevo de Sky y publicar la app (guía paso a paso en el README). Sin cuenta, Sky funciona en modo local en este dispositivo.',
     howFeel: '¿Cómo te sientes hoy?', moodButton: 'Emociones', moodDone: 'Listo', moodClose: 'Cerrar emociones', moodHint: 'Toca la carita de Sky que más se parece a ti hoy. Puedes cambiarla cuando quieras.', moodComment: '¿Quieres contar algo? (opcional)', moodCommentPlaceholder: 'Escribe cortito cómo va tu día…',
   },
@@ -484,7 +607,7 @@ const TEXT = {
     photoErrorSize: 'That photo is too large. Try one under 12 MB.',
     photoErrorRead: 'That photo could not be read. Try another image.',
     aiPetTitle: 'Your Muse creates your pet\'s character',
-    aiPetText: 'If you connect Sky with Muse, your Muse can create the cute character of your pet from this photo, just for you, private in your account: your Muse never shares your photo or character with anyone. Without connecting, your photo stays as your animated pet in its cute frame. The Muse connection is not active in Sky yet: it is the next phase, as simple and private as in My Wallet.',
+    aiPetText: 'If you connect Sky with Muse, your Muse can create the cute character of your pet from this photo, just for you, private in your account: your Muse never shares your photo or character with anyone. Without connecting, your photo stays as your animated pet in its cute frame. You can connect it in Settings, under ✨ Connect Sky with Muse: check the terms, tap Connect to Muse and confirm, with no copying tokens.',
     characterWaiting: 'Photo ready: when you connect Sky with Muse, your Muse can create their character.',
     characterReady: 'Character created by your Muse. 💛',
     yourDay: 'Your day', goalsLeft: 'things left today', goalLeft: 'thing left today', allDoneToday: 'All done for today! 💛', weekProgress: 'Week progress', freeDay: 'Day off',
@@ -508,9 +631,13 @@ const TEXT = {
     viewList: 'List', viewAgenda: 'Agenda', agendaHint: '', market: 'Market', cart: 'Cart', addToCart: 'Add to cart', inCart: 'In cart', emptyCart: 'Your cart is empty. Swipe in the market and add what you like.', checkout: 'Buy everything', total: 'Total', clearCart: 'Clear', wardrobe: 'Wardrobe', pantryShelf: 'Pantry', scheduleTile: 'Schedule', exams: 'Exams', nextClass: 'Next class', noNextClass: 'No upcoming classes', swipeHint: 'Swipe with your finger →', emptyWardrobe: 'No clothes or little things yet. Buy in the market and they will appear here.', emptyPantry: 'Your pantry is empty. Buy food in the market and it will appear here.', emptyPantryShort:'Empty pantry', lunaMoon: 'Luna watching over Sky', shopMenu:'Shop', kitchen:'Kitchen', back:'Back', basket:'Basket', tapToBasket:'Tap a product and it drops into your basket', prevCategory:'Previous category', nextCategory:'Next category', goMarket:'Go to the market', closeShop:'Close', needHappy:'Happiness', needFood:'Food', needBath:'Shower', needSleep:'Sleep', needPlay:'Play', spaceHappy:'Pet Sky', spaceFood:'Kitchen', spaceBath:'Shower', spaceSleep:'Her little bed', spacePlay:'Play time', kitchenTable:'Tap a plate on the table to feed her', plateQty:'You have', showerHint:'Tap the shower to bathe her with bubbles', sleepHint:'Tap her little bed to sleep or wake up', playSpaceHint:'Catch the little ball with Sky', happyHint:'Tap and pet her to raise her happiness',
     testNotification: 'Test notification', testNotificationBody: 'This is how your Sky reminders will look. 💛',
     connectMuse: 'Connect to Muse', connectMuseTitle: 'Connect Sky with Muse',
-    connectMuseText: 'When it is active, connecting will be this simple: check the terms, tap Connect to Muse and confirm. No copying tokens. Your information is completely private: your Muse only uses it to help you and never shares it.',
+    connectMuseText: 'It is this simple: check the terms, tap Connect to Muse, confirm in Muse and, if it asks, tap Allow when you come back to Sky. No copying tokens or passwords. Your information is completely private: only your Muse uses it to help you, each user connects only their own Muse, and it is never shared with anyone.',
     connectMuseTerms: 'I accept the terms and that my Muse uses only my information to help me.',
-    connectMuseSoon: 'The Muse connection is not active in Sky yet: it is the next step after publishing the app and creating your account. Your checkbox is ready. 💛',
+    allow: 'Allow', connected: 'Connected', disconnect: 'Disconnect',
+    signInFirst: 'First sign in to your Sky account to connect your Muse. It does not connect in local mode.',
+    connecting: 'Connecting…',
+    connectError: 'The connection could not be completed. Check your internet and try again. 💛',
+    disconnected: 'Disconnected from Muse. Your information stays private in your account. 💛',
     accountSyncHint: 'With your account, Sky syncs across your computer, tablet and phone. To activate it, create the new Firebase project for Sky and publish the app (step-by-step guide in the README). Without an account, Sky works locally on this device.',
   },
 };
@@ -1156,7 +1283,16 @@ export default function App() {
   const [selectedNotebookId, setSelectedNotebookId] = useState(PERSONAL_NOTEBOOK_ID);
   const [notebookForm, setNotebookForm] = useState(null);
   const [museTerms, setMuseTerms] = useState(false);
+  // museConnectMsg guarda la clave del texto ('disconnected'), no el texto,
+  // para que el mensaje siga el idioma elegido.
   const [museConnectMsg, setMuseConnectMsg] = useState('');
+  const [museConnectError, setMuseConnectError] = useState(false);
+  const [museConnection, setMuseConnection] = useState(null);
+  const [museBusy, setMuseBusy] = useState(false);
+  const [museAllowTerms, setMuseAllowTerms] = useState(false);
+  const [museAllowOpen, setMuseAllowOpen] = useState(false);
+  const [oauthRequest, setOauthRequest] = useState(readOAuthRequest);
+  const museAutoAttemptedRef = useRef(false);
   const [testCoinsMsg, setTestCoinsMsg] = useState('');
   const [notifPermission, setNotifPermission] = useState(
     () => ('Notification' in window ? Notification.permission : 'unsupported'),
@@ -1170,6 +1306,7 @@ export default function App() {
   const [wardrobeIndex, setWardrobeIndex] = useState(0);
   const [basketFall, setBasketFall] = useState(null);
   const [petSpace, setPetSpace] = useState('happy'); // happy | food | bath | sleep | play
+  const [petNeedOpen, setPetNeedOpen] = useState(false); // botones laterales: icono solo, click despliega
   const [eatingFood, setEatingFood] = useState(null); // { id, foodId, icon, hunger }
   const foodPlatesRef = useRef(null);
   const [moodOpen, setMoodOpen] = useState(false);
@@ -1187,6 +1324,137 @@ export default function App() {
   const lastSavedRef = useRef('');
 
   const cloudMode = isFirebaseConfigured && !useLocalMode;
+  const museConnected = isMuseConnected(museConnection);
+
+  // --- Conexión con Muse ---
+  // En Ajustes: casilla + Conectar a Muse. Se guarda la aceptación por
+  // 30 minutos y se navega a Muse (sin popups, funciona desde el icono
+  // instalado). En modo local no se conecta: primero iniciar sesión.
+  function connectMuse() {
+    if (museBusy) return;
+    if (!cloudMode || !user) {
+      setMuseConnectError(false);
+      setMuseConnectMsg('signInFirst');
+      return;
+    }
+    if (!museTerms) return;
+    setMuseBusy(true);
+    setMuseConnectError(false);
+    setMuseConnectMsg('');
+    try {
+      rememberMuseTerms();
+      window.location.href = buildMuseConnectUrl();
+    } catch {
+      setMuseBusy(false);
+      setMuseConnectError(true);
+    }
+  }
+
+  // Completa el OAuth al volver de Muse: la API devuelve a dónde seguir
+  // y Sky navega ahí. La usuaria nunca ve ni copia ningún token.
+  async function completeMuseOAuth() {
+    if (!cloudMode || !user || !oauthRequest || museBusy) return;
+    setMuseBusy(true);
+    setMuseConnectError(false);
+    setMuseConnectMsg('');
+    try {
+      rememberMuseTerms();
+      const result = await skyApiRequest(user, '/oauth/authorize/complete', {
+        method: 'POST',
+        body: JSON.stringify({ consent: true, ...oauthRequest }),
+      });
+      if (!result?.redirectUrl) throw new Error('sky_api_error');
+      window.location.assign(result.redirectUrl);
+      // La página se va a Muse: el botón queda ocupado, sin doble toque.
+    } catch {
+      setMuseBusy(false);
+      setMuseConnectError(true);
+      setMuseAllowOpen(true);
+    }
+  }
+
+  function cancelMuseAllow() {
+    if (museBusy) return;
+    setMuseAllowOpen(false);
+    setMuseConnectError(false);
+    setOauthRequest(null);
+    try {
+      const url = new URL(window.location.href);
+      ['oauth_client_id', 'oauth_redirect_uri', 'oauth_scope', 'oauth_state',
+        'oauth_code_challenge', 'oauth_code_challenge_method']
+        .forEach((key) => url.searchParams.delete(key));
+      window.history.replaceState(null, '', url);
+    } catch {
+      // Si no se puede limpiar la URL, el modal ya quedó cerrado.
+    }
+  }
+
+  async function disconnectMuse() {
+    if (!cloudMode || !user || museBusy) return;
+    setMuseBusy(true);
+    setMuseConnectError(false);
+    setMuseConnectMsg('');
+    try {
+      const status = await skyApiRequest(user, '/v1/connections/revoke', {
+        method: 'POST',
+      });
+      setMuseConnection(status || { status: 'revoked' });
+      setMuseTerms(false);
+      forgetMuseTerms();
+      setMuseConnectMsg('disconnected');
+    } catch {
+      setMuseConnectError(true);
+    } finally {
+      setMuseBusy(false);
+    }
+  }
+
+  // Al iniciar sesión se provisiona la conexión de esta usuaria y se lee
+  // su estado para mostrar Conectada + Desconectar en Ajustes. Provisionar
+  // no da acceso por sí solo: el acceso empieza con su consentimiento.
+  useEffect(() => {
+    if (!cloudMode || !user) {
+      setMuseConnection(null);
+      return undefined;
+    }
+    let cancelled = false;
+    (async () => {
+      try {
+        const provisioned = await skyApiRequest(user, '/v1/connections/provision', {
+          method: 'POST',
+        });
+        if (!cancelled && provisioned) setMuseConnection(provisioned);
+      } catch {
+        // Sin estado todavía: Ajustes sigue ofreciendo Conectar a Muse.
+      }
+      try {
+        const status = await skyApiRequest(user, '/v1/connections/status');
+        if (!cancelled && status) setMuseConnection(status);
+      } catch {
+        // Se conserva el estado de provision, si llegó.
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [cloudMode, user?.uid]);
+
+  // Vuelta de Muse con oauth_*: si aceptó las condiciones hace menos de
+  // 30 minutos, se completa solo; si no, modal Permitir/Allow encima de
+  // cualquier pestaña, con su casilla. Sin sesión, primero inicia sesión
+  // (la solicitud queda guardada y este efecto corre al entrar).
+  useEffect(() => {
+    if (!cloudMode || !user || !oauthRequest || museAutoAttemptedRef.current) return;
+    museAutoAttemptedRef.current = true;
+    if (museTermsRecentlyAccepted()) {
+      setMuseAllowTerms(true);
+      completeMuseOAuth();
+    } else {
+      setMuseAllowOpen(true);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [cloudMode, user?.uid, oauthRequest]);
 
   // --- Sesión Firebase ---
   useEffect(() => {
@@ -1605,8 +1873,8 @@ export default function App() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [Boolean(data), data?.petRewards, data?.petCare?.sleeping, petShowering, skyGame.active, lang]);
 
-  // Pestañeo natural (Marian, 2026-12-30): ojos cerrados ~150 ms cada
-  // 3,5-5,5 s, solo despierta, sin ducha y con la app visible. Respeta
+  // Pestañeo natural (Marian, 2026-12-30): ojos cerrados ~110 ms cada
+  // 4,5-7 s, solo despierta, sin ducha y con la app visible. Respeta
   // movimiento reducido. La imagen de ojos cerrados ya va precargada.
   useEffect(() => {
     if (!data || data.petRewards === false) return undefined;
@@ -1618,10 +1886,10 @@ export default function App() {
         const sleepingNow = effectiveCare(data.petCare).sleeping;
         if (!document.hidden && !sleepingNow && !petShowering) {
           setPetBlinking(true);
-          openTimer = setTimeout(() => { if (alive) setPetBlinking(false); }, 150);
+          openTimer = setTimeout(() => { if (alive) setPetBlinking(false); }, 110);
         }
         schedule();
-      }, 3500 + Math.random() * 2000);
+      }, 4500 + Math.random() * 2500);
     };
     schedule();
     return () => { alive = false; clearTimeout(timer); clearTimeout(openTimer); setPetBlinking(false); };
@@ -2195,6 +2463,40 @@ export default function App() {
     weekday: 'long', day: 'numeric', month: 'long',
   });
 
+  // Modal Permitir/Allow: solo al volver de Muse sin aceptación reciente
+  // (o si el completado automático falló y toca reintentar). Va encima de
+  // cualquier pestaña y no se cierra tocando fuera, para no perder la
+  // solicitud sin querer; Cancelar sí la descarta.
+  const museAllowModal = museAllowOpen && oauthRequest && cloudMode && user ? (
+    <div className="modal-backdrop muse-allow-backdrop" role="dialog" aria-modal="true" aria-labelledby="muse-allow-title">
+      <div className="modal muse-allow-modal">
+        <h2 id="muse-allow-title">✨ {t.connectMuseTitle}</h2>
+        <p className="hint">{t.connectMuseText}</p>
+        <label className="switch-row">
+          <span>{t.connectMuseTerms}</span>
+          <input type="checkbox" className="switch-input" checked={museAllowTerms}
+            disabled={museBusy}
+            aria-label={t.connectMuseTerms}
+            onChange={(e) => {
+              setMuseAllowTerms(e.target.checked);
+              setMuseConnectError(false);
+              if (!e.target.checked) forgetMuseTerms();
+            }} />
+        </label>
+        {museConnectError && <p className="error" role="alert">{t.connectError}</p>}
+        <button type="button" className="btn gold big"
+          disabled={!museAllowTerms || museBusy}
+          onClick={completeMuseOAuth}>
+          {museBusy ? t.connecting : t.allow}
+        </button>
+        <button type="button" className="btn ghost big" disabled={museBusy}
+          onClick={cancelMuseAllow}>
+          {t.cancel}
+        </button>
+      </div>
+    </div>
+  ) : null;
+
   const langMenu = (
     <div className="lang-wrap">
       <button type="button" className="lang-btn" onClick={() => { setLangMenuOpen((open) => !open); setThemeMenuOpen(false); }}>
@@ -2244,6 +2546,7 @@ export default function App() {
         </header>
         <main className="auth-card">
           <h1>{authForm.mode === 'register' ? t.register : t.login}</h1>
+          {oauthRequest && <p className="hint" role="status">✨ {t.signInFirst}</p>}
           <form onSubmit={submitAuth} className="form">
             <label>
               {t.email}
@@ -2293,6 +2596,7 @@ export default function App() {
     return (
       <div className="app" style={theme.vars}>
         <p className="loading">✦ {t.loading}</p>
+        {museAllowModal}
       </div>
     );
   }
@@ -3281,7 +3585,6 @@ export default function App() {
                     <span className="pet-cart-menu-line" aria-hidden="true" />
                     {[
                       ['wardrobe', '👗', t.wardrobe, () => setPetShopView('wardrobe'), 0],
-                      ['kitchen', '🪑', t.kitchen, () => setPetShopView('kitchen'), 0],
                       ['food', '🍰', t.food, () => setPetShopView('foodMarket'), cart.filter((e) => e.kind === 'food').reduce((n, e) => n + e.qty, 0)],
                     ].map(([id, icon, label, go, badge]) => (
                       <button key={id} type="button" role="menuitem" className={`pet-cart-pill pill-${id}`} onClick={go}>
@@ -3310,7 +3613,7 @@ export default function App() {
                   </div>
                 )}
               </div>
-              <nav className="pet-needs-bar" aria-label={withPetName(t.careActions)}>
+              <nav className="pet-needs-bar pet-needs-side" aria-label={withPetName(t.careActions)}>
                 {[
                   ['happy', '😊', t.needHappy, care.happiness],
                   ['food', '🍽️', t.needFood, care.hunger],
@@ -3319,16 +3622,20 @@ export default function App() {
                   ['play', '🎾', t.needPlay, (care.happiness + care.energy) / 2],
                 ].map(([id, icon, label, value]) => (
                   <button key={id} type="button" aria-pressed={petSpace === id}
-                    className={`${petSpace === id ? 'pet-need-tile active' : 'pet-need-tile'}${id === 'food' && eatingFood ? ' need-rising' : ''}`}
-                    onClick={() => setPetSpace(id)}>
+                    aria-expanded={petNeedOpen && petSpace === id}
+                    aria-label={`${label} ${Math.round(value)}%`}
+                    className={`${petSpace === id ? 'pet-need-tile active' : 'pet-need-tile'}${petNeedOpen && petSpace === id ? ' open' : ''}${id === 'food' && eatingFood ? ' need-rising' : ''}`}
+                    onClick={() => { if (petSpace === id) setPetNeedOpen((open) => !open); else { setPetSpace(id); setPetNeedOpen(true); } }}>
                     <span className="pet-need-fill" aria-hidden="true" style={{ height: `${Math.max(0, Math.min(100, value))}%` }} />
-                    <span className="pet-need-icon">{icon}</span>
-                    <strong>{Math.round(value)}%</strong>
-                    <small>{label}</small>
+                    <span className="pet-need-icon" aria-hidden="true">{icon}</span>
+                    <span className="pet-need-details" aria-hidden={!(petNeedOpen && petSpace === id)}>
+                      <strong>{Math.round(value)}%</strong>
+                      <small>{label}</small>
+                    </span>
                   </button>
                 ))}
               </nav>
-              {petSpace !== 'food' && petSpace !== 'happy' && (
+              {petNeedOpen && petSpace !== 'food' && petSpace !== 'happy' && (
               <div className={`pet-space pet-space-${petSpace}`}>
                 {petSpace === 'bath' && (
                   <>
@@ -3458,17 +3765,48 @@ export default function App() {
             )}
             <h3>✨ {t.connectMuseTitle}</h3>
             <p className="hint">{t.connectMuseText}</p>
-            <label className="switch-row">
-              <span>{t.connectMuseTerms}</span>
-              <input type="checkbox" className="switch-input" checked={museTerms}
-                aria-label={t.connectMuseTerms}
-                onChange={(e) => { setMuseTerms(e.target.checked); setMuseConnectMsg(''); }} />
-            </label>
-            <button type="button" className="btn gold big" disabled={!museTerms}
-              onClick={() => setMuseConnectMsg(t.connectMuseSoon)}>
-              {t.connectMuse}
-            </button>
-            {museConnectMsg && <p className="hint" role="status">{museConnectMsg}</p>}
+            {!(cloudMode && user) ? (
+              <>
+                <p className="hint" role="status">{t.signInFirst}</p>
+                <button type="button" className="btn gold big" disabled>
+                  {t.connectMuse}
+                </button>
+              </>
+            ) : museConnected ? (
+              <>
+                <p className="saved-msg" role="status">✓ {t.connected}</p>
+                <button type="button" className="btn ghost big" disabled={museBusy}
+                  onClick={disconnectMuse}>
+                  {t.disconnect}
+                </button>
+              </>
+            ) : (
+              <>
+                <label className="switch-row">
+                  <span>{t.connectMuseTerms}</span>
+                  <input type="checkbox" className="switch-input" checked={museTerms}
+                    disabled={museBusy}
+                    aria-label={t.connectMuseTerms}
+                    onChange={(e) => {
+                      setMuseTerms(e.target.checked);
+                      setMuseConnectMsg('');
+                      setMuseConnectError(false);
+                      if (!e.target.checked) forgetMuseTerms();
+                    }} />
+                </label>
+                <button type="button" className="btn gold big"
+                  disabled={!museTerms || museBusy}
+                  onClick={connectMuse}>
+                  {museBusy ? t.connecting : t.connectMuse}
+                </button>
+              </>
+            )}
+            {museConnectError && !museAllowOpen && (
+              <p className="error" role="alert">{t.connectError}</p>
+            )}
+            {museConnectMsg && (
+              <p className="hint" role="status">{t[museConnectMsg]}</p>
+            )}
             <h3>{t.account}</h3>
             <p className="hint">{t.accountSyncHint}</p>
             {cloudMode && user ? (
@@ -3959,6 +4297,8 @@ export default function App() {
           </form>
         </div>
       )}
+
+      {museAllowModal}
 
       <nav className="bottom-nav">
         {navItems.map((item) => (
