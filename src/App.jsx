@@ -11,7 +11,6 @@ import skyCharacterImage from './assets/sky-character.webp'; // Sky 3D realista 
 import skyBabyImage from './assets/sky-baby.webp'; // Sky bebé primera pantalla Mascota, como Angela (2026-12-30)
 import skyBandanaImage from './assets/sky-bandana.webp';
 import skyHappyImage from './assets/sky-happy.webp';
-import skyEatingImage from './assets/sky-eating.webp';
 import skySleepingImage from './assets/sky-sleeping.webp';
 import skyShowerImage from './assets/sky-shower.webp';
 import skyPinkJacketImage from './assets/sky-pink-jacket.webp';
@@ -39,7 +38,6 @@ import moodAngryImage from './assets/sky-mood-angry.webp';
 // Sin parpadeo: Marian lo quitó el 2026-12-29 ("no quiero parpadeo").
 const SKY_POSES = {
   happy: skyHappyImage,
-  eating: skyEatingImage,
   sleeping: skySleepingImage,
 };
 
@@ -158,16 +156,6 @@ const FOOD_ITEMS = [
   { id: 'pumpkinSoup', icon: '🍲', price: 14, hunger: 38, happiness: 14, name: { es: 'Sopita de calabaza', en: 'Pumpkin soup' } },
 ];
 
-// Tiendas del pueblito de comida (capturas Marian): categorías sobre las
-// comidas existentes, sin cambiar datos ni precios.
-const FOOD_CATEGORIES = [
-  { id: 'meals', icon: '🍕', name: { es: 'Platos ricos', en: 'Tasty meals' }, items: ['chicken', 'salmon', 'pumpkinSoup', 'cheese'] },
-  { id: 'drinks', icon: '🧪', name: { es: 'Bebidas', en: 'Drinks' }, items: ['yogurt', 'strawberry', 'banana'] },
-  { id: 'healthy', icon: '🌿', name: { es: 'Saludable', en: 'Healthy' }, items: ['carrot', 'apple', 'strawberry', 'banana'] },
-  { id: 'sweets', icon: '🍦', name: { es: 'Dulces', en: 'Sweets' }, items: ['dogIceCream', 'cupcake', 'boneCookie'] },
-  { id: 'fruits', icon: '🍎', name: { es: 'Frutas y verduras', en: 'Fruits & veggies' }, items: ['apple', 'strawberry', 'banana', 'carrot'] },
-  { id: 'baby', icon: '🍼', name: { es: 'Para bebé', en: 'Baby food' }, items: ['kibble', 'yogurt', 'banana', 'pumpkinSoup'] },
-];
 
 const THEMES = [
   { id: 'gold', name: { es: 'Oscuro dorado', en: 'Dark gold' }, vars: { '--bg': '#070605', '--card': '#14110b', '--card-2': '#1b1710', '--accent': '#d4af37', '--accent-light': '#f3d27a', '--on-accent': '#1a1405', '--text': '#f5f1e6', '--muted': '#b3aa9c', '--border': 'rgba(212,175,55,.38)', '--input-bg': '#100d08', '--canvas-bg': '#12100b', '--nav-bg': 'rgba(10,8,5,.97)', '--chip-bg': '#241d11', '--glow': '#3a2c10', '--danger': '#f08a80' } },
@@ -348,7 +336,7 @@ const TEXT = {
     pageText: 'Escribir con teclado', pageTextPlaceholder: 'Escribe aquí tus apuntes…',
     notebookHint2: 'Un cuaderno por materia y tu cuaderno personal para tus ideas.',
     createPetShort: 'Sube su foto y tu Muse crea su personaje', food: 'Comida',
-    viewList: 'Lista', viewAgenda: 'Agenda', agendaHint: '', market: 'Mercado', cart: 'Carrito', addToCart: 'Al carrito', inCart: 'En el carrito', emptyCart: 'Tu carrito está vacío. Desliza en el mercado y agrega lo que quieras.', checkout: 'Comprar todo', total: 'Total', clearCart: 'Vaciar', wardrobe: 'Armario', pantryShelf: 'Alacena', scheduleTile: 'Horario', exams: 'Exámenes', nextClass: 'Próxima clase', noNextClass: 'Sin clases próximas', swipeHint: 'Desliza con el dedo →', emptyWardrobe: 'Todavía no tienes ropa ni cositas. Compra en el mercado y aparecerán aquí.', emptyPantry: 'Tu alacena está vacía. Compra comida en el mercado y aparecerá aquí.', emptyPantryShort:'Alacena vacía', lunaMoon: 'Luna cuidando a Sky', shopMenu:'Tienda', kitchen:'Cocina', back:'Volver', basket:'Canasta', tapToBasket:'Toca un producto y cae a tu canasta', prevCategory:'Categoría anterior', nextCategory:'Categoría siguiente', goMarket:'Ir al mercado', foodVillage:'Pueblito de comida', chooseShop:'Toca una tienda para entrar', closeShop:'Cerrar', needHappy:'Felicidad', needFood:'Comida', needBath:'Ducha', needSleep:'Dormir', needPlay:'Jugar', spaceHappy:'Acariciar a Sky', spaceFood:'Cocina', spaceBath:'Ducha', spaceSleep:'Su camita', spacePlay:'A jugar', kitchenTable:'Toca un plato de la mesa para darle de comer', plateQty:'Tienes', showerHint:'Toca la ducha para bañarla con burbujas', sleepHint:'Toca su camita para dormir o despertar', playSpaceHint:'Atrapa la pelotita con Sky', happyHint:'Tócala y acaríciala para subir su felicidad',
+    viewList: 'Lista', viewAgenda: 'Agenda', agendaHint: '', market: 'Mercado', cart: 'Carrito', addToCart: 'Al carrito', inCart: 'En el carrito', emptyCart: 'Tu carrito está vacío. Desliza en el mercado y agrega lo que quieras.', checkout: 'Comprar todo', total: 'Total', clearCart: 'Vaciar', wardrobe: 'Armario', pantryShelf: 'Alacena', scheduleTile: 'Horario', exams: 'Exámenes', nextClass: 'Próxima clase', noNextClass: 'Sin clases próximas', swipeHint: 'Desliza con el dedo →', emptyWardrobe: 'Todavía no tienes ropa ni cositas. Compra en el mercado y aparecerán aquí.', emptyPantry: 'Tu alacena está vacía. Compra comida en el mercado y aparecerá aquí.', emptyPantryShort:'Alacena vacía', lunaMoon: 'Luna cuidando a Sky', shopMenu:'Tienda', kitchen:'Cocina', back:'Volver', basket:'Canasta', tapToBasket:'Toca un producto y cae a tu canasta', prevCategory:'Categoría anterior', nextCategory:'Categoría siguiente', goMarket:'Ir al mercado', closeShop:'Cerrar', needHappy:'Felicidad', needFood:'Comida', needBath:'Ducha', needSleep:'Dormir', needPlay:'Jugar', spaceHappy:'Acariciar a Sky', spaceFood:'Cocina', spaceBath:'Ducha', spaceSleep:'Su camita', spacePlay:'A jugar', kitchenTable:'Toca un plato de la mesa para darle de comer', plateQty:'Tienes', showerHint:'Toca la ducha para bañarla con burbujas', sleepHint:'Toca su camita para dormir o despertar', playSpaceHint:'Atrapa la pelotita con Sky', happyHint:'Tócala y acaríciala para subir su felicidad',
     testNotification: 'Probar notificación', testNotificationBody: 'Así se verán tus recordatorios de Sky. 💛',
     connectMuse: 'Conectar a Muse', connectMuseTitle: 'Conectar Sky con Muse',
     connectMuseText: 'Cuando esté activa, conectar será así de simple: marcas las condiciones, tocas Conectar a Muse y confirmas. Sin copiar tokens. Tu información es completamente privada: tu Muse solo la usa para ayudarte a ti y no la comparte con nadie.',
@@ -492,7 +480,7 @@ const TEXT = {
     notebookHint2: 'One notebook per subject, plus your personal notebook for your ideas.',
     howFeel: 'How do you feel today?', moodButton: 'Feelings', moodDone: 'Done', moodClose: 'Close feelings', moodHint: "Tap the Sky face that feels most like you today. You can change it anytime.", moodComment: 'Want to share something? (optional)', moodCommentPlaceholder: 'Write a little about your day…', 
     createPetShort: 'Upload their photo and your Muse creates their character', food: 'Food',
-    viewList: 'List', viewAgenda: 'Agenda', agendaHint: '', market: 'Market', cart: 'Cart', addToCart: 'Add to cart', inCart: 'In cart', emptyCart: 'Your cart is empty. Swipe in the market and add what you like.', checkout: 'Buy everything', total: 'Total', clearCart: 'Clear', wardrobe: 'Wardrobe', pantryShelf: 'Pantry', scheduleTile: 'Schedule', exams: 'Exams', nextClass: 'Next class', noNextClass: 'No upcoming classes', swipeHint: 'Swipe with your finger →', emptyWardrobe: 'No clothes or little things yet. Buy in the market and they will appear here.', emptyPantry: 'Your pantry is empty. Buy food in the market and it will appear here.', emptyPantryShort:'Empty pantry', lunaMoon: 'Luna watching over Sky', shopMenu:'Shop', kitchen:'Kitchen', back:'Back', basket:'Basket', tapToBasket:'Tap a product and it drops into your basket', prevCategory:'Previous category', nextCategory:'Next category', goMarket:'Go to the market', foodVillage:'Food village', chooseShop:'Tap a shop to go in', closeShop:'Close', needHappy:'Happiness', needFood:'Food', needBath:'Shower', needSleep:'Sleep', needPlay:'Play', spaceHappy:'Pet Sky', spaceFood:'Kitchen', spaceBath:'Shower', spaceSleep:'Her little bed', spacePlay:'Play time', kitchenTable:'Tap a plate on the table to feed her', plateQty:'You have', showerHint:'Tap the shower to bathe her with bubbles', sleepHint:'Tap her little bed to sleep or wake up', playSpaceHint:'Catch the little ball with Sky', happyHint:'Tap and pet her to raise her happiness',
+    viewList: 'List', viewAgenda: 'Agenda', agendaHint: '', market: 'Market', cart: 'Cart', addToCart: 'Add to cart', inCart: 'In cart', emptyCart: 'Your cart is empty. Swipe in the market and add what you like.', checkout: 'Buy everything', total: 'Total', clearCart: 'Clear', wardrobe: 'Wardrobe', pantryShelf: 'Pantry', scheduleTile: 'Schedule', exams: 'Exams', nextClass: 'Next class', noNextClass: 'No upcoming classes', swipeHint: 'Swipe with your finger →', emptyWardrobe: 'No clothes or little things yet. Buy in the market and they will appear here.', emptyPantry: 'Your pantry is empty. Buy food in the market and it will appear here.', emptyPantryShort:'Empty pantry', lunaMoon: 'Luna watching over Sky', shopMenu:'Shop', kitchen:'Kitchen', back:'Back', basket:'Basket', tapToBasket:'Tap a product and it drops into your basket', prevCategory:'Previous category', nextCategory:'Next category', goMarket:'Go to the market', closeShop:'Close', needHappy:'Happiness', needFood:'Food', needBath:'Shower', needSleep:'Sleep', needPlay:'Play', spaceHappy:'Pet Sky', spaceFood:'Kitchen', spaceBath:'Shower', spaceSleep:'Her little bed', spacePlay:'Play time', kitchenTable:'Tap a plate on the table to feed her', plateQty:'You have', showerHint:'Tap the shower to bathe her with bubbles', sleepHint:'Tap her little bed to sleep or wake up', playSpaceHint:'Catch the little ball with Sky', happyHint:'Tap and pet her to raise her happiness',
     testNotification: 'Test notification', testNotificationBody: 'This is how your Sky reminders will look. 💛',
     connectMuse: 'Connect to Muse', connectMuseTitle: 'Connect Sky with Muse',
     connectMuseText: 'When it is active, connecting will be this simple: check the terms, tap Connect to Muse and confirm. No copying tokens. Your information is completely private: your Muse only uses it to help you and never shares it.',
@@ -1151,9 +1139,8 @@ export default function App() {
   const [taskFilter, setTaskFilter] = useState('pending');
   const [studentPanel, setStudentPanel] = useState('subjects');
   const [cart, setCart] = useState([]);
-  const [petShopView, setPetShopView] = useState(null); // null | menu | market | foodVillage | foodMarket | wardrobe | kitchen
+  const [petShopView, setPetShopView] = useState(null); // null | menu | market | foodMarket | wardrobe | kitchen
   const [marketCategory, setMarketCategory] = useState('clothes');
-  const [foodCategory, setFoodCategory] = useState('fruits');
   const [wardrobeGroup, setWardrobeGroup] = useState('clothes');
   const [wardrobeIndex, setWardrobeIndex] = useState(0);
   const [basketFall, setBasketFall] = useState(null);
@@ -2287,11 +2274,17 @@ export default function App() {
   // espuma y su patito. La mascota personalizada usa su escena si su
   // Muse ya la creó; si no, su foto/personaje con marco de ducha.
   const showering = petShowering && !care.sleeping;
+  // Al comer NO se cambia a la pose vieja en recuadro: Sky bebé
+  // transparente (o con su ropa/pañoleta puesta) mastica con la
+  // animación is-eating y los bocados suben a su boca.
   const currentPetImage = showering
     ? (petProfile.useCustom ? (petProfile.scenes.shower || basePetImage) : skyShowerImage)
-    : petPose
-      ? (petProfile.useCustom ? (petProfile.poses[petPose] || basePetImage) : SKY_POSES[petPose])
-      : basePetImage;
+    : petPose === 'eating' && !petProfile.useCustom
+      ? (equippedClothing ? SKY_OUTFITS[equippedClothing]
+        : rewards.equipped.includes('bandana') ? skyBandanaImage : skyBabyImage)
+      : petPose
+        ? (petProfile.useCustom ? (petProfile.poses[petPose] || basePetImage) : SKY_POSES[petPose])
+        : basePetImage;
   const customShowerFrame = showering && petProfile.useCustom && !petProfile.scenes.shower;
   const isSkyCharacter = !petProfile.useCustom && [skyCharacterImage, skyBabyImage, skyBandanaImage, ...Object.values(SKY_OUTFITS)].includes(currentPetImage);
   const showerBubbles = showering ? (
@@ -2310,7 +2303,7 @@ export default function App() {
   const badgeVisible = (id) => {
     if (BED_IDS.includes(id)) return false;
     if (showering) return false;
-    if (petPose) return true;
+    if (petPose && petPose !== 'eating') return true;
     if (petProfile.useCustom) return !(id === equippedClothing && customOutfitImage);
     if (id === equippedClothing) return false;
     if (id === 'bandana' && !equippedClothing) return false;
@@ -2369,43 +2362,12 @@ export default function App() {
     </div>
   );
   const renderPetShop = () => {
-    if (petShopView === 'foodVillage') {
-      return (
-        <section className="card pet-shop-screen food-village-screen" aria-label={t.foodVillage}>
-          <div className="food-shop-topbar">
-            <span className="food-shop-coins">{rewards.balance} <i aria-hidden="true">🪙</i></span>
-            <button type="button" className="food-shop-close" aria-label={t.closeShop} onClick={() => setPetShopView(null)}>✕</button>
-          </div>
-          <div className="food-village-scene">
-            <span className="fv-moon" aria-hidden="true">🌙</span>
-            <span className="fv-stars" aria-hidden="true">✦ ✧ ✦</span>
-            <span className="fv-building fv-b1" aria-hidden="true"><i /></span>
-            <span className="fv-building fv-b2" aria-hidden="true"><i /></span>
-            <span className="fv-building fv-b3" aria-hidden="true"><i /></span>
-            <span className="fv-building fv-b4" aria-hidden="true"><i /></span>
-            <span className="fv-street" aria-hidden="true" />
-            <span className="fv-lamp fv-lamp-1" aria-hidden="true">🏮</span>
-            <span className="fv-lamp fv-lamp-2" aria-hidden="true">🏮</span>
-            {FOOD_CATEGORIES.map((cat, index) => (
-              <button key={cat.id} type="button" className={`fv-shop fv-pos-${index}`}
-                aria-label={cat.name[lang]}
-                onClick={() => { setFoodCategory(cat.id); setPetShopView('foodMarket'); }}>
-                <span className="fv-shop-icon" aria-hidden="true">{cat.icon}</span>
-                <small>{cat.name[lang]}</small>
-              </button>
-            ))}
-          </div>
-          <p className="fv-hint">🏘️ {t.foodVillage} · {t.chooseShop}</p>
-        </section>
-      );
-    }
     if (petShopView === 'foodMarket') {
-      const catIndex = Math.max(0, FOOD_CATEGORIES.findIndex((cat) => cat.id === foodCategory));
-      const category = FOOD_CATEGORIES[catIndex];
-      const moveFoodCategory = (dir) => setFoodCategory(FOOD_CATEGORIES[(catIndex + dir + FOOD_CATEGORIES.length) % FOOD_CATEGORIES.length].id);
-      const shelfFoods = category.items.map((id) => FOOD_ITEMS.find((food) => food.id === id)).filter(Boolean);
+      // Directo al mercado con TODAS las comidas en los estantes
+      // (Marian quitó la pantalla de edificios).
+      const shelfFoods = FOOD_ITEMS;
       return (
-        <section className="card pet-shop-screen food-market-screen" aria-label={`${t.market} · ${category.name[lang]}`}>
+        <section className="card pet-shop-screen food-market-screen" aria-label={`${t.market} · ${t.food}`}>
           <div className="food-market-awning" aria-hidden="true" />
           <div className="food-shop-topbar over-awning">
             <span className="food-shop-coins">{rewards.balance} <i aria-hidden="true">🪙</i></span>
@@ -2441,9 +2403,7 @@ export default function App() {
             <button type="button" className="btn gold" disabled={!cart.length || rewards.balance < cartTotal} onClick={checkoutCart}>{t.checkout}</button>
           </div>
           <div className="food-market-footer">
-            <button type="button" className="food-cat-arrow" aria-label={t.prevCategory} onClick={() => moveFoodCategory(-1)}>‹</button>
-            <strong>{category.icon} {category.name[lang].toUpperCase()}</strong>
-            <button type="button" className="food-cat-arrow" aria-label={t.nextCategory} onClick={() => moveFoodCategory(1)}>›</button>
+            <strong>🍰 {t.food.toUpperCase()}</strong>
           </div>
         </section>
       );
@@ -2569,7 +2529,7 @@ export default function App() {
         {pantryFoods.length === 0 ? (
           <>
             <p className="empty">{t.emptyPantry}</p>
-            <button type="button" className="btn gold big" onClick={() => setPetShopView('foodVillage')}>🛒 {t.goMarket}</button>
+            <button type="button" className="btn gold big" onClick={() => setPetShopView('foodMarket')}>🛒 {t.goMarket}</button>
           </>
         ) : (
           <div className="market-shelves">
@@ -3207,7 +3167,7 @@ export default function App() {
                 <button type="button" className="sky-photo-btn" onClick={petSky} aria-label={petName}>
                   {alivePet(
                     <img
-                      key={`${skyReaction.id}-${showering ? 'shower' : 'normal'}`} src={(!petProfile.useCustom && !showering && !petPose && !equippedClothing && !rewards.equipped.includes('bandana')) ? skyBabyImage : currentPetImage} alt={petName}
+                      key={`${skyReaction.id}-${showering ? 'shower' : 'normal'}`} src={(!petProfile.useCustom && !showering && (!petPose || petPose === 'eating') && !equippedClothing && !rewards.equipped.includes('bandana')) ? skyBabyImage : currentPetImage} alt={petName}
                       className={`sky-photo character-img ${isSkyCharacter ? 'is-character is-baby' : ''} ${petProfile.useCustom ? 'pet-custom-photo' : ''} ${eatingFood ? 'is-eating' : ''} ${petAnimClass}`}
                     />,
                     'pet-alive-stage',
@@ -3216,12 +3176,6 @@ export default function App() {
                 <span className="pet-scene-decor" aria-hidden="true"><i className="pet-arch" /><i className="pet-hills" /><i className="pet-railing" /><i className="pet-floor" /><i className="pet-rug" /><i className="pet-tree pet-tree-left">🌲</i><i className="pet-tree pet-tree-right">🌲</i></span>
                 {petSpace === 'food' && (
                   <>
-                    <span className="kitchen-scene-decor" aria-hidden="true">
-                      <i className="ks-window"><b>🌼</b></i>
-                      <i className="ks-cabinets" />
-                      <i className="ks-stove">🍳</i>
-                      <i className="ks-pot">🫖</i>
-                    </span>
                     <div className="ks-table">
                       <button type="button" className="ks-arrow ks-arrow-left" aria-label={t.prevCategory}
                         onClick={() => foodPlatesRef.current?.scrollBy({ left: -240, behavior: 'smooth' })}>‹</button>
@@ -3229,7 +3183,7 @@ export default function App() {
                         {(() => {
                           const foods = FOOD_ITEMS.filter((food) => rewards.pantry[food.id] > 0 || (eatingFood && eatingFood.foodId === food.id));
                           if (foods.length === 0) return (
-                            <button type="button" className="ks-empty" onClick={() => setPetShopView('foodVillage')} aria-label={t.emptyPantry}>
+                            <button type="button" className="ks-empty" onClick={() => setPetShopView('foodMarket')} aria-label={t.emptyPantry}>
                               <span className="ks-plate-dish ks-empty-dish"><span className="ks-plate-food">🍽️</span></span>
                               <small>{t.emptyPantryShort} · 🛒 {t.goMarket}</small>
                             </button>
@@ -3267,16 +3221,15 @@ export default function App() {
                   <span className="pet-hud-level" aria-label={`${t.streak}: ${streak}`}>{streak + 1}</span>
                   <button type="button" className="pet-hud-chat" aria-label={petName} onClick={() => { const phrases = t.petPhrases || []; const text = phrases[Math.floor(Math.random() * phrases.length)] || ''; if (text) setPetBubble({ id: Date.now(), text }); }}>💬</button>
                 </div>
-                {petSparkles}<button type="button" className={`pet-cart-fab${petShopView === 'menu' ? ' menu-open' : ''}`} aria-label={t.shopMenu} aria-expanded={petShopView === 'menu'} onClick={() => setPetShopView(petShopView === 'menu' ? null : 'menu')}>🛒{cart.length > 0 && <span className="pet-cart-badge">{cart.reduce((n, e) => n + e.qty, 0)}</span>}</button>
+                {petSparkles}<button type="button" className={`pet-cart-fab${petShopView === 'menu' ? ' menu-open' : ''}`} aria-label={t.shopMenu} aria-expanded={petShopView === 'menu'} onClick={() => setPetShopView(petSpace === 'food' ? 'foodMarket' : petShopView === 'menu' ? null : 'menu')}>🛒{cart.length > 0 && <span className="pet-cart-badge">{cart.reduce((n, e) => n + e.qty, 0)}</span>}</button>
                 {petShopView === 'menu' && (
                   <div className="pet-cart-menu" role="menu" aria-label={t.shopMenu}>
                     <button type="button" className="pet-cart-menu-backdrop" aria-label={t.back} onClick={() => setPetShopView(null)} />
                     <span className="pet-cart-menu-line" aria-hidden="true" />
                     {[
-                      ['shop', '💎', t.shopMenu, () => { setMarketCategory('clothes'); setPetShopView('market'); }, cart.filter((e) => e.kind !== 'food').reduce((n, e) => n + e.qty, 0)],
                       ['wardrobe', '👗', t.wardrobe, () => setPetShopView('wardrobe'), 0],
                       ['kitchen', '🪑', t.kitchen, () => setPetShopView('kitchen'), 0],
-                      ['food', '🍰', t.food, () => setPetShopView('foodVillage'), cart.filter((e) => e.kind === 'food').reduce((n, e) => n + e.qty, 0)],
+                      ['food', '🍰', t.food, () => setPetShopView('foodMarket'), cart.filter((e) => e.kind === 'food').reduce((n, e) => n + e.qty, 0)],
                     ].map(([id, icon, label, go, badge]) => (
                       <button key={id} type="button" role="menuitem" className={`pet-cart-pill pill-${id}`} onClick={go}>
                         <span className="pet-cart-pill-icon" aria-hidden="true">{icon}</span>
