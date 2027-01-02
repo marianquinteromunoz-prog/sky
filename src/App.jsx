@@ -2210,7 +2210,7 @@ export default function App() {
       flight = {
         fromX, fromY,
         dx: (scene.width - 34) / 2 - fromX,
-        dy: Math.max(90, scene.height * 0.64 - scene.width * 0.62) - fromY,
+        dy: scene.height * 0.385 - fromY,
       };
     }
     eatTimersRef.current.forEach((timer) => clearTimeout(timer));
@@ -3681,11 +3681,14 @@ export default function App() {
                       <img src={skyBabyToothbrushImage} alt={petName}
                         className={`sky-photo character-img is-character is-baby toothbrush-pose ${petAnimClass}`} />
                     ) : eatingFood && !petProfile.useCustom ? (
-                      <span key={`eating-${eatingFood.id}`} className={`eating-stack${equippedClothing || rewards.equipped.includes('bandana') ? ' has-outfit' : ''}${equippedClothing === 'christmasSweater' ? ' no-head-overlay' : ''}`}>
+                      <span key={`eating-${eatingFood.id}`} className={`eating-stack${equippedClothing || rewards.equipped.includes('bandana') ? ' has-outfit' : ''}${equippedClothing ? ' outfit-aligned' : ''}${equippedClothing === 'christmasSweater' ? ' no-head-overlay' : ''}`}>
                         <img
                           src={(!showering && !equippedClothing && !rewards.equipped.includes('bandana')) ? skyBabyImage : currentPetImage} alt={petName}
                           className={`sky-photo character-img is-character is-baby eating-base ${petAnimClass}`}
                         />
+                        {petBlinking && SKY_BLINK.get(currentPetImage) && (
+                          <img src={SKY_BLINK.get(currentPetImage)} alt="" aria-hidden="true" className="sky-photo character-img is-character is-baby eating-blink" />
+                        )}
                         <img src={skyBabyEatingOpenImage} alt="" aria-hidden="true" className="sky-photo character-img is-character is-baby eating-pose eating-open" />
                         <img src={skyBabyEatingChewImage} alt="" aria-hidden="true" className="sky-photo character-img is-character is-baby eating-pose eating-chew" />
                       </span>

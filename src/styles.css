@@ -3487,3 +3487,82 @@ input::placeholder, textarea::placeholder { color: var(--muted); opacity: .85; }
   .is-food-scene .ks-plates{left:12%;right:12%;top:9%}
   .app-pet-fullscreen .is-food-scene .pet-cart-fab{bottom:calc(22% + 10px)}
 }
+
+/* Cocina viva y natural (Marian, video 2027-01-01): mesa a altura
+   natural (ya no pegada abajo), Sky del MISMO tamaño al comer que en
+   Felicidad/Baño, carita alineada sobre la ropa y movimiento continuo
+   sutil: balanceo suave, respiración apenas perceptible, gestitos y
+   pestañeo. Nada de respiración rara ni foto tiesa. */
+.app-pet-fullscreen .is-food-scene .pet-alive{padding-bottom:30%;padding-right:34px}
+.is-food-scene .character-img.is-baby,.is-food-scene .eating-stack{height:56%}
+.is-food-scene .eating-stack{flex:none}
+.app-pet-fullscreen .is-food-scene .ks-table{height:34%}
+.is-food-scene .ks-table-img{top:-16%;width:118%}
+.is-food-scene .ks-plates{top:11%}
+.app-pet-fullscreen .is-food-scene .pet-cart-fab{bottom:calc(34% + 10px)}
+/* Carita de comer alineada con la cabeza del outfit (las prendas van
+   en otro lienzo y la cara quedaba corrida/doble). */
+.is-food-scene .eating-stack.outfit-aligned .eating-pose{
+  clip-path:ellipse(40% 20% at 50% 37%);transform-origin:50% 37%}
+.is-food-scene .eating-stack.outfit-aligned .eating-open{animation:eating-open-aligned 3.6s ease-in-out forwards}
+.is-food-scene .eating-stack.outfit-aligned .eating-chew{animation:eating-chew-aligned 3.6s ease-in-out forwards}
+@keyframes eating-open-aligned{
+  0%,4%{opacity:0;transform:translate(-8.5%,3%) scale(.83)}
+  12%,21%{opacity:1;transform:translate(-8.5%,2%) scale(.83)}
+  27%,100%{opacity:0;transform:translate(-8.5%,2%) scale(.83)}}
+@keyframes eating-chew-aligned{
+  0%,23%{opacity:0;transform:translate(-8.5%,2%) scale(.83) rotate(0)}
+  32%{opacity:1;transform:translate(-8.5%,2.4%) scale(.838,.822) rotate(-.7deg)}
+  45%{opacity:1;transform:translate(-8.5%,2%) scale(.822,.838) rotate(.7deg)}
+  58%{opacity:1;transform:translate(-8.5%,2.4%) scale(.838,.822) rotate(-.7deg)}
+  71%{opacity:1;transform:translate(-8.5%,2%) scale(.826,.834) rotate(.5deg)}
+  84%{opacity:1;transform:translate(-8.5%,2%) scale(.83) rotate(0)}
+  94%,100%{opacity:0;transform:translate(-8.5%,2%) scale(.83) rotate(0)}}
+.is-food-scene .eating-blink{opacity:1;pointer-events:none}
+/* Movimiento continuo sutil en Mascota: balanceo de cabecita/cuerpo
+   (orejas y cola se mueven con ella), respiración natural apenas
+   visible y un gestito de vez en cuando. */
+.pet-character-scene .pet-alive{animation:pet-bob-natural 4.2s ease-in-out infinite}
+.pet-character-scene .pet-alive-sway{animation:pet-sway-natural 5.6s ease-in-out infinite;transform-origin:50% 88%}
+.pet-character-scene .pet-alive-breathe{animation:pet-breathe-natural 3.8s ease-in-out infinite;transform-origin:50% 88%}
+@keyframes pet-bob-natural{
+  0%,100%{transform:translateY(0)}
+  35%{transform:translateY(-2.5px)}
+  62%{transform:translateY(0)}
+  82%{transform:translateY(-1.5px)}}
+@keyframes pet-sway-natural{
+  0%,100%{transform:rotate(-.8deg) translateX(-1.5px)}
+  28%{transform:rotate(.2deg) translateX(0)}
+  52%{transform:rotate(.9deg) translateX(1.5px)}
+  76%{transform:rotate(-.2deg) translateX(0)}}
+@keyframes pet-breathe-natural{
+  0%,100%{transform:scale(1,1)}
+  50%{transform:scale(1.005,1.009)}}
+.pet-character-scene .pet-alive-sleeping{animation-duration:6.5s}
+.pet-character-scene .pet-alive-sleeping .pet-alive-sway{animation-duration:9s}
+.pet-character-scene .pet-alive-sleeping .pet-alive-breathe{animation-duration:5.5s}
+/* Al comer, masticada suave y continua sin encogerse. */
+.is-food-scene .eating-stack{animation:eating-body-natural .95s ease-in-out infinite;transform-origin:50% 92%}
+@keyframes eating-body-natural{
+  0%,100%{transform:translateY(0) rotate(0)}
+  35%{transform:translateY(1.5px) rotate(-.5deg)}
+  70%{transform:translateY(0) rotate(.5deg)}}
+@media(max-width:430px){
+  .app-pet-fullscreen .is-food-scene .pet-alive{padding-bottom:30%}
+  .app-pet-fullscreen .is-food-scene .ks-table{height:34%}
+}
+@media(min-width:768px){
+  .app-pet-fullscreen .is-food-scene .pet-alive{padding-bottom:24%}
+  .is-food-scene .character-img.is-baby,.is-food-scene .eating-stack{height:64%}
+  .app-pet-fullscreen .is-food-scene .ks-table{height:30%}
+  .is-food-scene .ks-table-img{top:-30%;width:min(1100px,118%)}
+  .is-food-scene .ks-plates{top:13%}
+  .app-pet-fullscreen .is-food-scene .pet-cart-fab{bottom:calc(30% + 10px)}
+}
+@media(prefers-reduced-motion:reduce){
+  .pet-character-scene .pet-alive,.pet-character-scene .pet-alive-sway,
+  .pet-character-scene .pet-alive-breathe,.is-food-scene .eating-stack{animation:none!important}
+  .is-food-scene .eating-stack.outfit-aligned .eating-open{animation:none;opacity:0}
+  .is-food-scene .eating-stack.outfit-aligned .eating-chew{
+    animation:none;opacity:1;transform:translate(-8.5%,2%) scale(.83)}
+}
