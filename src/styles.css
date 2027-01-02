@@ -239,6 +239,11 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .hint { color: var(--muted); font-size: 0.92rem; line-height: 1.45; }
 .error { color: var(--danger); margin: 0; }
 .loading { text-align: center; padding-top: 80px; color: var(--accent-light); font-size: 1.2rem; }
+/* Sky bebé personaje desde el primer render (carga e ingreso): sin
+   recuadro, sin fondo y sin foto vieja antes de la Sky 3D. */
+.boot-sky { display: block; width: auto; height: 190px; max-width: 70vw; object-fit: contain; margin: 48px auto 0; border: 0; border-radius: 0; background: transparent; box-shadow: none; filter: drop-shadow(0 14px 16px rgba(0,0,0,.34)); }
+.boot-sky + .loading { padding-top: 10px; }
+.auth-sky { height: 150px; margin: 0 auto; }
 
 input, select, textarea {
   width: 100%;
@@ -2910,3 +2915,203 @@ input::placeholder, textarea::placeholder { color: var(--muted); opacity: .85; }
 .muse-allow-backdrop { z-index: 80; }
 .muse-allow-modal .hint { margin: 0; }
 .muse-allow-modal .error { margin: 0; }
+
+/* Sin foto vieja ni recuadro en ningun estado (Marian): carga, ingreso,
+   click, reaccion, emociones, armario, mercado y panel. Sky siempre es
+   el personaje transparente, sin borde, fondo ni sombra de tarjeta. */
+.sky-photo,.sky-thumb,.character-img,.pet-custom-photo,.wardrobe-pet-img,
+.pet-shop-menu-img,.market-thumb,.mood-emoji,.week-mood-emoji,.boot-sky{
+  border:0!important;border-radius:0!important;background:transparent!important;
+  box-shadow:none!important;object-fit:contain!important}
+.sky-photo-btn{border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
+.custom-shower-frame .sky-photo{border:0!important}
+.sleeping-bed img,.bed-btn img{border:0!important;border-radius:0!important;background:transparent!important;object-fit:contain!important}
+
+/* Fondo segun la hora del dia (Marian): amanecer, dia, atardecer, noche.
+   Capas que se cruzan suave (2.5s) en Hoy y Mascota; sol de dia y la
+   lunita de Luna manda de noche. Hora local del dispositivo. */
+.sky-time-bg{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.sky-time-layer{position:absolute;inset:0;opacity:0;transition:opacity 2.5s ease}
+.layer-dawn{background:radial-gradient(320px 200px at 78% 88%,rgba(255,214,150,.95),transparent 68%),linear-gradient(180deg,#2e2a55 0%,#7a4468 38%,#d97b6c 66%,#f7b267 86%,#ffe3b3 100%)}
+.layer-day{background:radial-gradient(340px 220px at 80% 12%,rgba(255,244,190,.98),transparent 66%),linear-gradient(180deg,#6fc3e7 0%,#a8dcf2 42%,#d9f2e4 74%,#fff3d6 100%)}
+.layer-sunset{background:radial-gradient(330px 210px at 22% 90%,rgba(255,176,102,.95),transparent 68%),linear-gradient(180deg,#3b2a5d 0%,#8a3d63 40%,#e06a4e 70%,#f5a65b 88%,#ffd29d 100%)}
+.layer-night{background:
+  radial-gradient(2px 2px at 12% 18%,#fff8 50%,transparent 52%),
+  radial-gradient(2px 2px at 30% 10%,#fff7 50%,transparent 52%),
+  radial-gradient(3px 3px at 55% 22%,#ffe9a8aa 50%,transparent 52%),
+  radial-gradient(2px 2px at 72% 12%,#fff7 50%,transparent 52%),
+  radial-gradient(2px 2px at 88% 30%,#fff6 50%,transparent 52%),
+  radial-gradient(300px 200px at 84% 14%,rgba(255,224,138,.4),transparent 66%),
+  linear-gradient(180deg,#0b1026 0%,#1b2340 46%,#2c2a4a 78%,#3a2f4d 100%)}
+.day-phase-dawn .layer-dawn,.day-phase-day .layer-day,
+.day-phase-sunset .layer-sunset,.day-phase-night .layer-night{opacity:1}
+.sky-time-sun{position:absolute;top:10px;right:18px;font-size:44px;font-style:normal;
+  filter:drop-shadow(0 0 18px #ffe08a);opacity:0;transition:opacity 2.5s ease}
+.day-phase-day .sky-time-sun{opacity:1}
+.day-phase-dawn .sky-time-sun,.day-phase-sunset .sky-time-sun{opacity:.85;top:auto;bottom:16%}
+.day-phase-sunset .sky-time-sun{right:auto;left:18px}
+/* Hoy: cielo completo detras de Sky, colinas encima del cielo */
+.character-scene-today::before,.character-scene-today::after{z-index:1}
+.character-scene-today .pet-thumb-wrap{z-index:2}
+.character-scene-today .luna-moon{transition:opacity 2.5s ease}
+.day-phase-day .luna-moon{opacity:0}
+.day-phase-dawn .luna-moon{opacity:.55}
+.day-phase-sunset .luna-moon{opacity:.75}
+.day-phase-night .luna-moon{opacity:1}
+/* Mascota: la misma luz tiñe la terraza/cocina sin tapar a Sky */
+.pet-character-scene .sky-time-bg{z-index:2}
+.pet-character-scene .sky-time-layer{opacity:0}
+.pet-character-scene.day-phase-dawn .layer-dawn{opacity:.5}
+.pet-character-scene.day-phase-day .layer-day{opacity:.42}
+.pet-character-scene.day-phase-sunset .layer-sunset{opacity:.52}
+.pet-character-scene.day-phase-night .layer-night{opacity:.58}
+.pet-character-scene .sky-time-sun{top:9%}
+.pet-character-scene.day-phase-dawn .sky-time-sun,
+.pet-character-scene.day-phase-sunset .sky-time-sun{top:auto;bottom:24%}
+@media(max-width:430px){.sky-time-sun{font-size:38px}}
+@media(prefers-reduced-motion:reduce){
+  .sky-time-layer,.sky-time-sun,.character-scene-today .luna-moon{transition:none}
+}
+
+/* Comer visible, baño, cuarto, sin juego y Ajustes simple (Marian) */
+/* Comer: bocados grandes del plato a la boca, masticada clara */
+.is-food-scene .flying-bites{left:calc(50% - 29px);top:33%;z-index:13}
+.is-food-scene .flying-bites i{left:-27px;font-size:54px;animation-duration:1.25s}
+.is-food-scene .flying-bites i:nth-child(2){animation-delay:.45s}
+.is-food-scene .flying-bites i:nth-child(3){animation-delay:.9s}
+.is-food-scene .flying-bites i:nth-child(4){animation-delay:1.35s}
+.is-food-scene .flying-bites i:nth-child(5){animation-delay:1.8s}
+@keyframes bite-to-mouth{
+  0%{opacity:0;transform:translateY(240px) scale(1.2)}
+  15%{opacity:1}
+  72%{opacity:1;transform:translateY(16px) scale(.6) rotate(-8deg)}
+  88%{opacity:1;transform:translateY(2px) scale(.34) rotate(4deg)}
+  100%{opacity:0;transform:translateY(-4px) scale(.16) rotate(8deg)}}
+.character-img.is-eating{animation:sky-chew .38s ease-in-out 8;transform-origin:50% 32%}
+@keyframes sky-chew{0%,100%{transform:translateY(0) rotate(0) scale(1,1)}
+  35%{transform:translateY(10px) rotate(-2.4deg) scale(1.015,.955)}
+  65%{transform:translateY(3px) rotate(2deg) scale(.99,1.015)}}
+.plate-eating .ks-plate-food{animation-duration:2.9s}
+
+/* Baño: fondo de baño, bañera y lavamanos, click en la ducha */
+.pet-character-scene.is-bath-scene{background:linear-gradient(180deg,#bfe6f2 0 58%,#8fc6d8 58% 60%,#e8dcc4 60% 100%)}
+.is-bath-scene .pet-scene-decor,.is-bath-scene .sky-time-bg,.is-bath-scene .luna-moon{display:none}
+.bath-room{position:absolute;inset:0;z-index:2;pointer-events:none}
+.bath-tiles{position:absolute;inset:0 0 40% 0;background:
+  repeating-linear-gradient(0deg,rgba(255,255,255,.55) 0 2px,transparent 2px 64px),
+  repeating-linear-gradient(90deg,rgba(255,255,255,.55) 0 2px,transparent 2px 64px),
+  linear-gradient(180deg,#d8f2fa,#a9dcea)}
+.bath-mirror{position:absolute;left:18px;top:15%;width:92px;height:118px;border-radius:46px 46px 18px 18px;
+  background:linear-gradient(150deg,#ffffff,#bfe9f7 55%,#8fc6d8);border:6px solid #c9a24e;
+  display:grid;place-items:center;box-shadow:0 12px 24px rgba(40,80,100,.35)}
+.bath-mirror i{font-style:normal;font-size:34px}
+.bath-sink{position:absolute;left:8px;top:42%;width:118px;height:150px}
+.bath-faucet{position:absolute;left:50%;top:0;width:12px;height:44px;transform:translateX(-50%);
+  background:linear-gradient(90deg,#9fb6c2,#e8f4f8,#9fb6c2);border-radius:8px}
+.bath-faucet::after{content:"";position:absolute;left:0;top:0;width:44px;height:12px;border-radius:8px;
+  background:linear-gradient(180deg,#e8f4f8,#9fb6c2)}
+.bath-basin{position:absolute;left:0;top:40px;width:118px;height:44px;border-radius:12px 12px 50% 50%/12px 12px 34px 34px;
+  background:radial-gradient(ellipse at 50% 30%,#ffffff 0 52%,#dceef4 78%,#b8d4de);box-shadow:0 10px 18px rgba(40,80,100,.3)}
+.bath-pedestal{position:absolute;left:50%;top:82px;width:34px;height:66px;transform:translateX(-50%);
+  background:linear-gradient(90deg,#cfe4ec,#ffffff,#cfe4ec);border-radius:0 0 14px 14px}
+.bath-towel{position:absolute;right:78px;top:16%;width:44px;height:104px;border-radius:8px;
+  background:repeating-linear-gradient(180deg,#f6c9dc 0 18px,#e88bb4 18px 24px);box-shadow:0 10px 18px rgba(40,80,100,.3)}
+.bath-shower{position:absolute;left:calc(50% - 29px);top:7%;transform:translateX(-50%);z-index:6;
+  pointer-events:auto;background:none;border:0;cursor:pointer;padding:0;width:150px;height:170px}
+.bath-pipe{position:absolute;left:50%;top:-6%;width:12px;height:78px;transform:translateX(-50%);
+  background:linear-gradient(90deg,#9fb6c2,#e8f4f8,#9fb6c2);border-radius:8px}
+.bath-head{position:absolute;left:50%;top:52px;transform:translateX(-50%);font-size:74px;line-height:1;
+  filter:drop-shadow(0 8px 10px rgba(40,80,100,.4))}
+.bath-shower:active .bath-head{transform:translateX(-50%) scale(.94)}
+.bath-water{position:absolute;left:50%;top:118px;transform:translateX(-50%);width:130px;height:240px}
+.bath-water i{position:absolute;top:0;width:5px;height:56px;border-radius:99px;
+  background:linear-gradient(180deg,rgba(140,220,255,0),#7fd4ff);animation:bath-water-fall .55s linear infinite}
+.bath-water i:nth-child(1){left:6%}.bath-water i:nth-child(2){left:24%;animation-delay:.12s}
+.bath-water i:nth-child(3){left:42%;animation-delay:.24s}.bath-water i:nth-child(4){left:60%;animation-delay:.06s}
+.bath-water i:nth-child(5){left:78%;animation-delay:.18s}.bath-water i:nth-child(6){left:94%;animation-delay:.3s}
+@keyframes bath-water-fall{0%{transform:translateY(-30px);opacity:0}25%{opacity:1}100%{transform:translateY(210px);opacity:0}}
+.bath-tub{position:absolute;left:9%;right:78px;bottom:16px;height:23%;z-index:5;border-radius:26px 26px 64px 64px/22px 22px 54px 54px;
+  background:linear-gradient(180deg,#ffffff 0 16%,#dceef4 17%,#a9cede 100%);
+  border:4px solid rgba(255,255,255,.9);box-shadow:0 18px 30px rgba(40,80,100,.4),inset 0 14px 0 #eaf7fc}
+.bath-foam{position:absolute;left:50%;top:-24px;transform:translateX(-50%);font-style:normal;font-size:34px;white-space:nowrap;
+  filter:drop-shadow(0 5px 6px rgba(40,80,100,.35))}
+.is-bath-scene .pet-alive{padding-bottom:19%}
+.is-bath-scene .shower-bubbles{z-index:7}
+@media(max-width:430px){.bath-mirror{width:74px;height:96px;left:10px}.bath-sink{transform:scale(.82);transform-origin:top left}.bath-towel{right:70px;width:36px}}
+
+/* Dormir: cuarto con la cama elegida, click en la cama */
+.pet-character-scene.is-sleep-scene{background:linear-gradient(180deg,#2c2a4a 0 62%,#4a3418 62% 100%)}
+.is-sleep-scene .pet-scene-decor,.is-sleep-scene .sky-time-bg{display:none}
+.sleep-room{position:absolute;inset:0;z-index:2;pointer-events:none}
+.sleep-window{position:absolute;left:20px;top:13%;width:116px;height:142px;border-radius:18px;
+  background:linear-gradient(180deg,#0b1026,#2c2a4a);border:8px solid #6e451c;
+  display:grid;place-items:center;box-shadow:0 14px 26px rgba(0,0,0,.45)}
+.sleep-window i{font-style:normal;font-size:46px}
+.sleep-window b{position:absolute;top:8px;left:10px;color:#ffe9a8;font-size:15px;letter-spacing:8px}
+.sleep-lamp{position:absolute;right:76px;top:34%;font-size:58px;filter:drop-shadow(0 0 22px #ffd98a)}
+.sleep-rug{position:absolute;left:50%;bottom:22px;width:min(76%,420px);height:96px;transform:translateX(-58%);
+  border-radius:50%;background:radial-gradient(ellipse at center,#7a4468 0 58%,#c9a24e 59% 74%,#8a3d63 75% 100%);
+  box-shadow:0 14px 26px rgba(0,0,0,.4)}
+.sleep-bed{position:absolute;left:calc(50% - 29px);bottom:26px;transform:translateX(-50%);z-index:5;
+  pointer-events:auto;background:none;border:0;cursor:pointer;padding:0;width:min(72%,380px)}
+.sleep-bed img{width:100%;max-height:190px;object-fit:contain;filter:drop-shadow(0 16px 20px rgba(0,0,0,.5))}
+.sleep-bed-emoji{display:block;font-size:150px;line-height:1.1;filter:drop-shadow(0 16px 20px rgba(0,0,0,.5))}
+.sleep-bed:active{transform:translateX(-50%) scale(.98)}
+.is-sleep-scene .pet-alive{padding-bottom:24%}
+.is-sleep-scene .luna-moon{top:9%}
+@media(max-width:430px){.sleep-window{width:92px;height:116px;left:12px}.sleep-lamp{font-size:46px;right:70px}.sleep-bed-emoji{font-size:118px}}
+
+/* Ajustes simple: secciones con iconos, poco texto, avanzadas plegadas */
+.settings-simple{display:grid;gap:14px}
+.settings-simple>h2{margin:0}
+.settings-group{border:1px solid var(--gold-line,var(--border));border-radius:22px;padding:14px;
+  background:color-mix(in srgb,var(--card-2) 72%,transparent);display:grid;gap:10px}
+.settings-group h3{margin:0;font-size:1.05rem}
+.settings-row{display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:10px 12px;border-radius:16px;background:var(--chip-bg);font-weight:800}
+.settings-row small{color:var(--muted);font-weight:700}
+.settings-row select{font:inherit;font-weight:800;border-radius:12px;padding:8px 10px;
+  border:1px solid var(--border);background:var(--card);color:var(--text)}
+.settings-simple .switch-row{margin:0}
+.settings-simple .theme-swatches{margin:0}
+.settings-account{margin:0;font-weight:800;overflow-wrap:anywhere}
+.settings-advanced{border:1px dashed var(--gold-line,var(--border));border-radius:22px;padding:6px 14px}
+.settings-advanced summary{cursor:pointer;font-weight:900;padding:10px 2px;list-style:none}
+.settings-advanced summary::-webkit-details-marker{display:none}
+.settings-advanced summary::after{content:"▾";float:right}
+.settings-advanced[open] summary::after{content:"▴"}
+.settings-advanced-body{display:grid;gap:10px;padding:4px 0 12px}
+.settings-advanced-body h3{margin:8px 0 0;font-size:1rem}
+@media(prefers-reduced-motion:reduce){
+  .bath-water i,.character-img.is-eating,.is-food-scene .flying-bites i{animation:none}
+}
+
+/* Cambio de pestaña suave (Marian): solo fundido, sin salto ni rebote */
+.content>*{animation:tab-fade-in .22s ease-out}
+@keyframes tab-fade-in{from{opacity:0}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){.content>*{animation:none}}
+
+/* Escenas realistas 3D (Marian): baño, cuarto y cocina con luz y
+   sombras reales; Sky queda dentro de la bañera/cama/mesa gracias a
+   la capa frontal de la misma imagen. */
+.scene-bg,.scene-fg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 62%;pointer-events:none}
+.scene-bg{z-index:1}
+.scene-fg{z-index:5}
+.scene-fg-bath{clip-path:inset(63% 0 0 0)}
+.scene-fg-bed{clip-path:inset(68% 0 0 0)}
+.scene-fg-table{clip-path:inset(69% 0 0 0);z-index:4}
+.is-bath-scene .bath-room,.is-sleep-scene .sleep-room{z-index:1}
+.is-bath-scene .sky-photo-btn,.is-sleep-scene .sky-photo-btn,.is-food-scene .sky-photo-btn{z-index:3}
+.is-bath-scene .character-img,.is-sleep-scene .character-img,.is-food-scene .character-img{
+  filter:drop-shadow(0 18px 18px rgba(40,25,10,.45))}
+.is-bath-scene .pet-alive{padding-bottom:30%}
+.bath-shower{left:56%;top:6%;width:34%;height:24%;transform:translateX(-50%)}
+.bath-water{top:44%;height:300px}
+.is-sleep-scene .pet-alive{padding-bottom:27%}
+.sleep-bed{bottom:2%;width:min(84%,430px);height:34%;z-index:6}
+.sleep-bed img{position:absolute;left:50%;bottom:4%;transform:translateX(-50%);width:88%;max-height:92%}
+.is-food-scene{background:#e8d9c4}
+.is-food-scene .pet-scene-decor,.is-food-scene .sky-time-bg{display:none}
+.is-food-scene .ks-table{background:transparent;box-shadow:none;z-index:6;bottom:4%;height:26%}
+.is-food-scene .pet-alive{padding-bottom:31%}
+.is-food-scene .flying-bites{top:36%}

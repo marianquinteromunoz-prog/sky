@@ -10,9 +10,6 @@ import { auth, db, isFirebaseConfigured } from './firebase.js';
 import skyCharacterImage from './assets/sky-character.webp'; // Sky 3D realista aprobada, recortada sin fondo: personaje, no foto
 import skyBabyImage from './assets/sky-baby.webp'; // Sky bebé primera pantalla Mascota, como Angela (2026-12-30)
 import skyBandanaImage from './assets/sky-bandana.webp';
-import skyHappyImage from './assets/sky-happy.webp';
-import skySleepingImage from './assets/sky-sleeping.webp';
-import skyShowerImage from './assets/sky-shower.webp';
 import skyPinkJacketImage from './assets/sky-pink-jacket.webp';
 import skyRedDressImage from './assets/sky-red-dress.webp';
 import skyChristmasSweaterImage from './assets/sky-christmas-sweater.webp';
@@ -36,22 +33,15 @@ import bedRoundImage from './assets/bed-round.webp';
 import bedHouseImage from './assets/bed-house.webp';
 import bedCloudImage from './assets/bed-cloud.webp';
 import bedPrincessImage from './assets/bed-princess.webp';
-import moodHappyImage from './assets/sky-mood-happy.webp';
-import moodCalmImage from './assets/sky-mood-calm.webp';
-import moodMotivatedImage from './assets/sky-mood-motivated.webp';
-import moodTiredImage from './assets/sky-mood-tired.webp';
-import moodSadImage from './assets/sky-mood-sad.webp';
-import moodStressedImage from './assets/sky-mood-stressed.webp';
-import moodAngryImage from './assets/sky-mood-angry.webp';
+import sceneBathroomImage from './assets/scene-bathroom.webp';
+import sceneBedroomImage from './assets/scene-bedroom.webp';
+import sceneKitchenImage from './assets/scene-kitchen.webp';
 
-// Poses de Sky aprobadas por Marian. El 2026-12-30 pidió Sky quietica
-// como Angela, con gestos suaves y que sí pestañee: cada versión de
-// ojos cerrados es la MISMA imagen (bebé/ropa) con solo los párpados
+// Sky quietica como Angela, con gestos suaves y pestañeo: cada versión
+// de ojos cerrados es la MISMA imagen (bebé/ropa) con solo los párpados
 // cerrados, mismo tamaño, para que no salte la imagen al pestañear.
-const SKY_POSES = {
-  happy: skyHappyImage,
-  sleeping: skySleepingImage,
-};
+// Sin imagen vieja en recuadro: saludar, acariciar, dormir o bañarla
+// nunca cambia a la foto anterior; siempre Sky bebé/3D personaje.
 
 
 // Emojis de estado de ánimo de Sky (2026-12-29): Marian quitó la nota del
@@ -60,13 +50,13 @@ const SKY_POSES = {
 // crear los emojis de su propia mascota (petProfile.moodEmojis, fase futura).
 const moodOf = (data, key) => { const v = (data?.moods || {})[key]; return typeof v === 'string' ? { id: v, comment: '' } : (v || { id: '', comment: '' }); };
 const MOODS = [
-  { id: 'happy', color: '#f5b301', badge: '☀️', image: moodHappyImage, es: 'Feliz', en: 'Happy', msgEs: '¡Qué bonito! Sky celebra contigo. 💛', msgEn: 'How lovely! Sky celebrates with you. 💛' },
-  { id: 'calm', color: '#3fa46a', badge: '🌿', image: moodCalmImage, es: 'Tranquila', en: 'Calm', msgEs: 'Respira suave. Hoy a tu ritmo. 🌿', msgEn: 'Breathe softly. Today at your pace. 🌿' },
-  { id: 'motivated', color: '#ff7a1a', badge: '⚡', image: moodMotivatedImage, es: 'Motivada', en: 'Motivated', msgEs: '¡Esa es la actitud! Paso a paso. ✨', msgEn: "That's the spirit! Step by step. ✨" },
-  { id: 'tired', color: '#7c6bd9', badge: '🌙', image: moodTiredImage, es: 'Cansada', en: 'Tired', msgEs: 'Descansar también es parte de tu rutina. 💛', msgEn: 'Resting is also part of your routine. 💛' },
-  { id: 'sad', color: '#3d8bfd', badge: '💧', image: moodSadImage, es: 'Triste', en: 'Sad', msgEs: 'Sky te acompaña. Hoy suavecito, sin presión. 🫂', msgEn: 'Sky is with you. Gently today, no pressure. 🫂' },
-  { id: 'stressed', color: '#e5484d', badge: '🌀', image: moodStressedImage, es: 'Estresada', en: 'Stressed', msgEs: 'Una cosita a la vez. Tú puedes. 💛', msgEn: 'One little thing at a time. You can do this. 💛' },
-  { id: 'angry', color: '#c1121f', badge: '💢', image: moodAngryImage, es: 'Enojada', en: 'Angry', msgEs: 'Respira hondo. Está bien sentir enojo, ya pasará. 💛', msgEn: "Take a deep breath. It's okay to feel angry, it will pass. 💛" },
+  { id: 'happy', color: '#f5b301', badge: '☀️', image: skyBabyImage, es: 'Feliz', en: 'Happy', msgEs: '¡Qué bonito! Sky celebra contigo. 💛', msgEn: 'How lovely! Sky celebrates with you. 💛' },
+  { id: 'calm', color: '#3fa46a', badge: '🌿', image: skyBabyImage, es: 'Tranquila', en: 'Calm', msgEs: 'Respira suave. Hoy a tu ritmo. 🌿', msgEn: 'Breathe softly. Today at your pace. 🌿' },
+  { id: 'motivated', color: '#ff7a1a', badge: '⚡', image: skyBabyImage, es: 'Motivada', en: 'Motivated', msgEs: '¡Esa es la actitud! Paso a paso. ✨', msgEn: "That's the spirit! Step by step. ✨" },
+  { id: 'tired', color: '#7c6bd9', badge: '🌙', image: skyBabyImage, es: 'Cansada', en: 'Tired', msgEs: 'Descansar también es parte de tu rutina. 💛', msgEn: 'Resting is also part of your routine. 💛' },
+  { id: 'sad', color: '#3d8bfd', badge: '💧', image: skyBabyImage, es: 'Triste', en: 'Sad', msgEs: 'Sky te acompaña. Hoy suavecito, sin presión. 🫂', msgEn: 'Sky is with you. Gently today, no pressure. 🫂' },
+  { id: 'stressed', color: '#e5484d', badge: '🌀', image: skyBabyImage, es: 'Estresada', en: 'Stressed', msgEs: 'Una cosita a la vez. Tú puedes. 💛', msgEn: 'One little thing at a time. You can do this. 💛' },
+  { id: 'angry', color: '#c1121f', badge: '💢', image: skyBabyImage, es: 'Enojada', en: 'Angry', msgEs: 'Respira hondo. Está bien sentir enojo, ya pasará. 💛', msgEn: "Take a deep breath. It's okay to feel angry, it will pass. 💛" },
 ];
 
 const LOCAL_KEY = 'my-routine-data-v1';
@@ -74,6 +64,7 @@ const LANG_KEY = 'my-routine-lang';
 const THEME_KEY = 'my-routine-theme';
 const STUDENT_KEY = 'my-routine-student-section';
 const PET_KEY = 'sky-pet-rewards';
+const NOTEBOOK_KEY = 'sky-notebook-section';
 const NOTIFIED_KEY = 'my-routine-notified';
 const VIEW_KEY = 'sky-view-mode';
 
@@ -230,6 +221,16 @@ const SKY_BLINK = new Map([
 ]);
 // Camitas con diseños (2026-12-29): solo una puesta a la vez; al dormir se
 // muestra la elegida junto a la pose pancita arriba.
+// Precarga inmediata (antes del primer render) de Sky bebé y Sky 3D
+// personaje, para que al ingresar nunca aparezca otra imagen primero.
+if (typeof Image !== 'undefined') {
+  [skyBabyImage, skyCharacterImage, skyBabyBlinkImage, skyCharacterBlinkImage].forEach((src) => {
+    const img = new Image();
+    img.fetchPriority = 'high';
+    img.decoding = 'async';
+    img.src = src;
+  });
+}
 const BED_IMAGES = {
   bedRound: bedRoundImage,
   bedHouse: bedHouseImage,
@@ -482,7 +483,7 @@ const TEXT = {
     createPetShort: 'Sube su foto y tu Muse crea su personaje', food: 'Comida',
     viewList: 'Lista', viewAgenda: 'Agenda', agendaHint: '', market: 'Mercado', cart: 'Carrito', addToCart: 'Al carrito', inCart: 'En el carrito', emptyCart: 'Tu carrito está vacío. Desliza en el mercado y agrega lo que quieras.', checkout: 'Comprar todo', total: 'Total', clearCart: 'Vaciar', wardrobe: 'Armario', pantryShelf: 'Alacena', scheduleTile: 'Horario', exams: 'Exámenes', nextClass: 'Próxima clase', noNextClass: 'Sin clases próximas', swipeHint: 'Desliza con el dedo →', emptyWardrobe: 'Todavía no tienes ropa ni cositas. Compra en el mercado y aparecerán aquí.', emptyPantry: 'Tu alacena está vacía. Compra comida en el mercado y aparecerá aquí.', emptyPantryShort:'Alacena vacía', lunaMoon: 'Luna cuidando a Sky', shopMenu:'Tienda', kitchen:'Cocina', back:'Volver', basket:'Canasta', tapToBasket:'Toca un producto y cae a tu canasta', prevCategory:'Categoría anterior', nextCategory:'Categoría siguiente', goMarket:'Ir al mercado', closeShop:'Cerrar', needHappy:'Felicidad', needFood:'Comida', needBath:'Ducha', needSleep:'Dormir', needPlay:'Jugar', spaceHappy:'Acariciar a Sky', spaceFood:'Cocina', spaceBath:'Ducha', spaceSleep:'Su camita', spacePlay:'A jugar', kitchenTable:'Toca un plato de la mesa para darle de comer', plateQty:'Tienes', showerHint:'Toca la ducha para bañarla con burbujas', sleepHint:'Toca su camita para dormir o despertar', playSpaceHint:'Atrapa la pelotita con Sky', happyHint:'Tócala y acaríciala para subir su felicidad',
     testNotification: 'Probar notificación', testNotificationBody: 'Así se verán tus recordatorios de Sky. 💛',
-    connectMuse: 'Conectar a Muse', connectMuseTitle: 'Conectar Sky con Muse',
+    advancedSettings: 'Opciones avanzadas', appearance: 'Apariencia', sections: 'Secciones', connectMuse: 'Conectar a Muse', connectMuseTitle: 'Conectar Sky con Muse',
     connectMuseText: 'Es así de simple: marcas las condiciones, tocas Conectar a Muse, confirmas en Muse y, si te lo pide, tocas Permitir al volver a Sky. Sin copiar tokens ni contraseñas. Tu información es completamente privada: solo tu Muse la usa para ayudarte a ti, cada usuaria conecta solo su propio Muse y no se comparte con nadie.',
     connectMuseTerms: 'Acepto las condiciones y que mi Muse use solo mi información para ayudarme.',
     allow: 'Permitir', connected: 'Conectada', disconnect: 'Desconectar',
@@ -630,7 +631,7 @@ const TEXT = {
     createPetShort: 'Upload their photo and your Muse creates their character', food: 'Food',
     viewList: 'List', viewAgenda: 'Agenda', agendaHint: '', market: 'Market', cart: 'Cart', addToCart: 'Add to cart', inCart: 'In cart', emptyCart: 'Your cart is empty. Swipe in the market and add what you like.', checkout: 'Buy everything', total: 'Total', clearCart: 'Clear', wardrobe: 'Wardrobe', pantryShelf: 'Pantry', scheduleTile: 'Schedule', exams: 'Exams', nextClass: 'Next class', noNextClass: 'No upcoming classes', swipeHint: 'Swipe with your finger →', emptyWardrobe: 'No clothes or little things yet. Buy in the market and they will appear here.', emptyPantry: 'Your pantry is empty. Buy food in the market and it will appear here.', emptyPantryShort:'Empty pantry', lunaMoon: 'Luna watching over Sky', shopMenu:'Shop', kitchen:'Kitchen', back:'Back', basket:'Basket', tapToBasket:'Tap a product and it drops into your basket', prevCategory:'Previous category', nextCategory:'Next category', goMarket:'Go to the market', closeShop:'Close', needHappy:'Happiness', needFood:'Food', needBath:'Shower', needSleep:'Sleep', needPlay:'Play', spaceHappy:'Pet Sky', spaceFood:'Kitchen', spaceBath:'Shower', spaceSleep:'Her little bed', spacePlay:'Play time', kitchenTable:'Tap a plate on the table to feed her', plateQty:'You have', showerHint:'Tap the shower to bathe her with bubbles', sleepHint:'Tap her little bed to sleep or wake up', playSpaceHint:'Catch the little ball with Sky', happyHint:'Tap and pet her to raise her happiness',
     testNotification: 'Test notification', testNotificationBody: 'This is how your Sky reminders will look. 💛',
-    connectMuse: 'Connect to Muse', connectMuseTitle: 'Connect Sky with Muse',
+    advancedSettings: 'Advanced options', appearance: 'Appearance', sections: 'Sections', connectMuse: 'Connect to Muse', connectMuseTitle: 'Connect Sky with Muse',
     connectMuseText: 'It is this simple: check the terms, tap Connect to Muse, confirm in Muse and, if it asks, tap Allow when you come back to Sky. No copying tokens or passwords. Your information is completely private: only your Muse uses it to help you, each user connects only their own Muse, and it is never shared with anyone.',
     connectMuseTerms: 'I accept the terms and that my Muse uses only my information to help me.',
     allow: 'Allow', connected: 'Connected', disconnect: 'Disconnect',
@@ -726,6 +727,10 @@ function emptyData(lang) {
     studentSection: localStorage.getItem(STUDENT_KEY) !== 'false',
     // Mascota y recompensas: marcadas por defecto, opcionales como estudiante.
     petRewards: localStorage.getItem(PET_KEY) !== 'false',
+    // Cuaderno opcional (2027-01-01, pedido de Marian): marcado por
+    // defecto; desmarcar en Ajustes solo oculta la pestaña, sin borrar
+    // cuadernos ni páginas.
+    notebookSection: localStorage.getItem(NOTEBOOK_KEY) !== 'false',
     rewards: { balance: 0, debt: 0, earned: {}, owned: [], equipped: [], pantry: {}, history: [] },
     // Cuidado de Sky: baja suave con el tiempo, sin castigo (ver effectiveCare).
     // Sin galería de mascotas predefinidas: cada quien crea la suya con su
@@ -1260,8 +1265,40 @@ function HandNote({ dateKey, savedDrawing, onSave, onClear, t, canvasBg = '#1414
   );
 }
 
+// Fondo segun la hora local (Marian): amanecer, dia, atardecer y noche,
+// con transicion suave; de noche manda la lunita de Luna.
+function skyDayPhase(date = new Date()) {
+  const h = date.getHours();
+  if (h >= 5 && h < 8) return 'dawn';
+  if (h >= 8 && h < 17) return 'day';
+  if (h >= 17 && h < 20) return 'sunset';
+  return 'night';
+}
+function useSkyDayPhase() {
+  const [phase, setPhase] = useState(() => skyDayPhase());
+  useEffect(() => {
+    const tick = () => setPhase(skyDayPhase());
+    const id = setInterval(tick, 60000);
+    document.addEventListener('visibilitychange', tick);
+    return () => { clearInterval(id); document.removeEventListener('visibilitychange', tick); };
+  }, []);
+  return phase;
+}
+function SkyTimeBackdrop() {
+  return (
+    <span className="sky-time-bg" aria-hidden="true">
+      <i className="sky-time-layer layer-dawn" />
+      <i className="sky-time-layer layer-day" />
+      <i className="sky-time-layer layer-sunset" />
+      <i className="sky-time-layer layer-night" />
+      <i className="sky-time-sun">☀️</i>
+    </span>
+  );
+}
+
 export default function App() {
   const [lang, setLang] = useState(() => localStorage.getItem(LANG_KEY) || 'es');
+  const skyPhase = useSkyDayPhase();
   const t = TEXT[lang];
   const [tab, setTab] = useState('today');
   const [selectedDate, setSelectedDate] = useState(() => toKey(new Date()));
@@ -1318,7 +1355,6 @@ export default function App() {
   const petGreetedRef = useRef(false);
   const petTapRef = useRef(0);
   const [petPhotoError, setPetPhotoError] = useState('');
-  const [skyGame, setSkyGame] = useState({ active: false, score: 0, timeLeft: 25, x: 45, y: 40 });
   const [authForm, setAuthForm] = useState({ email: '', password: '', mode: 'login', error: '', busy: false });
   const [studentChoice, setStudentChoice] = useState(() => localStorage.getItem(STUDENT_KEY) !== 'false');
   const lastSavedRef = useRef('');
@@ -1575,6 +1611,17 @@ export default function App() {
     if (data) update({ petRewards: next });
   }
 
+  // Cuaderno opcional: apagar solo oculta su pestaña de la navegación;
+  // cuadernos y páginas quedan guardados tal cual para cuando vuelva.
+  function changeNotebookSection(next) {
+    localStorage.setItem(NOTEBOOK_KEY, String(next));
+    if (!next) {
+      if (tab === 'notebook') setTab('today');
+      setNotebookForm(null);
+    }
+    if (data) update({ notebookSection: next });
+  }
+
   // Vista Lista (la de siempre, aprobada) o Agenda (escribir cada cosa por
   // hora), según le guste a cada persona. Se guarda en cuenta/local y en
   // este dispositivo; cambiar de vista no toca hábitos ni monedas.
@@ -1762,25 +1809,6 @@ export default function App() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [data, notifPermission]);
 
-  // Minijuego de Sky: 25 segundos atrapando la pelotita.
-  useEffect(() => {
-    if (!skyGame.active) return undefined;
-    const timer = setInterval(() => {
-      setSkyGame((game) => {
-        if (!game.active) return game;
-        const timeLeft = game.timeLeft - 1;
-        if (timeLeft <= 0) {
-          clearInterval(timer);
-          finishPlaySky(game.score);
-          return { ...game, active: false, timeLeft: 0 };
-        }
-        return { ...game, timeLeft };
-      });
-    }, 1000);
-    return () => clearInterval(timer);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [skyGame.active]);
-
   // Pose según la reacción: feliz al acariciar/completar/jugar, comiendo
   // al darle comida. Al bañarla (pedido de Marian: "que al bañarla la
   // muestre en una ducha") primero se ve la escena de ducha unos
@@ -1797,12 +1825,12 @@ export default function App() {
       return () => { clearTimeout(showerTimer); clearTimeout(happyTimer); };
     }
     setPetShowering(false);
-    const poseByKind = { greet: 'happy', pet: 'happy', habit: 'happy', wake: 'happy', play: 'happy', playdone: 'happy', feed: 'eating' };
+    const poseByKind = { greet: 'happy', pet: 'happy', habit: 'happy', wake: 'happy', feed: 'eating' };
     const pose = poseByKind[skyReaction.kind] || '';
     if (!pose) return undefined;
     setPetReactionPose(pose);
     // El meneo feliz dura ~1,8 s; la pose feliz lo acompaña hasta que termina.
-    const wagging = ['pet', 'habit', 'playdone'].includes(skyReaction.kind);
+    const wagging = ['pet', 'habit'].includes(skyReaction.kind);
     const timer = setTimeout(() => setPetReactionPose(''), skyReaction.kind === 'feed' ? 2200 : skyReaction.kind === 'greet' ? 2400 : wagging ? 1900 : 1700);
     return () => clearTimeout(timer);
   }, [skyReaction]);
@@ -1829,6 +1857,19 @@ export default function App() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [data]);
 
+  // La reacción se limpia sola: si no, al cambiar de pestaña la imagen
+  // se remonta y la animación de la reacción se repite rara.
+  useEffect(() => {
+    if (!skyReaction.id || !skyReaction.kind) return undefined;
+    const timer = setTimeout(() => {
+      setSkyReaction((cur) => (cur.id === skyReaction.id ? { id: 0, message: '', kind: '' } : cur));
+    }, skyReaction.kind === 'bath' ? 3800 : 2600);
+    return () => clearTimeout(timer);
+  }, [skyReaction]);
+
+  // Al cambiar de pestaña se empieza arriba, sin salto de scroll.
+  useEffect(() => { window.scrollTo(0, 0); }, [tab]);
+
   // Burbujita sincronizada con cada reacción (completar, comer, bañar,
   // dormir, jugar, acariciar, saludar). Se esconde sola.
   useEffect(() => {
@@ -1854,7 +1895,7 @@ export default function App() {
     const schedule = () => {
       timer = setTimeout(() => {
         const sleepingNow = effectiveCare(data.petCare).sleeping;
-        if (!document.hidden && !sleepingNow && !petShowering && !skyGame.active && !petBubbleRef.current) {
+        if (!document.hidden && !sleepingNow && !petShowering && !petBubbleRef.current) {
           const phrases = t.petPhrases || [];
           const text = phrases[Math.floor(Math.random() * phrases.length)] || '';
           if (text) {
@@ -1871,7 +1912,7 @@ export default function App() {
     schedule();
     return () => { clearTimeout(timer); clearTimeout(hideTimer); };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [Boolean(data), data?.petRewards, data?.petCare?.sleeping, petShowering, skyGame.active, lang]);
+  }, [Boolean(data), data?.petRewards, data?.petCare?.sleeping, petShowering, lang]);
 
   // Pestañeo natural (Marian, 2026-12-30): ojos cerrados ~110 ms cada
   // 4,5-7 s, solo despierta, sin ducha y con la app visible. Respeta
@@ -1898,7 +1939,7 @@ export default function App() {
 
   // Precarga de poses y ojos cerrados para que el cambio no parpadee en blanco.
   useEffect(() => {
-    [...Object.values(SKY_POSES), skyShowerImage, ...SKY_BLINK.values()].forEach((src) => { const img = new Image(); img.src = src; });
+    [skyBabyImage, skyCharacterImage, skyBandanaImage, ...Object.values(SKY_OUTFITS), ...SKY_BLINK.values()].forEach((src) => { const img = new Image(); img.src = src; });
   }, []);
 
   const todayKey = toKey(new Date());
@@ -2179,48 +2220,6 @@ export default function App() {
       petCare: { ...care, sleeping: !care.sleeping, lastAt: new Date().toISOString() },
     });
     setSkyReaction({ id: Date.now(), message: care.sleeping ? t.wokeMsg : t.sleepingMsg, kind: care.sleeping ? 'wake' : 'sleep' });
-  }
-
-  function startPlaySky() {
-    if (effectiveCare(data.petCare).sleeping) {
-      setSkyReaction({ id: Date.now(), message: t.sleepingMsg });
-      return;
-    }
-    setSkyGame({ active: true, score: 0, timeLeft: 25, x: 45, y: 40 });
-    setSkyReaction({ id: Date.now(), message: t.playDone, kind: 'play' });
-  }
-
-  function catchBall() {
-    setSkyGame((game) => (game.active
-      ? { ...game, score: game.score + 1, x: 5 + Math.random() * 82, y: 8 + Math.random() * 72 }
-      : game));
-  }
-
-  function finishPlaySky(score) {
-    const care = effectiveCare(data.petCare);
-    const rewards = normalizeRewards(data.rewards);
-    const earnedToday = care.playDay === todayKey ? care.playCoins : 0;
-    // Premio chiquito y con tope diario: jugar acompaña, la rutina manda.
-    const prize = Math.max(0, Math.min(10 - earnedToday, Math.floor(score / 3)));
-    update({
-      petCare: {
-        ...care,
-        happiness: Math.min(100, care.happiness + Math.min(20, 5 + score)),
-        energy: Math.max(0, care.energy - 10),
-        hunger: Math.max(0, care.hunger - 5),
-        lastAt: new Date().toISOString(),
-        playDay: todayKey,
-        playCoins: earnedToday + prize,
-      },
-      rewards: prize > 0
-        ? {
-          ...rewards,
-          balance: rewards.balance + prize,
-          history: pushHistory(rewards, { type: 'play', amount: prize, date: todayKey }),
-        }
-        : rewards,
-    });
-    setSkyReaction({ id: Date.now(), message: t.playDone, kind: 'playdone' });
   }
 
   // Foto de la mascota de la persona: se recorta cuadrada y se comprime en
@@ -2545,6 +2544,7 @@ export default function App() {
           {headerControls}
         </header>
         <main className="auth-card">
+          <img src={skyBabyImage} alt="Sky" className="boot-sky auth-sky character-img is-character" fetchPriority="high" decoding="async" />
           <h1>{authForm.mode === 'register' ? t.register : t.login}</h1>
           {oauthRequest && <p className="hint" role="status">✨ {t.signInFirst}</p>}
           <form onSubmit={submitAuth} className="form">
@@ -2595,6 +2595,7 @@ export default function App() {
   if (!data || !authChecked) {
     return (
       <div className="app" style={theme.vars}>
+        <img src={skyBabyImage} alt="Sky" className="boot-sky character-img is-character" fetchPriority="high" decoding="async" />
         <p className="loading">✦ {t.loading}</p>
         {museAllowModal}
       </div>
@@ -2604,6 +2605,7 @@ export default function App() {
   const note = data.notes[selectedDate] || { text: '', drawing: '' };
   const studentEnabled = data.studentSection !== false;
   const petEnabled = data.petRewards !== false;
+  const notebookEnabled = data.notebookSection !== false;
   const rewards = normalizeRewards(data.rewards);
   const care = effectiveCare(data.petCare);
   const petProfile = normalizePetProfile(data.petProfile);
@@ -2622,7 +2624,7 @@ export default function App() {
   // poses que su Muse le creó; si aún no tiene, su foto/personaje de siempre.
   const petPose = care.sleeping
     ? 'sleeping'
-    : petReactionPose || (skyGame.active ? 'happy' : '');
+    : petReactionPose;
   // Escena de ducha: Sky por defecto se ve bajo la regadera dorada con
   // espuma y su patito. La mascota personalizada usa su escena si su
   // Muse ya la creó; si no, su foto/personaje con marco de ducha.
@@ -2630,15 +2632,18 @@ export default function App() {
   // Al comer NO se cambia a la pose vieja en recuadro: Sky bebé
   // transparente (o con su ropa/pañoleta puesta) mastica con la
   // animación is-eating y los bocados suben a su boca.
-  const currentPetImage = showering
-    ? (petProfile.useCustom ? (petProfile.scenes.shower || basePetImage) : skyShowerImage)
-    : petPose === 'eating' && !petProfile.useCustom
-      ? (equippedClothing ? SKY_OUTFITS[equippedClothing]
-        : rewards.equipped.includes('bandana') ? skyBandanaImage : skyBabyImage)
-      : petPose
-        ? (petProfile.useCustom ? (petProfile.poses[petPose] || basePetImage) : SKY_POSES[petPose])
-        : basePetImage;
-  const customShowerFrame = showering && petProfile.useCustom && !petProfile.scenes.shower;
+  // Sky por defecto SIEMPRE es la bebé/3D personaje transparente (con su
+  // ropa o pañoleta si la trae), también al saludar al ingresar, comer,
+  // dormir y bañarla: ninguna pose vuelve a la imagen vieja en recuadro.
+  // La mascota personalizada sí usa las poses/escena que su Muse le creó.
+  const skyCharacterNow = equippedClothing ? SKY_OUTFITS[equippedClothing]
+    : rewards.equipped.includes('bandana') ? skyBandanaImage : skyBabyImage;
+  const currentPetImage = petProfile.useCustom
+    ? (showering
+      ? (petProfile.scenes.shower || basePetImage)
+      : petPose ? (petProfile.poses[petPose] || basePetImage) : basePetImage)
+    : (petPose || showering ? skyCharacterNow : basePetImage);
+  const customShowerFrame = showering && (!petProfile.useCustom || !petProfile.scenes.shower);
   const isSkyCharacter = !petProfile.useCustom && [skyCharacterImage, skyBabyImage, skyBandanaImage, ...Object.values(SKY_OUTFITS)].includes(currentPetImage);
   const showerBubbles = showering ? (
     <span className="shower-bubbles" aria-hidden="true">
@@ -2666,7 +2671,6 @@ export default function App() {
   const petAnimClass = care.sleeping
     ? 'pet-anim-sleep'
     : showering ? 'pet-anim-shower'
-      : skyGame.active ? 'pet-anim-play'
         : skyReaction.kind
           ? `pet-anim-${skyReaction.kind}${skyReaction.kind === 'pet' ? ` pet-anim-pet-${skyReaction.variant || 0}` : ''}`
           : '';
@@ -2905,7 +2909,6 @@ export default function App() {
   const petPhotoSettings = (
     <div className="pet-photo-settings">
       <h3>📸 {petProfile.photo ? t.changePetPhoto : t.createPet}</h3>
-      <p className="hint">{t.petPhotoHint}</p>
       <label className="settings-label">
         {t.petName}
         <input
@@ -2975,10 +2978,10 @@ export default function App() {
     { key: 'notebook', icon: 'book', label: t.notebook },
     { key: 'pet', icon: 'paw', label: t.pet },
     { key: 'settings', icon: 'gear', label: t.settings },
-  ].filter((item) => (item.key !== 'student' || studentEnabled) && (item.key !== 'pet' || petEnabled));
+  ].filter((item) => (item.key !== 'student' || studentEnabled) && (item.key !== 'pet' || petEnabled) && (item.key !== 'notebook' || notebookEnabled));
   // Panel derecho de la mascota activa, solo en computador (>=1100px, CSS)
   // y fuera de la pestaña Mascota/Ajustes, donde ya tiene su espacio.
-  const showPetPanel = petEnabled && ['today', 'week', 'student', 'notebook'].includes(tab);
+  const showPetPanel = petEnabled && (['today', 'week', 'student'].includes(tab) || (tab === 'notebook' && notebookEnabled));
   const petStateText = withPetName(care.sleeping ? t.sleepingMsg : care.hunger < 35 ? t.skyHungry : care.energy < 30 ? t.skySleepy : care.cleanliness < 35 ? t.skyDirty : care.hunger > 85 ? t.skyFull : t.skyHappy);
 
   return (
@@ -3031,9 +3034,10 @@ export default function App() {
           <>
             <section className="hero-card simple-hero character-hero">
               {petEnabled ? (
-                <button type="button" className="sky-hero simple-hero-scene character-scene character-scene-today" onClick={() => setTab('pet')} aria-label={petName}>
+                <button type="button" className={`sky-hero simple-hero-scene character-scene character-scene-today day-phase-${skyPhase}`} onClick={() => setTab('pet')} aria-label={petName}>
+                  <SkyTimeBackdrop />
                   <span className="pet-thumb-wrap">
-                    {alivePet(<img key={skyReaction.id} src={currentPetImage} alt={petName} className={`sky-thumb simple-hero-img character-img ${isSkyCharacter ? 'is-character' : ''} ${petAnimClass}`} />, 'pet-alive-thumb')}
+                    {alivePet(<img src={currentPetImage} alt={petName} className={`sky-thumb simple-hero-img character-img ${isSkyCharacter ? 'is-character' : ''} ${petAnimClass}`} />, 'pet-alive-thumb')}
                     <span className="luna-moon character-moon" role="img" aria-label={t.lunaMoon} title={t.lunaMoon}>🌙</span>
                     {petSparkles}
                     {renderPetBubble(true)}
@@ -3205,7 +3209,7 @@ export default function App() {
                 </div>
                 <button type="button" className="sky-hero" onClick={() => setTab('pet')} aria-label={petName}>
                   <span className="pet-thumb-wrap">
-                    {alivePet(<img key={skyReaction.id} src={currentPetImage} alt={petName} className={`sky-thumb mood-thumb ${isSkyCharacter ? 'is-character' : ''} ${petAnimClass}`} />, 'pet-alive-thumb')}
+                    {alivePet(<img src={currentPetImage} alt={petName} className={`sky-thumb mood-thumb ${isSkyCharacter ? 'is-character' : ''} ${petAnimClass}`} />, 'pet-alive-thumb')}
                     {renderPetHearts('week')}
                   </span>
                 </button>
@@ -3233,7 +3237,7 @@ export default function App() {
           </>
         )}
 
-        {tab === 'notebook' && (
+        {tab === 'notebook' && notebookEnabled && (
           <>
             <div className="notebook-head">
               <h1 className="notebook-title">{t.notebook} <span className="brand-spark">✦</span></h1>
@@ -3243,7 +3247,7 @@ export default function App() {
               {petEnabled && (
                 <div className="notebook-sky">
                   <span className="pet-thumb-wrap">
-                    {alivePet(<img key={skyReaction.id} src={currentPetImage} alt={petName} className={`sky-thumb notebook-thumb ${isSkyCharacter ? 'is-character' : ''} ${petAnimClass}`} />, 'pet-alive-thumb')}
+                    {alivePet(<img src={currentPetImage} alt={petName} className={`sky-thumb notebook-thumb ${isSkyCharacter ? 'is-character' : ''} ${petAnimClass}`} />, 'pet-alive-thumb')}
                     {renderPetHearts('notebook')}
                   </span>
                   <p className="notebook-phrase">{phrase}</p>
@@ -3355,7 +3359,7 @@ export default function App() {
             <section className="card student-hero">
               {petEnabled && (
                 <span className="pet-thumb-wrap">
-                  {alivePet(<img key={skyReaction.id} src={currentPetImage} alt={petName} className={`sky-thumb student-thumb ${isSkyCharacter ? 'is-character' : ''} ${petAnimClass}`} />, 'pet-alive-thumb')}
+                  {alivePet(<img src={currentPetImage} alt={petName} className={`sky-thumb student-thumb ${isSkyCharacter ? 'is-character' : ''} ${petAnimClass}`} />, 'pet-alive-thumb')}
                   {renderPetHearts('student')}
                 </span>
               )}
@@ -3520,19 +3524,41 @@ export default function App() {
         {tab === 'pet' && petEnabled && (!petShopView || petShopView === 'menu') && (
           <>
             <section className="sky-card pet-stage-card character-stage">
-              <div className={`sky-photo-wrap character-scene pet-character-scene has-luna-moon ${petSpace === 'food' ? 'is-food-scene' : ''} ${care.sleeping ? 'sky-sleeping' : ''} ${showering ? 'sky-showering' : ''} ${customShowerFrame ? 'custom-shower-frame' : ''}`}>
+              <div className={`sky-photo-wrap character-scene pet-character-scene has-luna-moon day-phase-${skyPhase} ${petSpace === 'food' ? 'is-food-scene' : ''} ${petSpace === 'bath' ? 'is-bath-scene' : ''} ${petSpace === 'sleep' ? 'is-sleep-scene' : ''} ${care.sleeping ? 'sky-sleeping' : ''} ${showering ? 'sky-showering' : ''} ${customShowerFrame ? 'custom-shower-frame' : ''}`}>
+                <SkyTimeBackdrop />
                 <button type="button" className="sky-photo-btn" onClick={petSky} aria-label={withPetName(t.spaceHappy)}>
                   {alivePet(
                     <img
-                      key={`${skyReaction.id}-${showering ? 'shower' : 'normal'}`} src={(!petProfile.useCustom && !showering && (!petPose || petPose === 'eating') && !equippedClothing && !rewards.equipped.includes('bandana')) ? skyBabyImage : currentPetImage} alt={petName}
+                      src={(!petProfile.useCustom && !showering && (!petPose || petPose === 'eating') && !equippedClothing && !rewards.equipped.includes('bandana')) ? skyBabyImage : currentPetImage} alt={petName}
                       className={`sky-photo character-img ${isSkyCharacter ? 'is-character is-baby' : ''} ${petProfile.useCustom ? 'pet-custom-photo' : ''} ${eatingFood ? 'is-eating' : ''} ${petAnimClass}`}
                     />,
                     'pet-alive-stage',
                   )}
                 </button>
                 <span className="pet-scene-decor" aria-hidden="true"><i className="pet-arch" /><i className="pet-hills" /><i className="pet-railing" /><i className="pet-floor" /><i className="pet-rug" /><i className="pet-tree pet-tree-left">🌲</i><i className="pet-tree pet-tree-right">🌲</i></span>
+                {petSpace === 'bath' && (
+                  <div className="bath-room">
+                    <img className="scene-bg" src={sceneBathroomImage} alt="" aria-hidden="true" />
+                    <button type="button" className={`bath-shower${showering ? ' is-on' : ''}`} onClick={bathSky} disabled={care.sleeping} aria-label={withPetName(t.bath)}>
+                      {showering && <span className="bath-water" aria-hidden="true"><i /><i /><i /><i /><i /><i /></span>}
+                    </button>
+                    <img className="scene-fg scene-fg-bath" src={sceneBathroomImage} alt="" aria-hidden="true" />
+                  </div>
+                )}
+                {petSpace === 'sleep' && (
+                  <div className="sleep-room">
+                    <img className="scene-bg" src={sceneBedroomImage} alt="" aria-hidden="true" />
+                    <img className="scene-fg scene-fg-bed" src={sceneBedroomImage} alt="" aria-hidden="true" />
+                    <button type="button" className="sleep-bed" onClick={toggleSleepSky}
+                      aria-label={care.sleeping ? withPetName(t.wakeUp) : withPetName(t.sleep)}>
+                      {equippedBed && <img src={BED_IMAGES[equippedBed.id]} alt={equippedBed.name[lang]} />}
+                    </button>
+                  </div>
+                )}
                 {petSpace === 'food' && (
                   <>
+                    <img className="scene-bg" src={sceneKitchenImage} alt="" aria-hidden="true" />
+                    <img className="scene-fg scene-fg-table" src={sceneKitchenImage} alt="" aria-hidden="true" />
                     <div className="ks-table">
                       <button type="button" className="ks-arrow ks-arrow-left" aria-label={t.prevCategory}
                         onClick={() => foodPlatesRef.current?.scrollBy({ left: -240, behavior: 'smooth' })}>‹</button>
@@ -3566,7 +3592,7 @@ export default function App() {
                     </div>
                     {eatingFood && (
                       <span key={`bites-${eatingFood.id}`} className="flying-bites" aria-hidden="true">
-                        <i>{eatingFood.icon}</i><i>{eatingFood.icon}</i><i>{eatingFood.icon}</i>
+                        <i>{eatingFood.icon}</i><i>{eatingFood.icon}</i><i>{eatingFood.icon}</i><i>{eatingFood.icon}</i><i>{eatingFood.icon}</i>
                         <b className="bite-hearts">💛 ✨ 💛</b>
                         <b className="bite-plus">+{eatingFood.hunger}% 🍽️</b>
                       </span>
@@ -3599,12 +3625,6 @@ export default function App() {
                 {showerBubbles}
                 {renderPetHearts('stage')}
                 {care.sleeping && <span className="sky-zzz" aria-hidden="true">Z z z</span>}
-                {care.sleeping && equippedBed && (
-                  <span className="sleeping-bed">
-                    <img src={BED_IMAGES[equippedBed.id]} alt={equippedBed.name[lang]} />
-                    <small>{t.sleepingIn} {equippedBed.name[lang].toLowerCase()}</small>
-                  </span>
-                )}
                 {rewards.equipped.some((id) => badgeVisible(id)) && (
                   <div className="sky-badges">
                     {SHOP_ITEMS.filter((item) => badgeVisible(item.id) && rewards.equipped.includes(item.id)).map((item) => (
@@ -3619,7 +3639,6 @@ export default function App() {
                   ['food', '🍽️', t.needFood, care.hunger],
                   ['bath', '🚿', t.needBath, care.cleanliness],
                   ['sleep', '🌙', t.needSleep, care.energy],
-                  ['play', '🎾', t.needPlay, (care.happiness + care.energy) / 2],
                 ].map(([id, icon, label, value]) => (
                   <button key={id} type="button" aria-pressed={petSpace === id}
                     aria-expanded={petNeedOpen && petSpace === id}
@@ -3635,210 +3654,135 @@ export default function App() {
                   </button>
                 ))}
               </nav>
-              {petNeedOpen && petSpace !== 'food' && petSpace !== 'happy' && (
-              <div className={`pet-space pet-space-${petSpace}`}>
-                {petSpace === 'bath' && (
-                  <>
-                    <h3>🚿 {t.spaceBath}</h3>
-                    <p className="hint">{t.showerHint}</p>
-                    <button type="button" className="pet-space-big-btn shower-btn" onClick={bathSky} disabled={care.sleeping}>🚿<span aria-hidden="true">🫧 🦆 🫧</span></button>
-                    <p className="hint">{t.cleanliness}: {Math.round(care.cleanliness)}%</p>
-                  </>
-                )}
-                {petSpace === 'sleep' && (
-                  <>
-                    <h3>🌙 {t.spaceSleep}</h3>
-                    <p className="hint">{t.sleepHint}</p>
-                    <button type="button" className="pet-space-big-btn bed-btn" onClick={toggleSleepSky}>
-                      {equippedBed ? <img src={BED_IMAGES[equippedBed.id]} alt={equippedBed.name[lang]} /> : '🛏️'}
-                      <span>{care.sleeping ? t.wakeUp : t.sleep}</span>
-                    </button>
-                    <p className="hint">{t.energy}: {Math.round(care.energy)}%</p>
-                  </>
-                )}
-                {petSpace === 'play' && (
-                  <>
-                    <h3>🎾 {t.spacePlay}</h3>
-                    <p className="hint">{t.playSpaceHint}</p>
-                    {(skyGame.active || skyGame.timeLeft === 0) ? (
-                      <div className="sky-game">
-                        <div className="row between">
-                          <strong>🎾 {t.playTitle}</strong>
-                          <span>{t.playScore}: {skyGame.score} · {t.playTime}: {skyGame.timeLeft}s</span>
-                        </div>
-                        <p className="hint">{t.playHint}</p>
-                        <div className="sky-play-area">
-                          {skyGame.active && (
-                            <button type="button" className="sky-ball" aria-label={t.playTitle}
-                              style={{ left: `${skyGame.x}%`, top: `${skyGame.y}%` }} onClick={catchBall}>🎾</button>
-                          )}
-                        </div>
-                        {!skyGame.active && (
-                          <button type="button" className="btn gold small" disabled={care.sleeping} onClick={startPlaySky}>{t.playStart}</button>
-                        )}
-                      </div>
-                    ) : (
-                      <button type="button" className="btn gold big" disabled={care.sleeping} onClick={startPlaySky}>🎾 {t.playStart}</button>
-                    )}
-                  </>
-                )}
-              </div>
-              )}
             </section>
 
           </>
         )}
 
         {tab === 'settings' && (
-          <section className="card settings-card">
+          <section className="card settings-card settings-simple">
             <h2>⚙️ {t.settings}</h2>
-            <p className="hint">{t.settingsText}</p>
-            <label className="settings-label">
-              {t.language}
-              <select value={lang} onChange={(e) => changeLang(e.target.value)}>
-                <option value="es">Español</option>
-                <option value="en">English</option>
-              </select>
-            </label>
-            <h3>🎨 {t.theme}</h3>
-            <div className="theme-swatches">
-              {THEMES.map((item) => (
-                <button
-                  key={item.id} type="button"
-                  className={item.id === theme.id ? 'theme-swatch active' : 'theme-swatch'}
-                  onClick={() => changeTheme(item.id)}
-                >
-                  <span className="theme-dot big-dot" style={{ background: `linear-gradient(135deg, ${item.vars['--bg']} 50%, ${item.vars['--accent']} 50%)` }} />
-                  {item.name[lang]}{item.id === theme.id ? ' ✓' : ''}
-                </button>
-              ))}
+            <div className="settings-group">
+              <h3>🎨 {t.appearance}</h3>
+              <label className="settings-row">
+                <span>🌐 {t.language}</span>
+                <select value={lang} onChange={(e) => changeLang(e.target.value)} aria-label={t.language}>
+                  <option value="es">Español</option>
+                  <option value="en">English</option>
+                </select>
+              </label>
+              <div className="theme-swatches">
+                {THEMES.map((item) => (
+                  <button key={item.id} type="button"
+                    className={item.id === theme.id ? 'theme-swatch active' : 'theme-swatch'}
+                    onClick={() => changeTheme(item.id)}>
+                    <span className="theme-dot big-dot" style={{ background: `linear-gradient(135deg, ${item.vars['--bg']} 50%, ${item.vars['--accent']} 50%)` }} />
+                    {item.name[lang]}{item.id === theme.id ? ' ✓' : ''}
+                  </button>
+                ))}
+              </div>
             </div>
-            <h3>🎓 {t.studentSection}</h3>
-            <label className="switch-row">
-              <span>
-                {t.studentSection}
-                <small>{studentEnabled ? t.studentSectionOn : t.studentSectionOff}</small>
-              </span>
-              <input
-                type="checkbox" className="switch-input" checked={studentEnabled}
-                aria-label={t.studentSection}
-                onChange={(e) => changeStudentSection(e.target.checked)}
-              />
-            </label>
-            <p className="hint">{t.studentSectionHint}</p>
-            <h3>🐶 {t.petRewards}</h3>
-            <label className="switch-row">
-              <span>
-                {t.petRewards}
-                <small>{petEnabled ? t.petRewardsOn : t.petRewardsOff} · 🪙 {rewards.balance} {t.coins}</small>
-              </span>
-              <input
-                type="checkbox" className="switch-input" checked={petEnabled}
-                aria-label={t.petRewards}
-                onChange={(e) => changePetRewards(e.target.checked)}
-              />
-            </label>
-            <p className="hint">{t.petRewardsHint}</p>
-            <h3>🧪 {t.testCoinsTitle}</h3>
-            <p className="hint">{t.testCoinsHint} · 🪙 {rewards.balance} {t.coins}</p>
-            <button type="button" className="btn gold big" onClick={() => { const r = normalizeRewards(data.rewards); const balance = r.balance + 20000; update({ rewards: { ...r, balance } }); setTestCoinsMsg(`${t.testCoinsDone} 🪙 ${balance}`); }}>
-              {t.testCoinsBtn}
-            </button>
-            {testCoinsMsg && <p className="saved-msg" role="status">{testCoinsMsg}</p>}
-            {petPhotoSettings}
-            <h3>🔔 {t.notifications}</h3>
-            <p className="hint">{t.notificationsHint}</p>
-            {notifPermission === 'granted' && (
-              <>
-                <p className="saved-msg">{t.notificationsOn}</p>
-                <button type="button" className="btn ghost big" onClick={() => showSkyNotification('Sky 💛', t.testNotificationBody)}>
-                  🔔 {t.testNotification}
+            <div className="settings-group">
+              <h3>🧩 {t.sections}</h3>
+              <label className="switch-row settings-row">
+                <span>🎓 {t.studentSection}</span>
+                <input type="checkbox" className="switch-input" checked={studentEnabled}
+                  aria-label={t.studentSection}
+                  onChange={(e) => changeStudentSection(e.target.checked)} />
+              </label>
+              <label className="switch-row settings-row">
+                <span>🐶 {t.petRewards} <small>🪙 {rewards.balance}</small></span>
+                <input type="checkbox" className="switch-input" checked={petEnabled}
+                  aria-label={t.petRewards}
+                  onChange={(e) => changePetRewards(e.target.checked)} />
+              </label>
+              <label className="switch-row settings-row">
+                <span>📓 {t.notebook}</span>
+                <input type="checkbox" className="switch-input" checked={notebookEnabled}
+                  aria-label={t.notebook}
+                  onChange={(e) => changeNotebookSection(e.target.checked)} />
+              </label>
+            </div>
+            <div className="settings-group">
+              <h3>✨ {t.connectMuseTitle}</h3>
+              {!(cloudMode && user) ? (
+                <>
+                  <p className="hint" role="status">{t.signInFirst}</p>
+                  <button type="button" className="btn gold big" disabled>{t.connectMuse}</button>
+                </>
+              ) : museConnected ? (
+                <>
+                  <p className="saved-msg" role="status">✓ {t.connected}</p>
+                  <button type="button" className="btn ghost big" disabled={museBusy} onClick={disconnectMuse}>{t.disconnect}</button>
+                </>
+              ) : (
+                <>
+                  <label className="switch-row settings-row">
+                    <span>🔒 {t.connectMuseTerms}</span>
+                    <input type="checkbox" className="switch-input" checked={museTerms} disabled={museBusy}
+                      aria-label={t.connectMuseTerms}
+                      onChange={(e) => { setMuseTerms(e.target.checked); setMuseConnectMsg(''); setMuseConnectError(false); if (!e.target.checked) forgetMuseTerms(); }} />
+                  </label>
+                  <button type="button" className="btn gold big" disabled={!museTerms || museBusy} onClick={connectMuse}>
+                    {museBusy ? t.connecting : t.connectMuse}
+                  </button>
+                </>
+              )}
+              {museConnectError && !museAllowOpen && <p className="error" role="alert">{t.connectError}</p>}
+              {museConnectMsg && <p className="hint" role="status">{t[museConnectMsg]}</p>}
+            </div>
+            <div className="settings-group">
+              <h3>👤 {t.account}</h3>
+              {cloudMode && user ? (
+                <>
+                  <p className="settings-account">☁️ {user.email}</p>
+                  <button type="button" className="btn ghost big" onClick={() => signOut(auth)}>{t.signOut}</button>
+                </>
+              ) : (
+                <>
+                  <p className="settings-account">📱 {t.localMode}</p>
+                  {isFirebaseConfigured && (
+                    <button type="button" className="btn gold big" onClick={() => { setData(null); setUseLocalMode(false); }}>{t.signIn}</button>
+                  )}
+                </>
+              )}
+            </div>
+            <details className="settings-advanced">
+              <summary>🛠️ {t.advancedSettings}</summary>
+              <div className="settings-advanced-body">
+                {petPhotoSettings}
+                <h3>🔔 {t.notifications}</h3>
+                {notifPermission === 'granted' && (
+                  <>
+                    <p className="saved-msg">✓ {t.notificationsOn}</p>
+                    <button type="button" className="btn ghost big" onClick={() => showSkyNotification('Sky 💛', t.testNotificationBody)}>🔔 {t.testNotification}</button>
+                  </>
+                )}
+                {notifPermission === 'denied' && <p className="hint">{t.notificationsBlocked}</p>}
+                {notifPermission === 'unsupported' && <p className="hint">{t.notificationsUnsupported}</p>}
+                {notifPermission === 'default' && (
+                  <button type="button" className="btn ghost big" onClick={enableNotifications}>{t.enableNotifications}</button>
+                )}
+                <h3>🧪 {t.testCoinsTitle}</h3>
+                <button type="button" className="btn gold big" onClick={() => { const r = normalizeRewards(data.rewards); const balance = r.balance + 20000; update({ rewards: { ...r, balance } }); setTestCoinsMsg(`${t.testCoinsDone} 🪙 ${balance}`); }}>
+                  {t.testCoinsBtn}
                 </button>
-              </>
-            )}
-            {notifPermission === 'denied' && <p className="hint">{t.notificationsBlocked}</p>}
-            {notifPermission === 'unsupported' && <p className="hint">{t.notificationsUnsupported}</p>}
-            {notifPermission === 'default' && (
-              <button type="button" className="btn ghost big" onClick={enableNotifications}>
-                {t.enableNotifications}
-              </button>
-            )}
-            <h3>✨ {t.connectMuseTitle}</h3>
-            <p className="hint">{t.connectMuseText}</p>
-            {!(cloudMode && user) ? (
-              <>
-                <p className="hint" role="status">{t.signInFirst}</p>
-                <button type="button" className="btn gold big" disabled>
-                  {t.connectMuse}
-                </button>
-              </>
-            ) : museConnected ? (
-              <>
-                <p className="saved-msg" role="status">✓ {t.connected}</p>
-                <button type="button" className="btn ghost big" disabled={museBusy}
-                  onClick={disconnectMuse}>
-                  {t.disconnect}
-                </button>
-              </>
-            ) : (
-              <>
-                <label className="switch-row">
-                  <span>{t.connectMuseTerms}</span>
-                  <input type="checkbox" className="switch-input" checked={museTerms}
-                    disabled={museBusy}
-                    aria-label={t.connectMuseTerms}
-                    onChange={(e) => {
-                      setMuseTerms(e.target.checked);
-                      setMuseConnectMsg('');
-                      setMuseConnectError(false);
-                      if (!e.target.checked) forgetMuseTerms();
-                    }} />
-                </label>
-                <button type="button" className="btn gold big"
-                  disabled={!museTerms || museBusy}
-                  onClick={connectMuse}>
-                  {museBusy ? t.connecting : t.connectMuse}
-                </button>
-              </>
-            )}
-            {museConnectError && !museAllowOpen && (
-              <p className="error" role="alert">{t.connectError}</p>
-            )}
-            {museConnectMsg && (
-              <p className="hint" role="status">{t[museConnectMsg]}</p>
-            )}
-            <h3>{t.account}</h3>
-            <p className="hint">{t.accountSyncHint}</p>
-            {cloudMode && user ? (
-              <>
-                <p className="hint">{t.cloudMode}<br />{user.email}</p>
-                <button type="button" className="btn ghost big" onClick={() => signOut(auth)}>
-                  {t.signOut}
-                </button>
-              </>
-            ) : (
-              <>
-                <p className="hint">{t.localMode}</p>
-                {isFirebaseConfigured && (
-                  <button type="button" className="btn gold big" onClick={() => { setData(null); setUseLocalMode(false); }}>
-                    {t.signIn}
+                {testCoinsMsg && <p className="saved-msg" role="status">{testCoinsMsg}</p>}
+                {!(cloudMode && user) && (
+                  <button type="button" className="btn danger big"
+                    onClick={() => {
+                      if (!window.confirm(t.confirmReset)) return;
+                      localStorage.removeItem(LOCAL_KEY);
+                      const fresh = emptyData(lang);
+                      lastSavedRef.current = JSON.stringify(fresh);
+                      localStorage.setItem(LOCAL_KEY, lastSavedRef.current);
+                      setData(fresh);
+                    }}>
+                    {t.resetLocal}
                   </button>
                 )}
-                <button
-                  type="button" className="btn danger big"
-                  onClick={() => {
-                    if (!window.confirm(t.confirmReset)) return;
-                    localStorage.removeItem(LOCAL_KEY);
-                    const fresh = emptyData(lang);
-                    lastSavedRef.current = JSON.stringify(fresh);
-                    localStorage.setItem(LOCAL_KEY, lastSavedRef.current);
-                    setData(fresh);
-                  }}
-                >
-                  {t.resetLocal}
-                </button>
-              </>
-            )}
+              </div>
+            </details>
           </section>
         )}
       </main>
@@ -3849,7 +3793,7 @@ export default function App() {
             <button type="button" className="sky-photo-btn" onClick={petSky} aria-label={petName}>
               {alivePet(
                 <img
-                  key={`panel-${skyReaction.id}-${showering ? 'shower' : 'normal'}`} src={currentPetImage} alt={petName}
+                  src={currentPetImage} alt={petName}
                   className={`sky-photo character-img ${isSkyCharacter ? 'is-character' : ''} ${petProfile.useCustom ? 'pet-custom-photo' : ''} ${petAnimClass}`}
                 />,
                 'pet-alive-stage',
@@ -3888,7 +3832,6 @@ export default function App() {
             <button type="button" className="care-action-btn" onClick={() => setTab('pet')}><span className="care-action-icon"><Icon name="bowl" size={24} /></span>{t.food}</button>
             <button type="button" className="care-action-btn" disabled={care.sleeping} onClick={bathSky}><span className="care-action-icon"><Icon name="shower" size={24} /></span>{t.bath}</button>
             <button type="button" className="care-action-btn" onClick={toggleSleepSky}><span className="care-action-icon"><Icon name="moon" size={24} /></span>{care.sleeping ? t.wakeUp : t.sleep}</button>
-            <button type="button" className="care-action-btn" disabled={care.sleeping || skyGame.active} onClick={() => { setTab('pet'); startPlaySky(); }}><span className="care-action-icon"><Icon name="ball" size={24} /></span>{t.play}</button>
           </div>
           <p className="sky-balance">🪙 {rewards.balance} {t.coins}</p>
         </aside>
@@ -4255,7 +4198,7 @@ export default function App() {
         </div>
       )}
 
-      {notebookForm && (
+      {notebookForm && notebookEnabled && (
         <div className="modal-backdrop" onClick={() => setNotebookForm(null)}>
           <form className="modal" onClick={(e) => e.stopPropagation()} onSubmit={saveNotebook}>
             <h2>{notebookForm.id ? t.editNotebook : t.newNotebook}</h2>
