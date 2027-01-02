@@ -3109,7 +3109,7 @@ input::placeholder, textarea::placeholder { color: var(--muted); opacity: .85; }
 .bath-water{top:44%;height:300px}
 .is-sleep-scene .pet-alive{padding-bottom:27%}
 .sleep-bed{bottom:2%;width:min(84%,430px);height:34%;z-index:6}
-.sleep-bed img{position:absolute;left:50%;bottom:4%;transform:translateX(-50%);width:88%;max-height:92%}
+.sleep-bed-img{position:absolute;left:50%;bottom:4%;transform:translateX(-50%);width:88%;max-height:92%}
 .is-food-scene{background:#e8d9c4}
 .is-food-scene .pet-scene-decor,.is-food-scene .sky-time-bg{display:none}
 .is-food-scene .ks-table{background:transparent;box-shadow:none;z-index:6;bottom:4%;height:26%}
@@ -3191,16 +3191,20 @@ input::placeholder, textarea::placeholder { color: var(--muted); opacity: .85; }
 .is-sleep-scene .character-img.is-baby{height:52%}
 .is-sleep-scene .character-img.is-lying-hidden{opacity:0}
 .sleep-bed{left:calc(50% - 29px);bottom:2%;width:min(82%,430px);height:38%;z-index:6}
-.sleep-bed img{position:absolute;left:50%;bottom:0;transform:translateX(-50%);width:100%;max-height:100%;object-fit:contain;
+.sleep-bed-img{position:absolute;left:50%;bottom:0;transform:translateX(-50%);width:100%;max-height:100%;object-fit:contain;
   filter:drop-shadow(0 20px 18px rgba(0,0,0,.55))}
 .sleep-bed-default{height:30%}
-.sleep-lying{position:absolute;left:calc(50% - 29px);bottom:23%;transform:translateX(-50%);z-index:7;
-  width:min(62%,330px);pointer-events:none;filter:drop-shadow(0 14px 14px rgba(0,0,0,.5));
+/* Sky duerme DENTRO de la camita (Marian): posición y escala relativas
+   a la camita, no a la escena, para que nunca quede sobre el techo o el
+   respaldo. Sin recuadro: imágenes transparentes, sin fondo ni borde. */
+.sleep-bed-img,.sleep-lying{background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important}
+.sleep-lying{position:absolute;left:50%;bottom:43%;transform:translateX(-50%);z-index:2;
+  width:min(63%,270px);pointer-events:none;filter:drop-shadow(0 10px 10px rgba(0,0,0,.45));
   animation:sleep-lying-breathe 4.6s ease-in-out infinite;transform-origin:50% 90%}
 @keyframes sleep-lying-breathe{0%,100%{transform:translateX(-50%) scale(1,1)}50%{transform:translateX(-50%) scale(1.008,1.02)}}
-.sleep-lying-bedHouse{width:min(48%,255px);bottom:26%}
-.sleep-lying-bedPrincess{width:min(58%,310px);bottom:24%}
-.sleep-lying-bedRound,.sleep-lying-bedCloud{width:min(60%,320px);bottom:22%}
+.sleep-lying-bedHouse{left:calc(50% - 8px);width:min(50%,220px);bottom:28%}
+.sleep-lying-bedPrincess{width:min(55%,240px);bottom:30%}
+.sleep-lying-bedRound,.sleep-lying-bedCloud{width:min(63%,270px);bottom:35%}
 .sleeping-bed img{object-fit:contain}
 @media(max-width:430px){
   .bath-hint{font-size:.84rem;bottom:12%}

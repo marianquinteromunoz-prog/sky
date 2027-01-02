@@ -3633,12 +3633,12 @@ export default function App() {
                     <img className="scene-bg" src={sceneBedroomImage} alt="" aria-hidden="true" />
                     <button type="button" className={`sleep-bed${equippedBed ? ` sleep-bed-${equippedBed.id}` : ' sleep-bed-default'}`} onClick={toggleSleepSky}
                       aria-label={care.sleeping ? withPetName(t.wakeUp) : withPetName(t.sleep)}>
-                      {equippedBed && <img src={BED_IMAGES[equippedBed.id]} alt={equippedBed.name[lang]} />}
+                      {equippedBed && <img className="sleep-bed-img" src={BED_IMAGES[equippedBed.id]} alt={equippedBed.name[lang]} />}
+                      {care.sleeping && !petProfile.useCustom && (
+                        <img src={skyBabySleepingImage} alt="" aria-hidden="true"
+                          className={`sleep-lying${equippedBed ? ` sleep-lying-${equippedBed.id}` : ''}`} />
+                      )}
                     </button>
-                    {care.sleeping && !petProfile.useCustom && (
-                      <img src={skyBabySleepingImage} alt={petName} aria-hidden="true"
-                        className={`sleep-lying${equippedBed ? ` sleep-lying-${equippedBed.id}` : ''}`} />
-                    )}
                   </div>
                 )}
                 {petSpace === 'food' && (
@@ -3892,7 +3892,7 @@ export default function App() {
             {care.sleeping && <span className="sky-zzz" aria-hidden="true">Z z z</span>}
             {care.sleeping && equippedBed && (
               <span className="sleeping-bed">
-                <img src={BED_IMAGES[equippedBed.id]} alt={equippedBed.name[lang]} />
+                <img className="sleep-bed-img" src={BED_IMAGES[equippedBed.id]} alt={equippedBed.name[lang]} />
                 <small>{t.sleepingIn} {equippedBed.name[lang].toLowerCase()}</small>
               </span>
             )}
