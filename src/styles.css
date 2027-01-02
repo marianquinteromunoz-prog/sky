@@ -3463,3 +3463,27 @@ input::placeholder, textarea::placeholder { color: var(--muted); opacity: .85; }
 .is-food-scene .eating-stack.has-outfit .eating-pose,
 .is-food-scene .eating-stack.no-head-overlay .eating-pose{
   display:block;clip-path:ellipse(42% 19% at 50% 36%)}
+
+/* Mesa cortada a la mitad (Marian, captura 2027-01-01): la mesa ya
+   no tapa a Sky; ocupa solo la franja inferior, Sky bebé paradita se
+   ve completa detrás comiendo y los platos quedan encima de la mesa. */
+.app-pet-fullscreen .is-food-scene .pet-alive{padding-bottom:28%;padding-right:34px}
+.is-food-scene .character-img.is-baby,.is-food-scene .eating-stack{height:52%}
+.app-pet-fullscreen .is-food-scene .ks-table{
+  left:0;right:0;bottom:0;height:22%;z-index:6;overflow:hidden;pointer-events:none}
+.is-food-scene .ks-table-img{left:50%;top:-42%;bottom:auto;width:128%;
+  transform:translateX(-50%)}
+.is-food-scene .ks-plates{left:8px;right:78px;top:7%;z-index:2}
+.app-pet-fullscreen .is-food-scene .pet-cart-fab{left:12px;bottom:calc(22% + 10px);z-index:13}
+@media(max-width:430px){
+  .app-pet-fullscreen .is-food-scene .pet-alive{padding-bottom:28%}
+  .app-pet-fullscreen .is-food-scene .ks-table{height:22%}
+}
+@media(min-width:768px){
+  .app-pet-fullscreen .is-food-scene .pet-alive{padding-bottom:20%}
+  .is-food-scene .character-img.is-baby,.is-food-scene .eating-stack{height:62%}
+  .app-pet-fullscreen .is-food-scene .ks-table{height:22%}
+  .is-food-scene .ks-table-img{width:min(1100px,118%);top:-58%}
+  .is-food-scene .ks-plates{left:12%;right:12%;top:9%}
+  .app-pet-fullscreen .is-food-scene .pet-cart-fab{bottom:calc(22% + 10px)}
+}
