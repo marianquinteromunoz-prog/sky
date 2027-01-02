@@ -2244,6 +2244,11 @@ export default function App() {
   }
 
   function feedSky(food, event) {
+    if (eatingFood) return;
+    if (effectiveCare(data.petCare).hunger >= 100) {
+      setSkyReaction({ id: Date.now(), message: t.skyFull });
+      return;
+    }
     if (effectiveCare(data.petCare).sleeping) {
       setSkyReaction({ id: Date.now(), message: t.sleepingMsg });
       return;
@@ -2260,7 +2265,7 @@ export default function App() {
       rewards: {
         ...rewards,
         balance: inPantry > 0 ? rewards.balance : rewards.balance - food.price,
-        pantry: inPantry > 0 ? { ...rewards.pantry, [food.id]: inPantry - 1 } : rewards.pantry,
+        pantry: inPantry > 1 ? { ...rewards.pantry, [food.id]: inPantry - 1 } : Object.fromEntries(Object.entries(rewards.pantry).filter(([id]) => id !== food.id)),
         history: pushHistory(rewards, { type: 'food', amount: inPantry > 0 ? 0 : -food.price, itemId: food.id, date: todayKey }),
       },
       petCare: {
@@ -2284,8 +2289,8 @@ export default function App() {
       const fromY = plate.top + 34 - scene.top;
       const skyEl = sceneEl.querySelector('.pet-alive-breathe > img, .pet-alive-breathe > .eating-stack');
       const skyRect = skyEl?.getBoundingClientRect();
-      const mouthX = skyRect ? skyRect.left + skyRect.width / 2 - scene.left : (scene.width - 34) / 2;
-      const mouthY = skyRect ? skyRect.top + skyRect.height * 0.335 - scene.top : scene.height * 0.385;
+      const mouthX = skyRect ? skyRect.left + skyRect.width * 0.42 - scene.left : (scene.width - 34) / 2;
+      const mouthY = skyRect ? skyRect.top + skyRect.height * 0.45 - scene.top : scene.height * 0.45;
       flight = {
         fromX, fromY,
         dx: mouthX - fromX,
@@ -2309,7 +2314,7 @@ export default function App() {
       };
       tick();
     }, 650));
-    setEatingFood({ id: eatId, foodId: food.id, icon: food.icon, hunger: food.hunger, flight });
+    setEatingFood({ id: eatId, foodId: food.id, icon: food.icon, hunger: Math.max(0, toHunger - fromHunger), flight });
     eatTimersRef.current.push(setTimeout(() => {
       setEatingFood((cur) => (cur && cur.id === eatId ? null : cur));
       setDisplayHunger(null);
@@ -3761,11 +3766,12 @@ export default function App() {
                         className={`sky-photo character-img is-character is-baby toothbrush-pose ${petAnimClass}`} />
                     ) : eatingFood && !petProfile.useCustom ? (
                       <span key={`eating-${eatingFood.id}`} className={`eating-stack eating-outfit-${equippedClothing || (rewards.equipped.includes('bandana') ? 'bandana' : 'none')}`}>
-                        <img
-                          src={(!showering && !equippedClothing && !rewards.equipped.includes('bandana')) ? skyBabyImage : currentPetImage} alt={petName}
-                          className="sky-photo character-img is-character is-baby eating-base"
-                        />
-                        <img src={SKY_EATING_ANIM[equippedClothing || (rewards.equipped.includes('bandana') ? 'bandana' : 'none')]} alt="" aria-hidden="true" className="sky-photo character-img is-character is-baby eating-anim" />
+                        {/* Solo la animación completa: sin imagen base debajo,
+                            para que no asomen los ojos ni la lengua de la
+                            pose normal sobre la masticada (Marian, 2027-01-01).
+                            La animación se precarga al entrar a la cocina y
+                            su primer fotograma es Sky normal, así no desaparece. */}
+                        <img src={SKY_EATING_ANIM[equippedClothing || (rewards.equipped.includes('bandana') ? 'bandana' : 'none')]} alt={petName} fetchPriority="high" className="sky-photo character-img is-character is-baby eating-anim" />
                       </span>
                     ) : (
                       <img
@@ -3840,7 +3846,7 @@ export default function App() {
                                 aria-label={`${food.name[lang]} · ${t.plateQty}: ${qty}`}
                                 onClick={(event) => feedSky(food, event)}>
                                 <span className="ks-plate-dish"><span className="ks-plate-food">{food.icon}</span></span>
-                                <span className="ks-plate-qty">{qty}</span>
+                                {qty > 0 && <span className="ks-plate-qty">{qty}</span>}
                                 <small>{food.name[lang]}</small>
                               </button>
                             );

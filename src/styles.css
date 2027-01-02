@@ -3765,3 +3765,16 @@ input::placeholder, textarea::placeholder { color: var(--muted); opacity: .85; }
   .app-pet-fullscreen .is-food-scene .pet-cart-fab{bottom:16px}}
 @media(prefers-reduced-motion:reduce){
   .is-food-scene .eating-stack .eating-anim{animation:none}}
+
+/* Bug comer (Marian, 2027-01-01): sin plato duplicado — la comida
+   del plato desaparece en cuanto sale volando a la boca. */
+.plate-eating .ks-plate-food{animation:none;opacity:0}
+
+/* Sin ojos/lengua de la base sobre la animación (Marian, 2027-01-01):
+   al comer va SOLO la animación completa de Sky. La imagen base ya no
+   se renderiza en la pila; esta regla es defensa por si alguna capa
+   vieja la trajera. La pila conserva su proporción por outfit y la
+   animación (precargada en la cocina) llena la caja, así Sky no
+   desaparece ni se encoge al comer. */
+.is-food-scene .eating-stack .eating-base{display:none!important}
+.is-food-scene .eating-stack .eating-anim{z-index:1;opacity:1;visibility:visible}
