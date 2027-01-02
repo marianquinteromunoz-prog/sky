@@ -2245,10 +2245,6 @@ export default function App() {
 
   function feedSky(food, event) {
     if (eatingFood) return;
-    if (effectiveCare(data.petCare).hunger >= 100) {
-      setSkyReaction({ id: Date.now(), message: t.skyFull });
-      return;
-    }
     if (effectiveCare(data.petCare).sleeping) {
       setSkyReaction({ id: Date.now(), message: t.sleepingMsg });
       return;
