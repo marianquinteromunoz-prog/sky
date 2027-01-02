@@ -14,6 +14,24 @@ import skyBabyEatingChewImage from './assets/sky-baby-eating-chew.webp';
 import skyBabySleepingImage from './assets/sky-baby-sleeping.webp';
 import skyBabyToothbrushImage from './assets/sky-baby-toothbrush.webp';
 import skyBandanaImage from './assets/sky-bandana.webp';
+import skyBandanaEatingOpenImage from './assets/sky-bandana-eating-open.webp';
+import skyBandanaEatingChewImage from './assets/sky-bandana-eating-chew.webp';
+import skyPinkJacketEatingOpenImage from './assets/sky-pink-jacket-eating-open.webp';
+import skyPinkJacketEatingChewImage from './assets/sky-pink-jacket-eating-chew.webp';
+import skyRedDressEatingOpenImage from './assets/sky-red-dress-eating-open.webp';
+import skyRedDressEatingChewImage from './assets/sky-red-dress-eating-chew.webp';
+import skyChristmasSweaterEatingOpenImage from './assets/sky-christmas-sweater-eating-open.webp';
+import skyChristmasSweaterEatingChewImage from './assets/sky-christmas-sweater-eating-chew.webp';
+import skyRaincoatEatingOpenImage from './assets/sky-raincoat-eating-open.webp';
+import skyRaincoatEatingChewImage from './assets/sky-raincoat-eating-chew.webp';
+import skyPajamaEatingOpenImage from './assets/sky-pajama-eating-open.webp';
+import skyPajamaEatingChewImage from './assets/sky-pajama-eating-chew.webp';
+import skyTutuEatingOpenImage from './assets/sky-tutu-eating-open.webp';
+import skyTutuEatingChewImage from './assets/sky-tutu-eating-chew.webp';
+import skyDenimVestEatingOpenImage from './assets/sky-denim-vest-eating-open.webp';
+import skyDenimVestEatingChewImage from './assets/sky-denim-vest-eating-chew.webp';
+import skyStarDressEatingOpenImage from './assets/sky-star-dress-eating-open.webp';
+import skyStarDressEatingChewImage from './assets/sky-star-dress-eating-chew.webp';
 import skyPinkJacketImage from './assets/sky-pink-jacket.webp';
 import skyRedDressImage from './assets/sky-red-dress.webp';
 import skyChristmasSweaterImage from './assets/sky-christmas-sweater.webp';
@@ -218,6 +236,22 @@ const SKY_OUTFITS = {
   denimVest: skyDenimVestImage,
   starDress: skyStarDressImage,
 };
+// Poses COMPLETAS de comer por outfit/base (Marian, 2027-01-01):
+// cada pose es Sky entera con su ropa, mismo lienzo/tamaño que la
+// imagen normal. Nada de overlay de cara: la carita borrosa sin
+// rasgos venía de recortar/fundir una cara sobre el outfit.
+const SKY_EATING_POSES = {
+  none: [skyBabyEatingOpenImage, skyBabyEatingChewImage],
+  bandana: [skyBandanaEatingOpenImage, skyBandanaEatingChewImage],
+  pinkJacket: [skyPinkJacketEatingOpenImage, skyPinkJacketEatingChewImage],
+  redDress: [skyRedDressEatingOpenImage, skyRedDressEatingChewImage],
+  christmasSweater: [skyChristmasSweaterEatingOpenImage, skyChristmasSweaterEatingChewImage],
+  raincoat: [skyRaincoatEatingOpenImage, skyRaincoatEatingChewImage],
+  pajama: [skyPajamaEatingOpenImage, skyPajamaEatingChewImage],
+  tutu: [skyTutuEatingOpenImage, skyTutuEatingChewImage],
+  denimVest: [skyDenimVestEatingOpenImage, skyDenimVestEatingChewImage],
+  starDress: [skyStarDressEatingOpenImage, skyStarDressEatingChewImage],
+};
 const SKY_BLINK = new Map([
   [skyBabyImage, skyBabyBlinkImage],
   [skyCharacterImage, skyCharacterBlinkImage],
@@ -236,7 +270,7 @@ const SKY_BLINK = new Map([
 // Precarga inmediata (antes del primer render) de Sky bebé y Sky 3D
 // personaje, para que al ingresar nunca aparezca otra imagen primero.
 if (typeof Image !== 'undefined') {
-  [skyBabyImage, skyCharacterImage, skyBabyBlinkImage, skyCharacterBlinkImage, skyBabyEatingOpenImage, skyBabyEatingChewImage, skyBabySleepingImage].forEach((src) => {
+  [skyBabyImage, skyCharacterImage, skyBabyBlinkImage, skyCharacterBlinkImage, skyBabySleepingImage, ...Object.values(SKY_EATING_POSES).flat()].forEach((src) => {
     const img = new Image();
     img.fetchPriority = 'high';
     img.decoding = 'async';
@@ -3681,17 +3715,13 @@ export default function App() {
                       <img src={skyBabyToothbrushImage} alt={petName}
                         className={`sky-photo character-img is-character is-baby toothbrush-pose ${petAnimClass}`} />
                     ) : eatingFood && !petProfile.useCustom ? (
-                      <span key={`eating-${eatingFood.id}`} className={`eating-stack eating-outfit-${equippedClothing || (rewards.equipped.includes('bandana') ? 'bandana' : 'none')}${equippedClothing || rewards.equipped.includes('bandana') ? ' has-outfit outfit-aligned' : ''}`}>
+                      <span key={`eating-${eatingFood.id}`} className={`eating-stack eating-outfit-${equippedClothing || (rewards.equipped.includes('bandana') ? 'bandana' : 'none')}`}>
                         <img
                           src={(!showering && !equippedClothing && !rewards.equipped.includes('bandana')) ? skyBabyImage : currentPetImage} alt={petName}
                           className="sky-photo character-img is-character is-baby eating-base"
                         />
-                        {(equippedClothing || rewards.equipped.includes('bandana')) && (
-                          <img src={currentPetImage} alt="" aria-hidden="true"
-                            className="sky-photo character-img is-character is-baby eating-outfit-frame" />
-                        )}
-                        <img src={skyBabyEatingOpenImage} alt="" aria-hidden="true" className="sky-photo character-img is-character is-baby eating-pose eating-open" />
-                        <img src={skyBabyEatingChewImage} alt="" aria-hidden="true" className="sky-photo character-img is-character is-baby eating-pose eating-chew" />
+                        <img src={SKY_EATING_POSES[equippedClothing || (rewards.equipped.includes('bandana') ? 'bandana' : 'none')][0]} alt="" aria-hidden="true" className="sky-photo character-img is-character is-baby eating-pose eating-open" />
+                        <img src={SKY_EATING_POSES[equippedClothing || (rewards.equipped.includes('bandana') ? 'bandana' : 'none')][1]} alt="" aria-hidden="true" className="sky-photo character-img is-character is-baby eating-pose eating-chew" />
                       </span>
                     ) : (
                       <img

@@ -3623,3 +3623,50 @@ input::placeholder, textarea::placeholder { color: var(--muted); opacity: .85; }
   0%,9%{opacity:1}16%,90%{opacity:0}100%{opacity:1}}
 @media(prefers-reduced-motion:reduce){
   .is-food-scene .eating-stack.has-outfit .eating-base{animation:none;opacity:0}}
+
+/* Poses completas de comer + platos completos (Marian, 2027-01-01):
+   sin overlay/máscara de cara. Cada pose es Sky entera con su outfit,
+   mismo tamaño/ancla que la imagen normal; el cambio de pose es
+   nítido (sin fundido largo que borre los rasgos) y el movimiento
+   natural lo hace toda Sky, no solo la cara. */
+.is-food-scene .eating-stack{--eat-face-x:0%;--eat-face-y:0%;--eat-face-scale:1}
+.is-food-scene .eating-stack>.character-img.is-baby{
+  -webkit-mask-image:none!important;mask-image:none!important;clip-path:none!important}
+.is-food-scene .eating-stack .eating-base{animation:eating-full-base 3.65s linear forwards}
+.is-food-scene .eating-stack .eating-open{animation:eating-full-open 3.65s linear forwards}
+.is-food-scene .eating-stack .eating-chew{animation:eating-full-chew 3.65s linear forwards;transform-origin:50% 92%}
+@keyframes eating-full-base{0%,13%{opacity:1}14%,93%{opacity:0}94%,100%{opacity:1}}
+@keyframes eating-full-open{0%,13%{opacity:0}14%,27%{opacity:1}28%,100%{opacity:0}}
+@keyframes eating-full-chew{
+  0%,27%{opacity:0;transform:translateY(0) rotate(0)}
+  28%,43%{opacity:1;transform:translateY(1px) rotate(-.35deg)}
+  54%{opacity:1;transform:translateY(0) rotate(.35deg)}
+  65%{opacity:1;transform:translateY(1px) rotate(-.3deg)}
+  76%,93%{opacity:1;transform:translateY(0) rotate(.15deg)}
+  94%,100%{opacity:0;transform:translateY(0) rotate(0)}}
+/* Platos completos visibles sobre la mesa, deslizando sin flechas:
+   aire a los lados para sombras/nombres, tres platos enteros en
+   celular y scroll con snap sin cortar el primero ni el último. */
+.app-pet-fullscreen .is-food-scene .ks-table{overflow:visible}
+.is-food-scene .ks-plates{
+  left:6px;right:74px;top:9%;gap:8px;padding:10px 8px 14px;
+  overflow-x:auto;overflow-y:hidden;scroll-padding-inline:8px;
+  scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch}
+.is-food-scene .ks-plate{flex:0 0 90px;scroll-snap-align:center;overflow:visible;padding:2px 0}
+.is-food-scene .ks-plate-dish{width:80px;aspect-ratio:1.28;margin:0 auto;overflow:visible}
+.is-food-scene .ks-plate small{max-width:90px;white-space:normal;overflow:visible;text-overflow:clip;line-height:1.15}
+.is-food-scene .ks-empty-dish{width:80px}
+@media(max-width:380px){
+  .is-food-scene .ks-plates{right:70px;gap:6px;padding-inline:6px}
+  .is-food-scene .ks-plate{flex-basis:84px}
+  .is-food-scene .ks-plate-dish{width:76px}
+  .is-food-scene .ks-plate small{max-width:84px}}
+@media(min-width:768px){
+  .is-food-scene .ks-plates{left:10%;right:10%;top:11%;padding:12px 10px 16px}
+  .is-food-scene .ks-plate{flex-basis:104px}
+  .is-food-scene .ks-plate-dish{width:92px}
+  .is-food-scene .ks-plate small{max-width:104px}}
+@media(prefers-reduced-motion:reduce){
+  .is-food-scene .eating-stack .eating-base,
+  .is-food-scene .eating-stack .eating-open{animation:none;opacity:0}
+  .is-food-scene .eating-stack .eating-chew{animation:none;opacity:1;transform:none}}
