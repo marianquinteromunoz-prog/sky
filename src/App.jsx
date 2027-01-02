@@ -2049,6 +2049,19 @@ export default function App() {
     [skyBabyImage, skyCharacterImage, skyBandanaImage, ...Object.values(SKY_OUTFITS), ...SKY_BLINK.values()].forEach((src) => { const img = new Image(); img.src = src; });
   }, []);
 
+  // Precarga solo la animación de comer del outfit puesto en la cocina.
+  // OJO: este hook va aquí, con los demás y ANTES de cualquier return
+  // temprano; si va después, React tumba la app (pantalla negra) al
+  // pasar de "cargando" a la app.
+  useEffect(() => {
+    if (!data || tab !== 'pet' || petSpace !== 'food') return;
+    if (normalizePetProfile(data.petProfile).useCustom) return;
+    const equipped = normalizeRewards(data.rewards).equipped;
+    const clothing = CLOTHING_IDS.find((id) => equipped.includes(id)) || '';
+    const src = SKY_EATING_ANIM[clothing || (equipped.includes('bandana') ? 'bandana' : 'none')];
+    if (src) { const img = new Image(); img.src = src; }
+  }, [data, tab, petSpace]);
+
   const todayKey = toKey(new Date());
   const dayHabits = useMemo(() => {
     if (!data) return [];
@@ -2828,12 +2841,6 @@ export default function App() {
   // Sky base va sin pañoleta: la de mariquitas se compra en la tienda y al
   // ponerla la imagen cambia. Con foto propia, la pañoleta va como insignia.
   const equippedClothing = CLOTHING_IDS.find((id) => rewards.equipped.includes(id)) || '';
-  // Precarga solo la animación de comer del outfit puesto en la cocina.
-  useEffect(() => {
-    if (tab !== 'pet' || petSpace !== 'food' || petProfile.useCustom) return;
-    const src = SKY_EATING_ANIM[equippedClothing || (rewards.equipped.includes('bandana') ? 'bandana' : 'none')];
-    if (src) { const img = new Image(); img.src = src; }
-  }, [tab, petSpace, equippedClothing, petProfile.useCustom, rewards.equipped]);
   const equippedBed = SHOP_ITEMS.find((item) => item.group === 'beds' && rewards.equipped.includes(item.id)) || null;
   const customOutfitImage = equippedClothing ? petProfile.outfits[equippedClothing] : '';
   const basePetImage = petProfile.useCustom
