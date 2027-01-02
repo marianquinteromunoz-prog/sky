@@ -32,6 +32,16 @@ import skyDenimVestEatingOpenImage from './assets/sky-denim-vest-eating-open.web
 import skyDenimVestEatingChewImage from './assets/sky-denim-vest-eating-chew.webp';
 import skyStarDressEatingOpenImage from './assets/sky-star-dress-eating-open.webp';
 import skyStarDressEatingChewImage from './assets/sky-star-dress-eating-chew.webp';
+import skyBabyEatingAnimImage from './assets/sky-baby-eating-anim.webp';
+import skyBandanaEatingAnimImage from './assets/sky-bandana-eating-anim.webp';
+import skyPinkJacketEatingAnimImage from './assets/sky-pink-jacket-eating-anim.webp';
+import skyRedDressEatingAnimImage from './assets/sky-red-dress-eating-anim.webp';
+import skyChristmasSweaterEatingAnimImage from './assets/sky-christmas-sweater-eating-anim.webp';
+import skyRaincoatEatingAnimImage from './assets/sky-raincoat-eating-anim.webp';
+import skyPajamaEatingAnimImage from './assets/sky-pajama-eating-anim.webp';
+import skyTutuEatingAnimImage from './assets/sky-tutu-eating-anim.webp';
+import skyDenimVestEatingAnimImage from './assets/sky-denim-vest-eating-anim.webp';
+import skyStarDressEatingAnimImage from './assets/sky-star-dress-eating-anim.webp';
 import skyPinkJacketImage from './assets/sky-pink-jacket.webp';
 import skyRedDressImage from './assets/sky-red-dress.webp';
 import skyChristmasSweaterImage from './assets/sky-christmas-sweater.webp';
@@ -251,6 +261,24 @@ const SKY_EATING_POSES = {
   tutu: [skyTutuEatingOpenImage, skyTutuEatingChewImage],
   denimVest: [skyDenimVestEatingOpenImage, skyDenimVestEatingChewImage],
   starDress: [skyStarDressEatingOpenImage, skyStarDressEatingChewImage],
+};
+
+// Animación realista de comer (Marian, 2027-01-01): WebP animado con
+// transparencia por outfit, mismo lienzo/tamaño que la imagen normal.
+// Sky abre la boca, mastica con cachetes y ojitos cerrados y se mueve
+// natural, sin hacerse pequeña ni cara borrosa. Solo se descarga la
+// animación del outfit puesto, al entrar a la cocina.
+const SKY_EATING_ANIM = {
+  none: skyBabyEatingAnimImage,
+  bandana: skyBandanaEatingAnimImage,
+  pinkJacket: skyPinkJacketEatingAnimImage,
+  redDress: skyRedDressEatingAnimImage,
+  christmasSweater: skyChristmasSweaterEatingAnimImage,
+  raincoat: skyRaincoatEatingAnimImage,
+  pajama: skyPajamaEatingAnimImage,
+  tutu: skyTutuEatingAnimImage,
+  denimVest: skyDenimVestEatingAnimImage,
+  starDress: skyStarDressEatingAnimImage,
 };
 const SKY_BLINK = new Map([
   [skyBabyImage, skyBabyBlinkImage],
@@ -2241,10 +2269,14 @@ export default function App() {
       const scene = sceneEl.getBoundingClientRect();
       const fromX = plate.left + plate.width / 2 - scene.left;
       const fromY = plate.top + 34 - scene.top;
+      const skyEl = sceneEl.querySelector('.pet-alive-breathe > img, .pet-alive-breathe > .eating-stack');
+      const skyRect = skyEl?.getBoundingClientRect();
+      const mouthX = skyRect ? skyRect.left + skyRect.width / 2 - scene.left : (scene.width - 34) / 2;
+      const mouthY = skyRect ? skyRect.top + skyRect.height * 0.335 - scene.top : scene.height * 0.385;
       flight = {
         fromX, fromY,
-        dx: (scene.width - 34) / 2 - fromX,
-        dy: scene.height * 0.385 - fromY,
+        dx: mouthX - fromX,
+        dy: mouthY - fromY,
       };
     }
     eatTimersRef.current.forEach((timer) => clearTimeout(timer));
@@ -2796,6 +2828,12 @@ export default function App() {
   // Sky base va sin pañoleta: la de mariquitas se compra en la tienda y al
   // ponerla la imagen cambia. Con foto propia, la pañoleta va como insignia.
   const equippedClothing = CLOTHING_IDS.find((id) => rewards.equipped.includes(id)) || '';
+  // Precarga solo la animación de comer del outfit puesto en la cocina.
+  useEffect(() => {
+    if (tab !== 'pet' || petSpace !== 'food' || petProfile.useCustom) return;
+    const src = SKY_EATING_ANIM[equippedClothing || (rewards.equipped.includes('bandana') ? 'bandana' : 'none')];
+    if (src) { const img = new Image(); img.src = src; }
+  }, [tab, petSpace, equippedClothing, petProfile.useCustom, rewards.equipped]);
   const equippedBed = SHOP_ITEMS.find((item) => item.group === 'beds' && rewards.equipped.includes(item.id)) || null;
   const customOutfitImage = equippedClothing ? petProfile.outfits[equippedClothing] : '';
   const basePetImage = petProfile.useCustom
@@ -3720,8 +3758,7 @@ export default function App() {
                           src={(!showering && !equippedClothing && !rewards.equipped.includes('bandana')) ? skyBabyImage : currentPetImage} alt={petName}
                           className="sky-photo character-img is-character is-baby eating-base"
                         />
-                        <img src={SKY_EATING_POSES[equippedClothing || (rewards.equipped.includes('bandana') ? 'bandana' : 'none')][0]} alt="" aria-hidden="true" className="sky-photo character-img is-character is-baby eating-pose eating-open" />
-                        <img src={SKY_EATING_POSES[equippedClothing || (rewards.equipped.includes('bandana') ? 'bandana' : 'none')][1]} alt="" aria-hidden="true" className="sky-photo character-img is-character is-baby eating-pose eating-chew" />
+                        <img src={SKY_EATING_ANIM[equippedClothing || (rewards.equipped.includes('bandana') ? 'bandana' : 'none')]} alt="" aria-hidden="true" className="sky-photo character-img is-character is-baby eating-anim" />
                       </span>
                     ) : (
                       <img
