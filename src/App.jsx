@@ -43,6 +43,7 @@ import sceneKitchenWinterImage from './assets/scene-kitchen-winter.webp';
 import sceneKitchenSpringImage from './assets/scene-kitchen-spring.webp';
 import sceneKitchenSummerImage from './assets/scene-kitchen-summer.webp';
 import sceneKitchenAutumnImage from './assets/scene-kitchen-autumn.webp';
+import kitchenTableImage from './assets/kitchen-table.webp';
 import sceneHappyWinterImage from './assets/scene-happy-winter.webp';
 import sceneHappySpringImage from './assets/scene-happy-spring.webp';
 import sceneHappySummerImage from './assets/scene-happy-summer.webp';
@@ -1381,7 +1382,9 @@ export default function App() {
   const [basketFall, setBasketFall] = useState(null);
   const [petSpace, setPetSpace] = useState('happy'); // happy | food | bath | sleep | play
   const [petNeedOpen, setPetNeedOpen] = useState(false); // botones laterales: icono solo, click despliega
-  const [eatingFood, setEatingFood] = useState(null); // { id, foodId, icon, hunger }
+  const [eatingFood, setEatingFood] = useState(null); // { id, foodId, icon, hunger, flight }
+  const [displayHunger, setDisplayHunger] = useState(null); // % Comida subiendo mientras mastica
+  const eatTimersRef = useRef([]);
   const foodPlatesRef = useRef(null);
   const [moodOpen, setMoodOpen] = useState(false);
   const [skyReaction, setSkyReaction] = useState({ id: 0, message: '', kind: '' });
@@ -2165,7 +2168,7 @@ export default function App() {
     setCart([]);
   }
 
-  function feedSky(food) {
+  function feedSky(food, event) {
     if (effectiveCare(data.petCare).sleeping) {
       setSkyReaction({ id: Date.now(), message: t.sleepingMsg });
       return;
@@ -2193,8 +2196,45 @@ export default function App() {
       },
     });
     const eatId = Date.now();
-    setEatingFood({ id: eatId, foodId: food.id, icon: food.icon, hunger: food.hunger });
-    setTimeout(() => setEatingFood((cur) => (cur && cur.id === eatId ? null : cur)), 4300);
+    // Como el video de Marian: la comida sale del plato que tocó, vuela
+    // hasta la boca de Sky, ella mastica con cachetes y ojos cerrados,
+    // el plato queda vacío y el % de Comida sube poco a poco.
+    let flight = null;
+    const plateEl = event?.currentTarget;
+    const sceneEl = plateEl?.closest?.('.sky-photo-wrap');
+    if (plateEl && sceneEl) {
+      const plate = plateEl.getBoundingClientRect();
+      const scene = sceneEl.getBoundingClientRect();
+      const fromX = plate.left + plate.width / 2 - scene.left;
+      const fromY = plate.top + 34 - scene.top;
+      flight = {
+        fromX, fromY,
+        dx: (scene.width - 34) / 2 - fromX,
+        dy: Math.max(90, scene.height * 0.64 - scene.width * 0.62) - fromY,
+      };
+    }
+    eatTimersRef.current.forEach((timer) => clearTimeout(timer));
+    eatTimersRef.current = [];
+    const fromHunger = care.hunger;
+    const toHunger = Math.min(100, care.hunger + food.hunger);
+    setDisplayHunger(fromHunger);
+    // El % empieza a subir cuando la comida llega a su boca y termina
+    // de subir mientras mastica, no de golpe al tocar el plato.
+    eatTimersRef.current.push(setTimeout(() => {
+      const startedAt = Date.now();
+      const tick = () => {
+        const progress = Math.min(1, (Date.now() - startedAt) / 2000);
+        const eased = 1 - (1 - progress) * (1 - progress);
+        setDisplayHunger(Math.round(fromHunger + (toHunger - fromHunger) * eased));
+        if (progress < 1) eatTimersRef.current.push(setTimeout(tick, 50));
+      };
+      tick();
+    }, 650));
+    setEatingFood({ id: eatId, foodId: food.id, icon: food.icon, hunger: food.hunger, flight });
+    eatTimersRef.current.push(setTimeout(() => {
+      setEatingFood((cur) => (cur && cur.id === eatId ? null : cur));
+      setDisplayHunger(null);
+    }, 3650));
     setSkyReaction({ id: eatId, message: t.yummy, kind: 'feed' });
   }
 
@@ -3703,6 +3743,7 @@ export default function App() {
                   <>
                     <img className={`scene-bg scene-bg-kitchen season-${currentSeason}`} src={KITCHEN_SEASON_IMAGES[currentSeason]} alt="" aria-hidden="true" />
                     <div className="ks-table">
+                      <img className="ks-table-img" src={kitchenTableImage} alt="" aria-hidden="true" />
                       <div className="ks-plates" ref={foodPlatesRef}>
                         {(() => {
                           const foods = FOOD_ITEMS.filter((food) => rewards.pantry[food.id] > 0 || (eatingFood && eatingFood.foodId === food.id));
@@ -3719,7 +3760,7 @@ export default function App() {
                               <button key={food.id} type="button" disabled={care.sleeping || !!eatingFood || qty === 0}
                                 className={`ks-plate${eatingThis ? ' plate-eating' : ''}`}
                                 aria-label={`${food.name[lang]} · ${t.plateQty}: ${qty}`}
-                                onClick={() => feedSky(food)}>
+                                onClick={(event) => feedSky(food, event)}>
                                 <span className="ks-plate-dish"><span className="ks-plate-food">{food.icon}</span></span>
                                 <span className="ks-plate-qty">{qty}</span>
                                 <small>{food.name[lang]}</small>
@@ -3730,8 +3771,14 @@ export default function App() {
                       </div>
                     </div>
                     {eatingFood && (
-                      <span key={`bites-${eatingFood.id}`} className="flying-bites" aria-hidden="true">
-                        <i>{eatingFood.icon}</i><i>{eatingFood.icon}</i><i>{eatingFood.icon}</i><i>{eatingFood.icon}</i>
+                      <span key={`bites-${eatingFood.id}`} className="flying-bites" aria-hidden="true"
+                        style={eatingFood.flight ? {
+                          left: eatingFood.flight.fromX, top: eatingFood.flight.fromY,
+                          '--eat-dx': `${eatingFood.flight.dx}px`, '--eat-dy': `${eatingFood.flight.dy}px`,
+                        } : undefined}>
+                        <i className="flying-food">{eatingFood.icon}</i>
+                        <i className="eat-crumb crumb-1">✨</i>
+                        <i className="eat-crumb crumb-2">💛</i>
                         <b className="bite-hearts">💛 ✨ 💛</b>
                         <b className="bite-plus">+{eatingFood.hunger}% 🍽️</b>
                       </span>
@@ -3775,7 +3822,7 @@ export default function App() {
               <nav className="pet-needs-bar pet-needs-side" aria-label={withPetName(t.careActions)}>
                 {[
                   ['happy', '😊', t.needHappy, care.happiness],
-                  ['food', '🍽️', t.needFood, care.hunger],
+                  ['food', '🍽️', t.needFood, displayHunger ?? care.hunger],
                   ['bath', '🚿', t.needBath, care.cleanliness],
                   ['sleep', '🌙', t.needSleep, care.energy],
                 ].map(([id, icon, label, value]) => (
@@ -3962,7 +4009,7 @@ export default function App() {
           <p className="pet-state-pill"><Icon name="heart" size={15} /> {petStateText}</p>
           {skyReaction.message && <p className="sky-reaction">{withPetName(skyReaction.message)}</p>}
           <div className="care-grid panel-care-grid">
-            <CareBar label={t.hunger} icon="bowl" value={care.hunger} />
+            <CareBar label={t.hunger} icon="bowl" value={displayHunger ?? care.hunger} />
             <CareBar label={t.happiness} icon="smile" value={care.happiness} />
             <CareBar label={t.cleanliness} icon="bubbles" value={care.cleanliness} />
             <CareBar label={t.energy} icon="bolt" value={care.energy} />
