@@ -3670,3 +3670,47 @@ input::placeholder, textarea::placeholder { color: var(--muted); opacity: .85; }
   .is-food-scene .eating-stack .eating-base,
   .is-food-scene .eating-stack .eating-open{animation:none;opacity:0}
   .is-food-scene .eating-stack .eating-chew{animation:none;opacity:1;transform:none}}
+
+/* Cocina corregida tras video de Marian (2027-01-01): Sky NO
+   desaparece al comer, mesa a altura natural sin dominar la
+   pantalla y platos completos sin corte. La imagen base queda
+   siempre visible debajo de las poses; mismo ancho y ancla
+   comiendo y sin comer. Sin scroll-snap: el snap centraba el
+   primer plato y lo cortaba contra el borde. */
+.is-food-scene .sky-photo-btn{z-index:5}
+.app-pet-fullscreen .is-food-scene .pet-alive{padding-bottom:18%;padding-right:34px}
+.is-food-scene .pet-alive-breathe>.character-img.is-baby{
+  width:min(72vw,300px);height:auto;max-width:none;margin:0}
+.is-food-scene .eating-stack{
+  width:min(72vw,300px);height:auto;max-width:none;margin:0;flex:none}
+.is-food-scene .eating-stack .eating-base{animation:none;opacity:1}
+.app-pet-fullscreen .is-food-scene .ks-table{
+  left:0;right:0;bottom:0;height:27%;z-index:6;overflow:hidden;pointer-events:none}
+.is-food-scene .ks-table-img{
+  left:50%;top:-18%;bottom:auto;width:112%;max-width:none;
+  transform:translateX(-50%) scaleY(.58);transform-origin:50% 0}
+.is-food-scene .ks-plates{
+  left:4px;right:72px;top:10%;gap:8px;padding:8px;
+  overflow-x:auto;overflow-y:hidden;scroll-snap-type:none;
+  scroll-padding-inline:8px;pointer-events:auto}
+.is-food-scene .ks-plate{
+  flex:0 0 calc((100% - 16px)/3);scroll-snap-align:none;
+  overflow:visible;padding:2px 0;min-width:0}
+.is-food-scene .ks-plate-dish{width:min(78px,100%);aspect-ratio:1.28;margin:0 auto}
+.is-food-scene .ks-empty-dish{width:min(78px,100%)}
+.is-food-scene .ks-plate small{max-width:100%}
+.app-pet-fullscreen .is-food-scene .pet-cart-fab{bottom:calc(27% + 10px);z-index:13}
+@media(max-width:380px){
+  .is-food-scene .ks-plates{right:68px;gap:6px;padding:8px 6px}
+  .is-food-scene .ks-plate{flex-basis:calc((100% - 12px)/3)}
+  .is-food-scene .ks-plate-dish,.is-food-scene .ks-empty-dish{width:min(72px,100%)}}
+@media(min-width:768px){
+  .app-pet-fullscreen .is-food-scene .pet-alive{padding-bottom:15%}
+  .is-food-scene .pet-alive-breathe>.character-img.is-baby,
+  .is-food-scene .eating-stack{width:min(34vw,320px)}
+  .app-pet-fullscreen .is-food-scene .ks-table{height:25%}
+  .is-food-scene .ks-table-img{width:min(1050px,112%);top:-72%}
+  .is-food-scene .ks-plates{left:10%;right:10%;top:12%}
+  .app-pet-fullscreen .is-food-scene .pet-cart-fab{bottom:calc(25% + 10px)}}
+@media(prefers-reduced-motion:reduce){
+  .is-food-scene .eating-stack .eating-base{animation:none;opacity:1}}
