@@ -9,6 +9,9 @@ import { doc, onSnapshot, setDoc } from 'firebase/firestore';
 import { auth, db, isFirebaseConfigured } from './firebase.js';
 import skyCharacterImage from './assets/sky-character.webp'; // Sky 3D realista aprobada, recortada sin fondo: personaje, no foto
 import skyBabyImage from './assets/sky-baby.webp'; // Sky bebé primera pantalla Mascota, como Angela (2026-12-30)
+import skyBabyEatingOpenImage from './assets/sky-baby-eating-open.webp';
+import skyBabyEatingChewImage from './assets/sky-baby-eating-chew.webp';
+import skyBabySleepingImage from './assets/sky-baby-sleeping.webp';
 import skyBandanaImage from './assets/sky-bandana.webp';
 import skyPinkJacketImage from './assets/sky-pink-jacket.webp';
 import skyRedDressImage from './assets/sky-red-dress.webp';
@@ -224,7 +227,7 @@ const SKY_BLINK = new Map([
 // Precarga inmediata (antes del primer render) de Sky bebé y Sky 3D
 // personaje, para que al ingresar nunca aparezca otra imagen primero.
 if (typeof Image !== 'undefined') {
-  [skyBabyImage, skyCharacterImage, skyBabyBlinkImage, skyCharacterBlinkImage].forEach((src) => {
+  [skyBabyImage, skyCharacterImage, skyBabyBlinkImage, skyCharacterBlinkImage, skyBabyEatingOpenImage, skyBabyEatingChewImage, skyBabySleepingImage].forEach((src) => {
     const img = new Image();
     img.fetchPriority = 'high';
     img.decoding = 'async';
@@ -481,7 +484,7 @@ const TEXT = {
     pageText: 'Escribir con teclado', pageTextPlaceholder: 'Escribe aquí tus apuntes…',
     notebookHint2: 'Un cuaderno por materia y tu cuaderno personal para tus ideas.',
     createPetShort: 'Sube su foto y tu Muse crea su personaje', food: 'Comida',
-    viewList: 'Lista', viewAgenda: 'Agenda', agendaHint: '', market: 'Mercado', cart: 'Carrito', addToCart: 'Al carrito', inCart: 'En el carrito', emptyCart: 'Tu carrito está vacío. Desliza en el mercado y agrega lo que quieras.', checkout: 'Comprar todo', total: 'Total', clearCart: 'Vaciar', wardrobe: 'Armario', pantryShelf: 'Alacena', scheduleTile: 'Horario', exams: 'Exámenes', nextClass: 'Próxima clase', noNextClass: 'Sin clases próximas', swipeHint: 'Desliza con el dedo →', emptyWardrobe: 'Todavía no tienes ropa ni cositas. Compra en el mercado y aparecerán aquí.', emptyPantry: 'Tu alacena está vacía. Compra comida en el mercado y aparecerá aquí.', emptyPantryShort:'Alacena vacía', lunaMoon: 'Luna cuidando a Sky', shopMenu:'Tienda', kitchen:'Cocina', back:'Volver', basket:'Canasta', tapToBasket:'Toca un producto y cae a tu canasta', prevCategory:'Categoría anterior', nextCategory:'Categoría siguiente', goMarket:'Ir al mercado', closeShop:'Cerrar', needHappy:'Felicidad', needFood:'Comida', needBath:'Ducha', needSleep:'Dormir', needPlay:'Jugar', spaceHappy:'Acariciar a Sky', spaceFood:'Cocina', spaceBath:'Ducha', spaceSleep:'Su camita', spacePlay:'A jugar', kitchenTable:'Toca un plato de la mesa para darle de comer', plateQty:'Tienes', showerHint:'Toca la ducha para bañarla con burbujas', sleepHint:'Toca su camita para dormir o despertar', playSpaceHint:'Atrapa la pelotita con Sky', happyHint:'Tócala y acaríciala para subir su felicidad',
+    viewList: 'Lista', viewAgenda: 'Agenda', agendaHint: '', market: 'Mercado', cart: 'Carrito', addToCart: 'Al carrito', inCart: 'En el carrito', emptyCart: 'Tu carrito está vacío. Desliza en el mercado y agrega lo que quieras.', checkout: 'Comprar todo', total: 'Total', clearCart: 'Vaciar', wardrobe: 'Armario', pantryShelf: 'Alacena', scheduleTile: 'Horario', exams: 'Exámenes', nextClass: 'Próxima clase', noNextClass: 'Sin clases próximas', swipeHint: 'Desliza con el dedo →', emptyWardrobe: 'Todavía no tienes ropa ni cositas. Compra en el mercado y aparecerán aquí.', emptyPantry: 'Tu alacena está vacía. Compra comida en el mercado y aparecerá aquí.', emptyPantryShort:'Alacena vacía', lunaMoon: 'Luna cuidando a Sky', shopMenu:'Tienda', kitchen:'Cocina', back:'Volver', basket:'Canasta', tapToBasket:'Toca un producto y cae a tu canasta', prevCategory:'Categoría anterior', nextCategory:'Categoría siguiente', goMarket:'Ir al mercado', closeShop:'Cerrar', needHappy:'Felicidad', needFood:'Comida', needBath:'Ducha', needSleep:'Dormir', needPlay:'Jugar', spaceHappy:'Acariciar a Sky', spaceFood:'Cocina', spaceBath:'Ducha', spaceSleep:'Su camita', spacePlay:'A jugar', kitchenTable:'Toca un plato de la mesa para darle de comer', plateQty:'Tienes', showerHint:'Toca la bañera para bañarla', soapHint:'🫧 Frota a Sky para enjabonar', rinseHint:'🚿 Toca la ducha para enjuagar', rinsingHint:'💧 Enjuagando…', tubHint:'🛁 Toca la bañera', sleepHint:'Toca su camita para dormir o despertar', playSpaceHint:'Atrapa la pelotita con Sky', happyHint:'Tócala y acaríciala para subir su felicidad',
     testNotification: 'Probar notificación', testNotificationBody: 'Así se verán tus recordatorios de Sky. 💛',
     advancedSettings: 'Opciones avanzadas', appearance: 'Apariencia', sections: 'Secciones', connectMuse: 'Conectar a Muse', connectMuseTitle: 'Conectar Sky con Muse',
     connectMuseText: 'Es así de simple: marcas las condiciones, tocas Conectar a Muse, confirmas en Muse y, si te lo pide, tocas Permitir al volver a Sky. Sin copiar tokens ni contraseñas. Tu información es completamente privada: solo tu Muse la usa para ayudarte a ti, cada usuaria conecta solo su propio Muse y no se comparte con nadie.',
@@ -629,7 +632,7 @@ const TEXT = {
     notebookHint2: 'One notebook per subject, plus your personal notebook for your ideas.',
     howFeel: 'How do you feel today?', moodButton: 'Feelings', moodDone: 'Done', moodClose: 'Close feelings', moodHint: "Tap the Sky face that feels most like you today. You can change it anytime.", moodComment: 'Want to share something? (optional)', moodCommentPlaceholder: 'Write a little about your day…', 
     createPetShort: 'Upload their photo and your Muse creates their character', food: 'Food',
-    viewList: 'List', viewAgenda: 'Agenda', agendaHint: '', market: 'Market', cart: 'Cart', addToCart: 'Add to cart', inCart: 'In cart', emptyCart: 'Your cart is empty. Swipe in the market and add what you like.', checkout: 'Buy everything', total: 'Total', clearCart: 'Clear', wardrobe: 'Wardrobe', pantryShelf: 'Pantry', scheduleTile: 'Schedule', exams: 'Exams', nextClass: 'Next class', noNextClass: 'No upcoming classes', swipeHint: 'Swipe with your finger →', emptyWardrobe: 'No clothes or little things yet. Buy in the market and they will appear here.', emptyPantry: 'Your pantry is empty. Buy food in the market and it will appear here.', emptyPantryShort:'Empty pantry', lunaMoon: 'Luna watching over Sky', shopMenu:'Shop', kitchen:'Kitchen', back:'Back', basket:'Basket', tapToBasket:'Tap a product and it drops into your basket', prevCategory:'Previous category', nextCategory:'Next category', goMarket:'Go to the market', closeShop:'Close', needHappy:'Happiness', needFood:'Food', needBath:'Shower', needSleep:'Sleep', needPlay:'Play', spaceHappy:'Pet Sky', spaceFood:'Kitchen', spaceBath:'Shower', spaceSleep:'Her little bed', spacePlay:'Play time', kitchenTable:'Tap a plate on the table to feed her', plateQty:'You have', showerHint:'Tap the shower to bathe her with bubbles', sleepHint:'Tap her little bed to sleep or wake up', playSpaceHint:'Catch the little ball with Sky', happyHint:'Tap and pet her to raise her happiness',
+    viewList: 'List', viewAgenda: 'Agenda', agendaHint: '', market: 'Market', cart: 'Cart', addToCart: 'Add to cart', inCart: 'In cart', emptyCart: 'Your cart is empty. Swipe in the market and add what you like.', checkout: 'Buy everything', total: 'Total', clearCart: 'Clear', wardrobe: 'Wardrobe', pantryShelf: 'Pantry', scheduleTile: 'Schedule', exams: 'Exams', nextClass: 'Next class', noNextClass: 'No upcoming classes', swipeHint: 'Swipe with your finger →', emptyWardrobe: 'No clothes or little things yet. Buy in the market and they will appear here.', emptyPantry: 'Your pantry is empty. Buy food in the market and it will appear here.', emptyPantryShort:'Empty pantry', lunaMoon: 'Luna watching over Sky', shopMenu:'Shop', kitchen:'Kitchen', back:'Back', basket:'Basket', tapToBasket:'Tap a product and it drops into your basket', prevCategory:'Previous category', nextCategory:'Next category', goMarket:'Go to the market', closeShop:'Close', needHappy:'Happiness', needFood:'Food', needBath:'Shower', needSleep:'Sleep', needPlay:'Play', spaceHappy:'Pet Sky', spaceFood:'Kitchen', spaceBath:'Shower', spaceSleep:'Her little bed', spacePlay:'Play time', kitchenTable:'Tap a plate on the table to feed her', plateQty:'You have', showerHint:'Tap the tub to bathe her', soapHint:'🫧 Rub Sky to soap her up', rinseHint:'🚿 Tap the shower to rinse', rinsingHint:'💧 Rinsing…', tubHint:'🛁 Tap the tub', sleepHint:'Tap her little bed to sleep or wake up', playSpaceHint:'Catch the little ball with Sky', happyHint:'Tap and pet her to raise her happiness',
     testNotification: 'Test notification', testNotificationBody: 'This is how your Sky reminders will look. 💛',
     advancedSettings: 'Advanced options', appearance: 'Appearance', sections: 'Sections', connectMuse: 'Connect to Muse', connectMuseTitle: 'Connect Sky with Muse',
     connectMuseText: 'It is this simple: check the terms, tap Connect to Muse, confirm in Muse and, if it asks, tap Allow when you come back to Sky. No copying tokens or passwords. Your information is completely private: only your Muse uses it to help you, each user connects only their own Muse, and it is never shared with anyone.',
@@ -1350,6 +1353,10 @@ export default function App() {
   const [skyReaction, setSkyReaction] = useState({ id: 0, message: '', kind: '' });
   const [petReactionPose, setPetReactionPose] = useState('');
   const [petShowering, setPetShowering] = useState(false);
+  const [bathPhase, setBathPhase] = useState('idle'); // idle | soap | rinse | rinsing
+  const [bathFoam, setBathFoam] = useState([]);
+  const [soapProgress, setSoapProgress] = useState(0);
+  const bathRubRef = useRef(null);
   const [petBlinking, setPetBlinking] = useState(false);
   const [petBubble, setPetBubble] = useState({ id: 0, text: '' });
   const petGreetedRef = useRef(false);
@@ -1831,7 +1838,7 @@ export default function App() {
     setPetReactionPose(pose);
     // El meneo feliz dura ~1,8 s; la pose feliz lo acompaña hasta que termina.
     const wagging = ['pet', 'habit'].includes(skyReaction.kind);
-    const timer = setTimeout(() => setPetReactionPose(''), skyReaction.kind === 'feed' ? 2200 : skyReaction.kind === 'greet' ? 2400 : wagging ? 1900 : 1700);
+    const timer = setTimeout(() => setPetReactionPose(''), skyReaction.kind === 'feed' ? 4300 : skyReaction.kind === 'greet' ? 2400 : wagging ? 1900 : 1700);
     return () => clearTimeout(timer);
   }, [skyReaction]);
 
@@ -1863,7 +1870,7 @@ export default function App() {
     if (!skyReaction.id || !skyReaction.kind) return undefined;
     const timer = setTimeout(() => {
       setSkyReaction((cur) => (cur.id === skyReaction.id ? { id: 0, message: '', kind: '' } : cur));
-    }, skyReaction.kind === 'bath' ? 3800 : 2600);
+    }, skyReaction.kind === 'bath' ? 3800 : skyReaction.kind === 'feed' ? 4700 : 2600);
     return () => clearTimeout(timer);
   }, [skyReaction]);
 
@@ -2152,7 +2159,7 @@ export default function App() {
     });
     const eatId = Date.now();
     setEatingFood({ id: eatId, foodId: food.id, icon: food.icon, hunger: food.hunger });
-    setTimeout(() => setEatingFood((cur) => (cur && cur.id === eatId ? null : cur)), 3000);
+    setTimeout(() => setEatingFood((cur) => (cur && cur.id === eatId ? null : cur)), 4300);
     setSkyReaction({ id: eatId, message: t.yummy, kind: 'feed' });
   }
 
@@ -2186,33 +2193,81 @@ export default function App() {
     });
   }
 
-  function bathSky() {
+  // Baño interactivo (Marian): tocar la bañera mete a Sky, frotarla
+  // con el dedo la enjabona (espuma donde frota) y tocar la ducha
+  // echa el agua y enjuaga. La limpieza sube solo al enjuagar.
+  function startBath() {
     const care = effectiveCare(data.petCare);
     if (care.sleeping) {
       setSkyReaction({ id: Date.now(), message: t.sleepingMsg });
       return;
     }
-    const bathCount = care.bathDay === todayKey ? care.bathCount : 0;
-    // Si ya está limpia no se puede bañar (Marian, 2026-12-29:
-    // "me gusta que ya que esta limpia no se pueda banar"). Umbral
-    // >= 98, como antes; cuando Limpieza baje, vuelve la ducha.
-    if (care.cleanliness >= 98) {
+    setTab('pet');
+    setPetSpace('bath');
+    if (care.cleanliness >= 98 && bathPhase === 'idle') {
       setSkyReaction({ id: Date.now(), message: t.alreadyClean });
       return;
     }
-    // El premio de felicidad mantiene su tope de 3 baños con premio al día.
-    update({
-      petCare: {
-        ...care,
-        cleanliness: 100,
-        happiness: bathCount < 3 ? Math.min(100, care.happiness + 8) : care.happiness,
-        lastAt: new Date().toISOString(),
-        bathDay: todayKey,
-        bathCount: Math.min(3, bathCount + 1),
-      },
-    });
-    setSkyReaction({ id: Date.now(), message: t.bathing, kind: 'bath' });
+    if (bathPhase === 'idle') {
+      setBathFoam([]);
+      setSoapProgress(0);
+      setBathPhase('soap');
+      setPetBubble({ id: Date.now(), text: t.soapHint });
+    }
   }
+
+  function rubBath(event) {
+    if (bathPhase !== 'soap') return;
+    const rect = event.currentTarget.getBoundingClientRect();
+    const x = ((event.clientX - rect.left) / rect.width) * 100;
+    const y = ((event.clientY - rect.top) / rect.height) * 100;
+    const last = bathRubRef.current;
+    if (last && Math.hypot(event.clientX - last.x, event.clientY - last.y) < 16) return;
+    bathRubRef.current = { x: event.clientX, y: event.clientY };
+    const id = `${Date.now()}-${Math.random()}`;
+    setBathFoam((foam) => [...foam.slice(-46), { id, x, y, size: 22 + Math.random() * 30 }]);
+    setSoapProgress((progress) => {
+      const next = Math.min(100, progress + 7);
+      if (next >= 100) {
+        setBathPhase('rinse');
+        setPetBubble({ id: Date.now(), text: t.rinseHint });
+      }
+      return next;
+    });
+  }
+
+  function rinseBath() {
+    if (bathPhase === 'idle') { startBath(); return; }
+    if (bathPhase === 'soap') {
+      setPetBubble({ id: Date.now(), text: t.soapHint });
+      return;
+    }
+    if (bathPhase !== 'rinse') return;
+    const care = effectiveCare(data.petCare);
+    const bathCount = care.bathDay === todayKey ? care.bathCount : 0;
+    setBathPhase('rinsing');
+    setPetShowering(true);
+    setPetBubble({ id: Date.now(), text: t.rinsingHint });
+    setTimeout(() => {
+      update({
+        petCare: {
+          ...effectiveCare(data.petCare),
+          cleanliness: 100,
+          happiness: bathCount < 3 ? Math.min(100, care.happiness + 8) : care.happiness,
+          lastAt: new Date().toISOString(),
+          bathDay: todayKey,
+          bathCount: Math.min(3, bathCount + 1),
+        },
+      });
+      setPetShowering(false);
+      setBathFoam([]);
+      setSoapProgress(0);
+      setBathPhase('idle');
+      setSkyReaction({ id: Date.now(), message: t.bathing, kind: 'happy' });
+    }, 2800);
+  }
+
+  function bathSky() { startBath(); }
 
   function toggleSleepSky() {
     const care = effectiveCare(data.petCare);
@@ -2642,9 +2697,9 @@ export default function App() {
     ? (showering
       ? (petProfile.scenes.shower || basePetImage)
       : petPose ? (petProfile.poses[petPose] || basePetImage) : basePetImage)
-    : (petPose || showering ? skyCharacterNow : basePetImage);
+    : (care.sleeping ? skyBabySleepingImage : petPose || showering ? skyCharacterNow : basePetImage);
   const customShowerFrame = showering && (!petProfile.useCustom || !petProfile.scenes.shower);
-  const isSkyCharacter = !petProfile.useCustom && [skyCharacterImage, skyBabyImage, skyBandanaImage, ...Object.values(SKY_OUTFITS)].includes(currentPetImage);
+  const isSkyCharacter = !petProfile.useCustom && [skyCharacterImage, skyBabyImage, skyBandanaImage, skyBabySleepingImage, ...Object.values(SKY_OUTFITS)].includes(currentPetImage);
   const showerBubbles = showering ? (
     <span className="shower-bubbles" aria-hidden="true">
       {[
@@ -3528,37 +3583,67 @@ export default function App() {
                 <SkyTimeBackdrop />
                 <button type="button" className="sky-photo-btn" onClick={petSky} aria-label={withPetName(t.spaceHappy)}>
                   {alivePet(
-                    <img
-                      src={(!petProfile.useCustom && !showering && (!petPose || petPose === 'eating') && !equippedClothing && !rewards.equipped.includes('bandana')) ? skyBabyImage : currentPetImage} alt={petName}
-                      className={`sky-photo character-img ${isSkyCharacter ? 'is-character is-baby' : ''} ${petProfile.useCustom ? 'pet-custom-photo' : ''} ${eatingFood ? 'is-eating' : ''} ${petAnimClass}`}
-                    />,
+                    eatingFood && !petProfile.useCustom ? (
+                      <span key={`eating-${eatingFood.id}`} className={`eating-stack${equippedClothing || rewards.equipped.includes('bandana') ? ' has-outfit' : ''}${equippedClothing === 'christmasSweater' ? ' no-head-overlay' : ''}`}>
+                        <img
+                          src={(!showering && !equippedClothing && !rewards.equipped.includes('bandana')) ? skyBabyImage : currentPetImage} alt={petName}
+                          className={`sky-photo character-img is-character is-baby eating-base ${petAnimClass}`}
+                        />
+                        <img src={skyBabyEatingOpenImage} alt="" aria-hidden="true" className="sky-photo character-img is-character is-baby eating-pose eating-open" />
+                        <img src={skyBabyEatingChewImage} alt="" aria-hidden="true" className="sky-photo character-img is-character is-baby eating-pose eating-chew" />
+                      </span>
+                    ) : (
+                      <img
+                        src={(!petProfile.useCustom && !showering && !care.sleeping && (!petPose || petPose === 'eating') && !equippedClothing && !rewards.equipped.includes('bandana')) ? skyBabyImage : currentPetImage} alt={petName}
+                        className={`sky-photo character-img ${isSkyCharacter ? 'is-character is-baby' : ''} ${petProfile.useCustom ? 'pet-custom-photo' : ''} ${petSpace === 'sleep' && care.sleeping && !petProfile.useCustom ? 'is-lying-hidden' : ''} ${petAnimClass}`}
+                      />
+                    ),
                     'pet-alive-stage',
                   )}
                 </button>
                 <span className="pet-scene-decor" aria-hidden="true"><i className="pet-arch" /><i className="pet-hills" /><i className="pet-railing" /><i className="pet-floor" /><i className="pet-rug" /><i className="pet-tree pet-tree-left">🌲</i><i className="pet-tree pet-tree-right">🌲</i></span>
                 {petSpace === 'bath' && (
-                  <div className="bath-room">
+                  <div className={`bath-room bath-phase-${bathPhase}`}>
                     <img className="scene-bg" src={sceneBathroomImage} alt="" aria-hidden="true" />
-                    <button type="button" className={`bath-shower${showering ? ' is-on' : ''}`} onClick={bathSky} disabled={care.sleeping} aria-label={withPetName(t.bath)}>
-                      {showering && <span className="bath-water" aria-hidden="true"><i /><i /><i /><i /><i /><i /></span>}
+                    <button type="button" className={`bath-shower${showering ? ' is-on' : ''}${bathPhase === 'rinse' ? ' is-ready' : ''}`} onClick={rinseBath} disabled={care.sleeping} aria-label={t.rinseHint}>
+                      {showering && <span className="bath-water" aria-hidden="true"><i /><i /><i /><i /><i /><i /><i /><i /><i /><i /></span>}
+                      {bathPhase === 'rinse' && <span className="bath-shower-drop" aria-hidden="true">💧</span>}
                     </button>
                     <img className="scene-fg scene-fg-bath" src={sceneBathroomImage} alt="" aria-hidden="true" />
+                    <button type="button" className="bath-tub-hit" onClick={startBath} disabled={care.sleeping} aria-label={t.tubHint} />
+                    {bathPhase !== 'idle' && (
+                      <span className={`bath-foam-layer${bathPhase === 'rinsing' ? ' is-rinsing' : ''}`} aria-hidden="true">
+                        {bathFoam.map((bubble) => (
+                          <i key={bubble.id} style={{ left: `${bubble.x}%`, top: `${bubble.y}%`, width: bubble.size, height: bubble.size }} />
+                        ))}
+                        <b className="bath-foam-cap" style={{ opacity: Math.min(1, soapProgress / 70), transform: `translateX(-50%) scale(${0.55 + soapProgress / 160})` }}>🫧🫧🫧</b>
+                      </span>
+                    )}
+                    {bathPhase === 'soap' && (
+                      <button type="button" className="bath-rub-layer" aria-label={t.soapHint}
+                        onPointerDown={rubBath} onPointerMove={(event) => { if (event.buttons > 0 || event.pointerType === 'touch') rubBath(event); }} />
+                    )}
+                    <span className="bath-hint" role="status">
+                      {bathPhase === 'idle' ? t.tubHint : bathPhase === 'soap' ? t.soapHint : bathPhase === 'rinse' ? t.rinseHint : t.rinsingHint}
+                    </span>
                   </div>
                 )}
                 {petSpace === 'sleep' && (
                   <div className="sleep-room">
                     <img className="scene-bg" src={sceneBedroomImage} alt="" aria-hidden="true" />
-                    <img className="scene-fg scene-fg-bed" src={sceneBedroomImage} alt="" aria-hidden="true" />
-                    <button type="button" className="sleep-bed" onClick={toggleSleepSky}
+                    <button type="button" className={`sleep-bed${equippedBed ? ` sleep-bed-${equippedBed.id}` : ' sleep-bed-default'}`} onClick={toggleSleepSky}
                       aria-label={care.sleeping ? withPetName(t.wakeUp) : withPetName(t.sleep)}>
                       {equippedBed && <img src={BED_IMAGES[equippedBed.id]} alt={equippedBed.name[lang]} />}
                     </button>
+                    {care.sleeping && !petProfile.useCustom && (
+                      <img src={skyBabySleepingImage} alt={petName} aria-hidden="true"
+                        className={`sleep-lying${equippedBed ? ` sleep-lying-${equippedBed.id}` : ''}`} />
+                    )}
                   </div>
                 )}
                 {petSpace === 'food' && (
                   <>
                     <img className="scene-bg" src={sceneKitchenImage} alt="" aria-hidden="true" />
-                    <img className="scene-fg scene-fg-table" src={sceneKitchenImage} alt="" aria-hidden="true" />
                     <div className="ks-table">
                       <button type="button" className="ks-arrow ks-arrow-left" aria-label={t.prevCategory}
                         onClick={() => foodPlatesRef.current?.scrollBy({ left: -240, behavior: 'smooth' })}>‹</button>
@@ -3592,7 +3677,7 @@ export default function App() {
                     </div>
                     {eatingFood && (
                       <span key={`bites-${eatingFood.id}`} className="flying-bites" aria-hidden="true">
-                        <i>{eatingFood.icon}</i><i>{eatingFood.icon}</i><i>{eatingFood.icon}</i><i>{eatingFood.icon}</i><i>{eatingFood.icon}</i>
+                        <i>{eatingFood.icon}</i><i>{eatingFood.icon}</i><i>{eatingFood.icon}</i><i>{eatingFood.icon}</i>
                         <b className="bite-hearts">💛 ✨ 💛</b>
                         <b className="bite-plus">+{eatingFood.hunger}% 🍽️</b>
                       </span>

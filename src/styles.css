@@ -3115,3 +3115,99 @@ input::placeholder, textarea::placeholder { color: var(--muted); opacity: .85; }
 .is-food-scene .ks-table{background:transparent;box-shadow:none;z-index:6;bottom:4%;height:26%}
 .is-food-scene .pet-alive{padding-bottom:31%}
 .is-food-scene .flying-bites{top:36%}
+
+/* Comer realista + patitas apoyadas (Marian): Sky completa parada en
+   la silla de la cocina, sombra de contacto bajo las patitas, poses
+   boca abierta/masticando sincronizadas con cada bocado. */
+.is-food-scene .luna-moon{display:none}
+.app-pet-fullscreen .is-food-scene .pet-alive{padding-bottom:29.5%;padding-right:0}
+.is-food-scene .character-img.is-baby{height:66%}
+.is-food-scene .pet-alive-shadow{bottom:calc(29.5% - 10px);width:190px;max-width:52%;height:24px;z-index:2;
+  background:radial-gradient(ellipse at center,rgba(70,40,12,.5),rgba(70,40,12,0) 68%)}
+.eating-stack{position:relative;display:block;height:66%;aspect-ratio:779/1224;align-self:flex-end}
+.eating-stack .character-img{position:absolute;inset:0;width:100%;height:100%;max-width:none}
+.eating-stack .eating-pose{opacity:0;pointer-events:none}
+.eating-stack.has-outfit .eating-pose{clip-path:inset(0 0 46% 0)}
+.eating-stack.no-head-overlay .eating-pose{display:none}
+.eating-stack:not(.has-outfit) .eating-base{opacity:0}
+.eating-open{animation:eating-open 1.05s ease-in-out 4}
+.eating-chew{animation:eating-chew 1.05s ease-in-out 4;transform-origin:50% 38%}
+@keyframes eating-open{0%{opacity:0;transform:translateY(4px)}10%,40%{opacity:1;transform:translateY(0)}52%,100%{opacity:0}}
+@keyframes eating-chew{0%,42%{opacity:0;transform:rotate(0) scale(1,1)}52%{opacity:1;transform:rotate(-.8deg) scale(1.008,.992)}68%{opacity:1;transform:rotate(.8deg) scale(.994,1.008)}84%{opacity:1;transform:rotate(-.5deg) scale(1.005,.996)}100%{opacity:0;transform:rotate(0) scale(1,1)}}
+.app-pet-fullscreen .is-food-scene .ks-table{left:58px;right:64px;bottom:0;height:19%;z-index:6}
+.is-food-scene .ks-plates{left:4%;right:4%;top:0;padding-top:2px}
+.is-food-scene .ks-plate-dish{aspect-ratio:1.8}
+.is-food-scene .ks-plate-food{font-size:34px}
+.is-food-scene .ks-plate small{color:#4a2c08;text-shadow:0 1px 0 rgba(255,244,214,.8)}
+.is-food-scene .ks-arrow{top:8%}
+.app-pet-fullscreen .is-food-scene .pet-cart-fab{bottom:14px;left:10px}
+.is-food-scene .flying-bites{left:47%;top:43%;z-index:13}
+.is-food-scene .flying-bites i{left:-20px;font-size:40px;animation:bite-to-mouth-real .62s ease-in forwards}
+.is-food-scene .flying-bites i:nth-child(1){animation-delay:.02s}
+.is-food-scene .flying-bites i:nth-child(2){animation-delay:1.07s}
+.is-food-scene .flying-bites i:nth-child(3){animation-delay:2.12s}
+.is-food-scene .flying-bites i:nth-child(4){animation-delay:3.17s}
+@keyframes bite-to-mouth-real{
+  0%{opacity:0;transform:translate(-26px,min(40dvh,300px)) scale(1.05) rotate(-8deg)}
+  16%{opacity:1}
+  72%{opacity:1;transform:translate(-4px,26px) scale(.62) rotate(4deg)}
+  100%{opacity:0;transform:translate(0,2px) scale(.2) rotate(8deg)}}
+.is-food-scene .bite-hearts{animation-delay:3.7s}
+.is-food-scene .bite-plus{animation-delay:3.55s}
+.plate-eating .ks-plate-food{animation:plate-empty-steps 4.2s ease-in forwards}
+@keyframes plate-empty-steps{0%,10%{transform:scale(1);opacity:1}24%,34%{transform:scale(.76) rotate(-5deg);opacity:.96}49%,59%{transform:scale(.54) rotate(4deg);opacity:.9}74%,84%{transform:scale(.32) rotate(-4deg);opacity:.82}97%,100%{transform:scale(.05);opacity:0}}
+
+/* Baño interactivo (Marian): click en la bañera, frotar enjabona con
+   espuma donde pasa el dedo, click en la ducha enjuaga con agua. */
+.is-bath-scene .sky-photo-btn,.is-sleep-scene .sky-photo-btn{pointer-events:none}
+.bath-room{z-index:4}
+.bath-shower{left:57%;top:4%;width:38%;height:30%;z-index:9}
+.bath-shower.is-ready{animation:bath-shower-ready 1s ease-in-out infinite}
+@keyframes bath-shower-ready{0%,100%{filter:drop-shadow(0 0 0 rgba(127,212,255,0))}50%{filter:drop-shadow(0 0 18px rgba(127,212,255,.95))}}
+.bath-shower-drop{position:absolute;left:50%;top:42%;transform:translateX(-50%);font-size:34px;animation:bath-drop-bob .8s ease-in-out infinite}
+@keyframes bath-drop-bob{0%,100%{transform:translate(-50%,0)}50%{transform:translate(-50%,8px)}}
+.bath-water{top:38%;width:170px;height:330px}
+.bath-water i:nth-child(7){left:15%;animation-delay:.2s}.bath-water i:nth-child(8){left:33%;animation-delay:.04s}
+.bath-water i:nth-child(9){left:51%;animation-delay:.28s}.bath-water i:nth-child(10){left:69%;animation-delay:.1s}
+.bath-tub-hit{position:absolute;left:2%;bottom:0;width:80%;height:40%;z-index:8;background:none;border:0;cursor:pointer;padding:0}
+.bath-rub-layer{position:absolute;left:10%;right:16%;top:20%;bottom:16%;z-index:10;background:none;border:0;cursor:grab;padding:0;touch-action:none;-webkit-tap-highlight-color:transparent}
+.bath-rub-layer:active{cursor:grabbing}
+.bath-foam-layer{position:absolute;left:10%;right:16%;top:20%;bottom:16%;z-index:7;pointer-events:none;transition:opacity 2.4s ease,transform 2.4s ease}
+.bath-foam-layer.is-rinsing{opacity:0;transform:translateY(46px)}
+.bath-foam-layer i{position:absolute;transform:translate(-50%,-50%);border-radius:50%;
+  background:radial-gradient(circle at 32% 28%,#fff 0 22%,rgba(255,255,255,.92) 42%,rgba(190,230,248,.55) 72%,rgba(190,230,248,.12) 100%);
+  box-shadow:inset -3px -4px 8px rgba(140,200,230,.45),0 3px 7px rgba(70,120,150,.25);animation:bath-foam-pop .35s ease-out}
+@keyframes bath-foam-pop{from{scale:.35;opacity:0}to{scale:1;opacity:1}}
+.bath-foam-cap{position:absolute;left:50%;top:4%;font-size:30px;letter-spacing:-8px;white-space:nowrap;transition:opacity .4s ease,transform .4s ease;filter:drop-shadow(0 4px 6px rgba(70,120,150,.35))}
+.bath-hint{position:absolute;left:44%;bottom:13%;transform:translateX(-50%);z-index:11;white-space:nowrap;
+  background:rgba(255,248,234,.94);color:#274b5c;font-weight:900;font-size:.92rem;border-radius:999px;padding:7px 14px;
+  box-shadow:0 8px 20px rgba(40,80,100,.35);pointer-events:none}
+.bath-phase-rinsing .character-img{filter:brightness(1.04) saturate(1.12) drop-shadow(0 18px 18px rgba(40,25,10,.45))}
+
+/* Cuarto integrado (Marian): camita elegida transparente sobre el
+   suelo, sin recuadro; Sky acostada encima al dormir. */
+.sleep-room{z-index:4}
+.app-pet-fullscreen .is-sleep-scene .pet-alive{padding-bottom:17%}
+.is-sleep-scene .character-img.is-baby{height:52%}
+.is-sleep-scene .character-img.is-lying-hidden{opacity:0}
+.sleep-bed{left:calc(50% - 29px);bottom:2%;width:min(82%,430px);height:38%;z-index:6}
+.sleep-bed img{position:absolute;left:50%;bottom:0;transform:translateX(-50%);width:100%;max-height:100%;object-fit:contain;
+  filter:drop-shadow(0 20px 18px rgba(0,0,0,.55))}
+.sleep-bed-default{height:30%}
+.sleep-lying{position:absolute;left:calc(50% - 29px);bottom:23%;transform:translateX(-50%);z-index:7;
+  width:min(62%,330px);pointer-events:none;filter:drop-shadow(0 14px 14px rgba(0,0,0,.5));
+  animation:sleep-lying-breathe 4.6s ease-in-out infinite;transform-origin:50% 90%}
+@keyframes sleep-lying-breathe{0%,100%{transform:translateX(-50%) scale(1,1)}50%{transform:translateX(-50%) scale(1.008,1.02)}}
+.sleep-lying-bedHouse{width:min(48%,255px);bottom:26%}
+.sleep-lying-bedPrincess{width:min(58%,310px);bottom:24%}
+.sleep-lying-bedRound,.sleep-lying-bedCloud{width:min(60%,320px);bottom:22%}
+.sleeping-bed img{object-fit:contain}
+@media(max-width:430px){
+  .bath-hint{font-size:.84rem;bottom:12%}
+  .is-food-scene .ks-plate-food{font-size:30px}
+}
+@media(prefers-reduced-motion:reduce){
+  .eating-open,.eating-chew,.is-food-scene .flying-bites i,.plate-eating .ks-plate-food,
+  .bath-shower.is-ready,.bath-shower-drop,.bath-foam-layer i,.sleep-lying{animation:none}
+  .eating-chew{opacity:1}
+}
