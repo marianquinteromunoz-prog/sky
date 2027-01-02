@@ -3215,3 +3215,66 @@ input::placeholder, textarea::placeholder { color: var(--muted); opacity: .85; }
   .bath-shower.is-ready,.bath-shower-drop,.bath-foam-layer i,.sleep-lying{animation:none}
   .eating-chew{opacity:1}
 }
+
+/* Correcciones por partes (Marian, 2027-01-01): Felicidad con fondo
+   realista, cocina sin silla, comida solo deslizando, baño que sí
+   responde al click con cepillado, y una sola camita grande. */
+.is-happy-scene .pet-scene-decor,.is-happy-scene .sky-time-bg{display:none}
+.scene-bg-happy{z-index:1;object-position:center 68%}
+.is-happy-scene .sky-photo-btn{z-index:3}
+.app-pet-fullscreen .is-happy-scene .pet-alive{padding-bottom:7%;padding-right:58px}
+.is-happy-scene .character-img.is-baby{height:54%}
+.is-happy-scene .pet-alive-shadow{bottom:calc(7% - 8px);width:190px;max-width:52%;height:24px;
+  background:radial-gradient(ellipse at center,rgba(90,45,35,.42),rgba(90,45,35,0) 68%)}
+
+/* Cocina: Sky parada en el piso, sin silla ni mesa tapándola. */
+.app-pet-fullscreen .is-food-scene .pet-alive{padding-bottom:17%;padding-right:58px}
+.is-food-scene .character-img.is-baby,.eating-stack{height:55%}
+.is-food-scene .pet-alive-shadow{bottom:calc(17% - 9px);width:200px;max-width:54%;height:25px;
+  background:radial-gradient(ellipse at center,rgba(70,40,12,.52),rgba(70,40,12,0) 68%)}
+.app-pet-fullscreen .is-food-scene .ks-table{left:52px;right:64px;bottom:0;height:17%;z-index:7}
+.is-food-scene .ks-plates{left:0;right:0;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;
+  -webkit-overflow-scrolling:touch;scrollbar-width:none;touch-action:pan-x}
+.is-food-scene .ks-plates::-webkit-scrollbar{display:none}
+.is-food-scene .ks-plate{scroll-snap-align:center}
+.is-food-scene .flying-bites{left:calc(50% - 29px);top:38%}
+.is-food-scene .flying-bites i{animation-name:bite-to-mouth-floor}
+@keyframes bite-to-mouth-floor{
+  0%{opacity:0;transform:translate(-20px,min(34dvh,260px)) scale(1.05) rotate(-8deg)}
+  16%{opacity:1}
+  72%{opacity:1;transform:translate(-4px,18px) scale(.62) rotate(4deg)}
+  100%{opacity:0;transform:translate(0,0) scale(.2) rotate(8deg)}}
+
+/* Baño: los botones sí reciben el click; al tocar la bañera Sky entra
+   y la parte frontal la tapa como si estuviera dentro. */
+.bath-room .bath-shower,.bath-room .bath-tub-hit,.bath-room .bath-rub-layer{pointer-events:auto}
+.is-bath-scene .pet-alive{padding-bottom:6%;padding-right:58px;transition:transform .65s ease}
+.is-bath-scene .character-img.is-baby{height:56%;transition:height .65s ease}
+.is-bath-scene:not(.bath-state-idle) .pet-alive{transform:translateY(7%)}
+.is-bath-scene:not(.bath-state-idle) .character-img.is-baby{height:56%}
+.is-bath-scene .scene-fg-bath{clip-path:inset(67% 0 0 0);z-index:5}
+.is-bath-scene .bath-foam-layer{top:34%;bottom:24%}
+.is-bath-scene .bath-rub-layer{top:18%;bottom:18%}
+.is-bath-scene .toothbrush-pose{animation:toothbrush-wiggle .45s ease-in-out infinite alternate;transform-origin:50% 42%}
+@keyframes toothbrush-wiggle{from{transform:rotate(-1.1deg)}to{transform:rotate(1.1deg)}}
+.is-bath-scene .bath-hint{left:44%;bottom:10%}
+
+/* Cuarto: fondo sin cama + una sola camita elegida, grande. */
+.sleep-room .sleep-bed{pointer-events:auto}
+.sleep-bed{left:calc(50% - 29px);bottom:1%;width:min(94%,500px);height:47%}
+.sleep-bed-img{width:100%;max-height:100%}
+.app-pet-fullscreen .is-sleep-scene .pet-alive{padding-bottom:8%;padding-right:58px}
+.is-sleep-scene .character-img.is-baby{height:50%}
+.sleep-lying{bottom:30%;width:min(58%,280px)}
+.sleep-lying-bedHouse{left:43%;width:min(52%,250px);bottom:25%}
+.sleep-lying-bedPrincess{left:50%;width:min(58%,270px);bottom:27%}
+.sleep-lying-bedRound,.sleep-lying-bedCloud{left:50%;width:min(66%,310px);bottom:31%}
+@media(max-width:430px){
+  .app-pet-fullscreen .is-food-scene .pet-alive{padding-bottom:18%}
+  .is-food-scene .pet-alive-shadow{bottom:calc(18% - 9px)}
+  .sleep-bed{width:min(96%,500px);height:45%}
+}
+@media(prefers-reduced-motion:reduce){
+  .is-bath-scene .pet-alive,.is-bath-scene .character-img.is-baby{transition:none}
+  .is-bath-scene .toothbrush-pose{animation:none}
+}
