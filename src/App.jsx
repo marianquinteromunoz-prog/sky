@@ -3681,13 +3681,14 @@ export default function App() {
                       <img src={skyBabyToothbrushImage} alt={petName}
                         className={`sky-photo character-img is-character is-baby toothbrush-pose ${petAnimClass}`} />
                     ) : eatingFood && !petProfile.useCustom ? (
-                      <span key={`eating-${eatingFood.id}`} className={`eating-stack${equippedClothing || rewards.equipped.includes('bandana') ? ' has-outfit' : ''}${equippedClothing ? ' outfit-aligned' : ''}${equippedClothing === 'christmasSweater' ? ' no-head-overlay' : ''}`}>
+                      <span key={`eating-${eatingFood.id}`} className={`eating-stack eating-outfit-${equippedClothing || (rewards.equipped.includes('bandana') ? 'bandana' : 'none')}${equippedClothing || rewards.equipped.includes('bandana') ? ' has-outfit outfit-aligned' : ''}`}>
                         <img
                           src={(!showering && !equippedClothing && !rewards.equipped.includes('bandana')) ? skyBabyImage : currentPetImage} alt={petName}
-                          className={`sky-photo character-img is-character is-baby eating-base ${petAnimClass}`}
+                          className="sky-photo character-img is-character is-baby eating-base"
                         />
-                        {petBlinking && SKY_BLINK.get(currentPetImage) && (
-                          <img src={SKY_BLINK.get(currentPetImage)} alt="" aria-hidden="true" className="sky-photo character-img is-character is-baby eating-blink" />
+                        {(equippedClothing || rewards.equipped.includes('bandana')) && (
+                          <img src={currentPetImage} alt="" aria-hidden="true"
+                            className="sky-photo character-img is-character is-baby eating-outfit-frame" />
                         )}
                         <img src={skyBabyEatingOpenImage} alt="" aria-hidden="true" className="sky-photo character-img is-character is-baby eating-pose eating-open" />
                         <img src={skyBabyEatingChewImage} alt="" aria-hidden="true" className="sky-photo character-img is-character is-baby eating-pose eating-chew" />
