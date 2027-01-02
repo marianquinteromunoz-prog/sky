@@ -40,7 +40,10 @@ import bedPrincessImage from './assets/bed-princess.webp';
 import sceneBathroomImage from './assets/scene-bathroom.webp';
 import sceneBedroomImage from './assets/scene-bedroom.webp';
 import sceneKitchenImage from './assets/scene-kitchen.webp';
-import sceneHappyImage from './assets/scene-happy.webp';
+import sceneHappyWinterImage from './assets/scene-happy-winter.webp';
+import sceneHappySpringImage from './assets/scene-happy-spring.webp';
+import sceneHappySummerImage from './assets/scene-happy-summer.webp';
+import sceneHappyAutumnImage from './assets/scene-happy-autumn.webp';
 
 // Sky quietica como Angela, con gestos suaves y pestañeo: cada versión
 // de ojos cerrados es la MISMA imagen (bebé/ropa) con solo los párpados
@@ -1289,6 +1292,23 @@ function useSkyDayPhase() {
   }, []);
   return phase;
 }
+// Sala de Felicidad segun la temporada (Marian, 2027-01-01): ventana
+// grande tipo foto, TV y sofa atras, centro libre para que Sky sea la
+// protagonista. Cambia sola por fecha local (hemisferio norte, Canada):
+// invierno dic-feb, primavera mar-may, verano jun-ago, otono sep-nov.
+const HAPPY_SEASON_IMAGES = {
+  winter: sceneHappyWinterImage,
+  spring: sceneHappySpringImage,
+  summer: sceneHappySummerImage,
+  autumn: sceneHappyAutumnImage,
+};
+function skySeason(date = new Date()) {
+  const m = date.getMonth(); // 0 = enero
+  if (m === 11 || m <= 1) return 'winter';
+  if (m <= 4) return 'spring';
+  if (m <= 7) return 'summer';
+  return 'autumn';
+}
 function SkyTimeBackdrop() {
   return (
     <span className="sky-time-bg" aria-hidden="true">
@@ -1304,6 +1324,7 @@ function SkyTimeBackdrop() {
 export default function App() {
   const [lang, setLang] = useState(() => localStorage.getItem(LANG_KEY) || 'es');
   const skyPhase = useSkyDayPhase();
+  const happySeason = skySeason();
   const t = TEXT[lang];
   const [tab, setTab] = useState('today');
   const [selectedDate, setSelectedDate] = useState(() => toKey(new Date()));
@@ -3626,7 +3647,7 @@ export default function App() {
                     'pet-alive-stage',
                   )}
                 </button>
-                {petSpace === 'happy' && <img className="scene-bg scene-bg-happy" src={sceneHappyImage} alt="" aria-hidden="true" />}
+                {petSpace === 'happy' && <img className={`scene-bg scene-bg-happy season-${happySeason}`} src={HAPPY_SEASON_IMAGES[happySeason]} alt="" aria-hidden="true" />}
                 <span className="pet-scene-decor" aria-hidden="true"><i className="pet-arch" /><i className="pet-hills" /><i className="pet-railing" /><i className="pet-floor" /><i className="pet-rug" /><i className="pet-tree pet-tree-left">🌲</i><i className="pet-tree pet-tree-right">🌲</i></span>
                 {petSpace === 'bath' && (
                   <div className={`bath-room bath-phase-${bathPhase}`}>

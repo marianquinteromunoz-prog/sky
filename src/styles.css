@@ -3220,7 +3220,8 @@ input::placeholder, textarea::placeholder { color: var(--muted); opacity: .85; }
    realista, cocina sin silla, comida solo deslizando, baño que sí
    responde al click con cepillado, y una sola camita grande. */
 .is-happy-scene .pet-scene-decor,.is-happy-scene .sky-time-bg{display:none}
-.scene-bg-happy{z-index:1;object-position:center 68%}
+/* Sala por temporada: ventana foto, TV y sofa atras, Sky protagonista */
+.scene-bg-happy{z-index:1;object-position:center 58%}
 .is-happy-scene .sky-photo-btn{z-index:3}
 .app-pet-fullscreen .is-happy-scene .pet-alive{padding-bottom:7%;padding-right:58px}
 .is-happy-scene .character-img.is-baby{height:54%}
