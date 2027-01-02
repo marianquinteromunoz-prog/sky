@@ -39,7 +39,10 @@ import bedCloudImage from './assets/bed-cloud.webp';
 import bedPrincessImage from './assets/bed-princess.webp';
 import sceneBathroomImage from './assets/scene-bathroom.webp';
 import sceneBedroomImage from './assets/scene-bedroom.webp';
-import sceneKitchenImage from './assets/scene-kitchen.webp';
+import sceneKitchenWinterImage from './assets/scene-kitchen-winter.webp';
+import sceneKitchenSpringImage from './assets/scene-kitchen-spring.webp';
+import sceneKitchenSummerImage from './assets/scene-kitchen-summer.webp';
+import sceneKitchenAutumnImage from './assets/scene-kitchen-autumn.webp';
 import sceneHappyWinterImage from './assets/scene-happy-winter.webp';
 import sceneHappySpringImage from './assets/scene-happy-spring.webp';
 import sceneHappySummerImage from './assets/scene-happy-summer.webp';
@@ -1302,6 +1305,14 @@ const HAPPY_SEASON_IMAGES = {
   summer: sceneHappySummerImage,
   autumn: sceneHappyAutumnImage,
 };
+// La cocina usa LA MISMA temporada que la sala (Marian): su ventanita
+// muestra el mismo paisaje estacional que la ventana grande de Felicidad.
+const KITCHEN_SEASON_IMAGES = {
+  winter: sceneKitchenWinterImage,
+  spring: sceneKitchenSpringImage,
+  summer: sceneKitchenSummerImage,
+  autumn: sceneKitchenAutumnImage,
+};
 function skySeason(date = new Date()) {
   const m = date.getMonth(); // 0 = enero
   if (m === 11 || m <= 1) return 'winter';
@@ -1324,7 +1335,7 @@ function SkyTimeBackdrop() {
 export default function App() {
   const [lang, setLang] = useState(() => localStorage.getItem(LANG_KEY) || 'es');
   const skyPhase = useSkyDayPhase();
-  const happySeason = skySeason();
+  const currentSeason = skySeason();
   const t = TEXT[lang];
   const [tab, setTab] = useState('today');
   const [selectedDate, setSelectedDate] = useState(() => toKey(new Date()));
@@ -3647,7 +3658,7 @@ export default function App() {
                     'pet-alive-stage',
                   )}
                 </button>
-                {petSpace === 'happy' && <img className={`scene-bg scene-bg-happy season-${happySeason}`} src={HAPPY_SEASON_IMAGES[happySeason]} alt="" aria-hidden="true" />}
+                {petSpace === 'happy' && <img className={`scene-bg scene-bg-happy season-${currentSeason}`} src={HAPPY_SEASON_IMAGES[currentSeason]} alt="" aria-hidden="true" />}
                 <span className="pet-scene-decor" aria-hidden="true"><i className="pet-arch" /><i className="pet-hills" /><i className="pet-railing" /><i className="pet-floor" /><i className="pet-rug" /><i className="pet-tree pet-tree-left">🌲</i><i className="pet-tree pet-tree-right">🌲</i></span>
                 {petSpace === 'bath' && (
                   <div className={`bath-room bath-phase-${bathPhase}`}>
@@ -3690,7 +3701,7 @@ export default function App() {
                 )}
                 {petSpace === 'food' && (
                   <>
-                    <img className="scene-bg" src={sceneKitchenImage} alt="" aria-hidden="true" />
+                    <img className={`scene-bg scene-bg-kitchen season-${currentSeason}`} src={KITCHEN_SEASON_IMAGES[currentSeason]} alt="" aria-hidden="true" />
                     <div className="ks-table">
                       <div className="ks-plates" ref={foodPlatesRef}>
                         {(() => {
